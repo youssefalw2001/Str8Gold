@@ -21,3 +21,5 @@ report.json
 *_report.html
 targets.txt
 artifacts/
+demo/bundle.js
+demo/report.json
