@@ -16,12 +16,50 @@ from typing import Any
 from urllib.parse import urlparse
 
 from ..findings import Finding, FindingBucket, Severity
+from ..intel_allowlist import LEGIT_INFRASTRUCTURE_HOSTS
 from ..intel_data import (
     KNOWN_DRAINER_ETH,
     KNOWN_DRAINER_SOL,
     SUSPICIOUS_HOSTS,
     SUSPICIOUS_JS_URL_MARKERS,
 )
+from ..intel_feed import load_cached_intel
+
+
+# Lazy-loaded merged intel (static frozensets + refreshed feed on disk).
+_MERGED_ETH: frozenset[str] | None = None
+_MERGED_SOL: frozenset[str] | None = None
+_MERGED_HOSTS: frozenset[str] | None = None
+
+
+def _load_merged() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    global _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS
+    if _MERGED_ETH is not None:
+        return _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS  # type: ignore[return-value]
+    eth = set(KNOWN_DRAINER_ETH)
+    sol = set(KNOWN_DRAINER_SOL)
+    hosts = set(SUSPICIOUS_HOSTS)
+    cached = load_cached_intel()
+    if cached is not None:
+        eth |= cached.eth_addresses
+        sol |= cached.sol_addresses
+        hosts |= cached.hosts
+    # Filter out well-known legitimate infrastructure hosts even if a feed
+    # listed them — feeds sometimes include phishing URLs like
+    # `https://twitter.com/scammer` which our normalizer reduces to the bare
+    # domain. Applying the allowlist here prevents that noise from ever
+    # reaching a Finding.
+    hosts -= LEGIT_INFRASTRUCTURE_HOSTS
+    _MERGED_ETH = frozenset(eth)
+    _MERGED_SOL = frozenset(sol)
+    _MERGED_HOSTS = frozenset(hosts)
+    return _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS
+
+
+def reset_intel_cache() -> None:
+    """Force a reload of the merged intel database on next scan."""
+    global _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS
+    _MERGED_ETH = _MERGED_SOL = _MERGED_HOSTS = None
 
 
 _ETH_ADDR = re.compile(r"\b0x[a-fA-F0-9]{40}\b")
@@ -29,6 +67,13 @@ _ETH_ADDR = re.compile(r"\b0x[a-fA-F0-9]{40}\b")
 # to be surrounded by non-b58 chars and reject common English words masquerading
 # as base58 by demanding an uppercase letter somewhere.
 _SOL_ADDR = re.compile(r"(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,44}(?![1-9A-HJ-NP-Za-km-z])")
+# Hostname-shaped tokens. Extract from bundle content once, then set-intersect
+# against the threat-intel host set. This turns a 259k * N substring scan
+# into a single regex pass + one hash lookup per candidate.
+_HOSTNAME_TOKEN = re.compile(
+    r"\b(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.){1,4}"
+    r"[a-z]{2,24}\b"
+)
 
 
 def _plausible_sol_pubkey(candidate: str) -> bool:
@@ -47,6 +92,7 @@ def _iter_urls_in(text: str) -> list[str]:
 
 async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> None:
     target_host = (urlparse(target).hostname or "").lower()
+    drainer_eth, drainer_sol, suspicious_hosts = _load_merged()
 
     reported_addrs: set[str] = set()
     reported_hosts: set[str] = set()
@@ -59,7 +105,7 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
         # 1) Ethereum drainer sinks
         for match in _ETH_ADDR.findall(content):
             low = match.lower()
-            if low in KNOWN_DRAINER_ETH and low not in reported_addrs:
+            if low in drainer_eth and low not in reported_addrs:
                 reported_addrs.add(low)
                 bucket.add(Finding(
                     module="intel.drainer",
@@ -88,7 +134,7 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
         for candidate in _SOL_ADDR.findall(content):
             if not _plausible_sol_pubkey(candidate):
                 continue
-            if candidate in KNOWN_DRAINER_SOL and candidate not in reported_addrs:
+            if candidate in drainer_sol and candidate not in reported_addrs:
                 reported_addrs.add(candidate)
                 bucket.add(Finding(
                     module="intel.drainer",
@@ -103,10 +149,15 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
                     ),
                 ))
 
-        # 3) Phishing / drainer-kit infra hosts referenced anywhere in the bundle
+        # 3) Phishing / drainer-kit infra hosts referenced anywhere in the bundle.
+        # Extract hostname-shaped tokens once, then set-intersect. This is O(N)
+        # in content size instead of O(N * |suspicious_hosts|), which matters
+        # once the threat-intel cache grows past a few thousand entries.
         low_content = content.lower()
-        for host in SUSPICIOUS_HOSTS:
-            if host in low_content and host not in reported_hosts:
+        candidate_hosts = set(_HOSTNAME_TOKEN.findall(low_content))
+        matched_hosts = candidate_hosts & suspicious_hosts
+        for host in matched_hosts:
+            if host not in reported_hosts:
                 reported_hosts.add(host)
                 bucket.add(Finding(
                     module="intel.host",
