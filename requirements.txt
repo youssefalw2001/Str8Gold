@@ -6,3 +6,10 @@ cryptography>=41.0
 dnspython>=2.4
 rich>=13.7
 tldextract>=5.1
+# KeyHunter cryptographic verification stack
+pynacl>=1.5
+coincurve>=19.0
+mnemonic>=0.20
+base58>=2.1
+pycryptodome>=3.19
+bip-utils>=2.9
