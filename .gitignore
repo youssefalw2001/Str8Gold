@@ -19,3 +19,5 @@ report.html
 report.json
 *_report.json
 *_report.html
+targets.txt
+artifacts/
