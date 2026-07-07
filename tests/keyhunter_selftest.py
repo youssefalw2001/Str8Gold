@@ -155,6 +155,48 @@ def test_extract_and_classify_pipeline() -> None:
     print(f"  pipeline end-to-end      OK  {dict(sorted(by_conf.items()))}")
 
 
+def test_evm_hex_context_filter() -> None:
+    """False-positive regression: event topics, storage slots, curve
+    constants, MinInt/MaxInt boundaries must not surface at crypto_valid.
+
+    Every 256-bit integer is a valid secp256k1 scalar. Without context
+    filtering, every 64-hex constant in a bundle would false-positive.
+    """
+    adversarial = """
+    // Uniswap V2 Transfer event topic (real, public, well-known)
+    const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+    // EIP-1967 implementation storage slot (real Ethereum standard)
+    const IMPL_SLOT = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc";
+    // secp256k1 endomorphism beta (real curve constant)
+    const beta = BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28718fd1ee");
+    // Solidity MaxInt256 boundary
+    const MaxInt256 = BigInt("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");
+    """
+    cands = extract("test://adversarial", adversarial)
+    assert cands, "extractor should still surface the candidates"
+
+    async def _run():
+        import aiohttp
+        async with aiohttp.ClientSession() as s:
+            out = []
+            for c in cands:
+                leak = await _classify(
+                    c, s,
+                    do_onchain=False, sol_rpc="", eth_rpc="",
+                    probe_apikeys=False,
+                )
+                if leak:
+                    out.append(leak)
+            return out
+
+    leaks = asyncio.run(_run())
+    assert not leaks, (
+        f"context filter must suppress non-key hex constants; got "
+        f"{[(l.kind, l.confidence, l.value_preview) for l in leaks]}"
+    )
+    print(f"  evm_hex context filter   OK  ({len(cands)} candidates -> 0 leaks)")
+
+
 def main() -> int:
     _bar()
     print("KeyHunter crypto self-test")
@@ -170,6 +212,7 @@ def main() -> int:
         test_bip39_canonical_vector,
         test_bip39_english_junk,
         test_extract_and_classify_pipeline,
+        test_evm_hex_context_filter,
     ]
     failures = 0
     for t in tests:

@@ -22,6 +22,7 @@ from .crypto_check import (
     validate_solana_base58_key,
     validate_solana_keypair_array,
 )
+from .filters import looks_like_non_key_hex
 from .harvest import harvest, session
 from .onchain import (
     DEFAULT_ETH_RPC,
@@ -152,6 +153,12 @@ async def _classify(
                 source=c.source, context=c.context,
                 notes="Known dev/test key (Anvil/Hardhat); drained on any live chain.",
             )
+        # Context filter — every 64-hex integer in [1, n-1] is a valid
+        # secp256k1 scalar, so curve constants, event-topic hashes, and
+        # storage slots all pass math validation. If the surrounding text
+        # strongly indicates a constant/hash, drop the finding entirely.
+        if looks_like_non_key_hex(c.context):
+            return None
         leak = Leak(
             kind=c.kind, confidence="crypto_valid",
             value_preview=_preview(v), address=addr,
