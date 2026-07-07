@@ -93,8 +93,20 @@ async def _probe(session, base: str, path: str):
     if status != 200 or not body:
         return None
     ctype = headers.get("content-type", "").lower()
-    # Skip generic HTML responses that echo the SPA shell for unknown routes.
-    if "text/html" in ctype and not _body_indicates_hit(path, body):
+    # SPA guard: if the response is HTML but the requested path is a
+    # non-HTML asset (config, secret, keypair, etc.), it is the SPA shell
+    # echoing back for an unknown route. Skip regardless of body content.
+    non_html_suffixes = (
+        ".env", ".json", ".txt", ".sql", ".yml", ".yaml", ".key", ".pem",
+        ".DS_Store", "id_rsa", "id_ed25519", ".mnemonic", ".htpasswd",
+        "HEAD", "config", ".git", "credentials", "backup", "dump",
+    )
+    if "text/html" in ctype and any(
+        path.lower().endswith(s) or s in path.lower() for s in non_html_suffixes
+    ):
+        return None
+    if "text/html" in ctype and body.lstrip().startswith(b"<"):
+        # HTML shell served for what should be a text/binary asset — skip.
         return None
     if not _body_indicates_hit(path, body):
         return None

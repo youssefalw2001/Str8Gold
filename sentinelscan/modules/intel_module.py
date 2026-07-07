@@ -16,6 +16,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from ..findings import Finding, FindingBucket, Severity
+from ..intel_allowlist import LEGIT_INFRASTRUCTURE_HOSTS
 from ..intel_data import (
     KNOWN_DRAINER_ETH,
     KNOWN_DRAINER_SOL,
@@ -43,6 +44,12 @@ def _load_merged() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
         eth |= cached.eth_addresses
         sol |= cached.sol_addresses
         hosts |= cached.hosts
+    # Filter out well-known legitimate infrastructure hosts even if a feed
+    # listed them — feeds sometimes include phishing URLs like
+    # `https://twitter.com/scammer` which our normalizer reduces to the bare
+    # domain. Applying the allowlist here prevents that noise from ever
+    # reaching a Finding.
+    hosts -= LEGIT_INFRASTRUCTURE_HOSTS
     _MERGED_ETH = frozenset(eth)
     _MERGED_SOL = frozenset(sol)
     _MERGED_HOSTS = frozenset(hosts)
@@ -60,6 +67,13 @@ _ETH_ADDR = re.compile(r"\b0x[a-fA-F0-9]{40}\b")
 # to be surrounded by non-b58 chars and reject common English words masquerading
 # as base58 by demanding an uppercase letter somewhere.
 _SOL_ADDR = re.compile(r"(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,44}(?![1-9A-HJ-NP-Za-km-z])")
+# Hostname-shaped tokens. Extract from bundle content once, then set-intersect
+# against the threat-intel host set. This turns a 259k * N substring scan
+# into a single regex pass + one hash lookup per candidate.
+_HOSTNAME_TOKEN = re.compile(
+    r"\b(?:[a-z0-9](?:[a-z0-9\-]{0,61}[a-z0-9])?\.){1,4}"
+    r"[a-z]{2,24}\b"
+)
 
 
 def _plausible_sol_pubkey(candidate: str) -> bool:
@@ -135,10 +149,15 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
                     ),
                 ))
 
-        # 3) Phishing / drainer-kit infra hosts referenced anywhere in the bundle
+        # 3) Phishing / drainer-kit infra hosts referenced anywhere in the bundle.
+        # Extract hostname-shaped tokens once, then set-intersect. This is O(N)
+        # in content size instead of O(N * |suspicious_hosts|), which matters
+        # once the threat-intel cache grows past a few thousand entries.
         low_content = content.lower()
-        for host in suspicious_hosts:
-            if host in low_content and host not in reported_hosts:
+        candidate_hosts = set(_HOSTNAME_TOKEN.findall(low_content))
+        matched_hosts = candidate_hosts & suspicious_hosts
+        for host in matched_hosts:
+            if host not in reported_hosts:
                 reported_hosts.add(host)
                 bucket.add(Finding(
                     module="intel.host",

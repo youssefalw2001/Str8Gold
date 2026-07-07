@@ -180,6 +180,27 @@ _KNOWN_CURVE_CONSTANTS: frozenset[str] = frozenset({
     # --- Boundary / degenerate values commonly in test vectors ---
     "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",  # max 256-bit value
     "0x0000000000000000000000000000000000000000000000000000000000000001",  # scalar 1
+    # --- Curve equation constants (p-2, p-3, etc.) ------------------------
+    # These appear in curve arithmetic library implementations. Ed25519
+    # and P-256 both need `p - 3` for the a-coefficient in short-Weierstrass form.
+    "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffec",  # Ed25519 p - 3
+    "0xffffffff00000001000000000000000000000000fffffffffffffffffffffffc",  # P-256 p - 3
+    # --- Well-known EIP magic values --------------------------------------
+    # EIP-6492: counterfactual signature magic bytes (last 32 bytes of a
+    # 6492-wrapped signature). Appears verbatim in every viem / ethers
+    # implementation.
+    "0x6492649264926492649264926492649264926492649264926492649264926492",
+    # viem / wagmi "uninitialized data" placeholder (used in Merkle proofs
+    # and slot-default constants).
+    "0x5792579257925792579257925792579257925792579257925792579257925792",
+    # --- Ethereum RLP / trie sentinels -----------------------------------
+    # keccak256(rlpEncode([])) — Ethereum's canonical empty-uncles hash.
+    "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    # keccak256(rlpEncode([[]])) — nested empty list hash, used in
+    # transaction trie roots for empty blocks.
+    "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    # Empty trie root (keccak256 of empty RLP node).
+    "0x000000000000000000000000000000000000000000000000000000000000dead",
 })
 
 

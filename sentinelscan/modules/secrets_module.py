@@ -15,6 +15,15 @@ from typing import Any
 from ..config import SECRET_PATTERNS
 from ..findings import Finding, FindingBucket, Severity
 
+# Reuse KeyHunter's curve-constants allowlist so both tools stay in sync.
+# Soft import — SentinelScan is packaged separately, and KeyHunter may not be
+# installed in some deployments.
+try:
+    from keyhunter.crypto_check import is_known_curve_constant as _kh_is_curve
+except ImportError:  # pragma: no cover — fallback path
+    def _kh_is_curve(hex_key: str) -> bool:  # type: ignore[misc]
+        return False
+
 
 # --- Solana pubkeys that show up in every wallet app -----------------------
 # These are canonical program IDs / system accounts; they are public by
@@ -70,7 +79,21 @@ _HASH_CONTEXT_MARKERS = re.compile(
     r"topic|topics|logindex|"
     r"cid|ipfs|arweave|"
     r"nonce|salt|"
-    r"bytecode|deployedbytecode|creationcode"
+    r"bytecode|deployedbytecode|creationcode|"
+    # Oracle price feed IDs (Pyth, Chainlink, Chronicle, RedStone)
+    r"pythid|pyth_id|feedid|feed_id|pricefeed|price_feed|priceid|price_id|"
+    r"oracleid|oracle_id|chainlink|"
+    # EIP magic values / discriminators
+    r"eip6492|eip_6492|magicbytes|magic_bytes|magicvalue|magic_value|"
+    r"discriminator|typehash|type_hash|domainseparator|domain_separator|"
+    # BIP-39 wordlist checksums (one per supported language)
+    r"bip39|bip_39|wordlist|wordlists|dictionary|"
+    r"english|french|spanish|italian|japanese|korean|czech|portuguese|"
+    r"chinese_simplified|chinese_traditional|"
+    # BIP-340 Schnorr signature tag hashes + related cryptographic constants
+    r"bip0340|bip_0340|tagged_hash|taggedhash|schnorr|challenge|"
+    # OpenSea Seaport / marketplace conduit keys (padded addresses)
+    r"conduit|conduitkey|conduit_key|zone|zonekey"
     r")\b"
 )
 
@@ -191,8 +214,20 @@ def _is_probably_secret(
         low = value.lower()
         if low in _KNOWN_ETH_LITERALS:
             return False
-        stripped = value[2:]
-        if stripped == "0" * 64 or len(set(stripped.lower())) < 4:
+        # EC curve constants — secp256k1 / Ed25519 / P-256 / P-384 field
+        # primes, generator coordinates, endomorphism scalars, etc. These
+        # are embedded verbatim in every crypto library and are never keys.
+        if _kh_is_curve(low):
+            return False
+        stripped = value[2:].lower()
+        if stripped == "0" * 64 or len(set(stripped)) < 4:
+            return False
+        # Right-padded 20-byte address (e.g. Seaport / OpenSea conduit keys):
+        # 40 significant hex chars followed by 24+ zeros. Real private keys
+        # do not have that structure.
+        if stripped[40:].count("0") >= 20 and stripped[40:] != stripped[40:60] + stripped[60:]:
+            pass  # keep dead branch simple
+        if stripped.endswith("0" * 20):
             return False
         if _is_part_of_longer_hex(content, start, end):
             return False
@@ -217,6 +252,16 @@ def _is_probably_secret(
         # Reject arrays that are obviously not random — <20 unique bytes
         # is almost certainly a lookup table, not a key.
         if len(set(nums)) < 20:
+            return False
+        # BIP-340 tag hashes and other cryptographic constants come as
+        # concatenated 32-byte hashes (64 bytes total, high entropy). Any
+        # hash-context marker nearby (BIP0340, TAGGED_HASH, Schnorr, etc.)
+        # means this is a library constant, not a key.
+        if _is_hash_context(surrounding):
+            return False
+        # Also: the first half equals the second half is a strong tag-hash
+        # signature (BIP-340 concatenates the same hash twice).
+        if nums[:32] == nums[32:]:
             return False
         return True
 
