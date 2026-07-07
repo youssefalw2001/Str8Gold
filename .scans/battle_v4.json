@@ -1,0 +1,2550 @@
+{
+  "https://magiceden.io": {
+    "INFO": 2,
+    "LOW": 11,
+    "MEDIUM": 30,
+    "HIGH": 15,
+    "CRITICAL": 25,
+    "TOTAL": 83,
+    "risk": {
+      "score": 96.3,
+      "verdict": "MALICIOUS",
+      "reasons": [
+        "[intel.host] Phishing / drainer infra reference: fp.io (+55.0)",
+        "[intel.host] Phishing / drainer infra reference: artopia.dev (+55.0)",
+        "[wallet.intent] Wallet intent decoded: setApprovalForAll (+44.0)",
+        "[wallet.intent] Wallet intent decoded: eth_sign (+44.0)",
+        "[wallet.intent] Wallet intent decoded: eth_sign (+44.0)"
+      ],
+      "critical": 25,
+      "high": 15
+    },
+    "findings": [
+      {
+        "module": "intel.host",
+        "severity": "CRITICAL",
+        "title": "Phishing / drainer infra reference: artopia.dev",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Host appears on curated phishing / drainer-kit infrastructure lists (seed recovery scams, wallet verification impersonation, fake airdrop claim sites).",
+        "evidence": "artopia.dev",
+        "remediation": "Remove the reference immediately, audit commit history, rotate credentials, notify users if signatures were requested during the exposure window.",
+        "references": [],
+        "ts": 1783446456.7417712
+      },
+      {
+        "module": "intel.host",
+        "severity": "CRITICAL",
+        "title": "Phishing / drainer infra reference: fp.io",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Host appears on curated phishing / drainer-kit infrastructure lists (seed recovery scams, wallet verification impersonation, fake airdrop claim sites).",
+        "evidence": "fp.io",
+        "remediation": "Remove the reference immediately, audit commit history, rotate credentials, notify users if signatures were requested during the exposure window.",
+        "references": [],
+        "ts": 1783446456.7417629
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "(null==i&&(i=a.replace(/([A-Z])/g,\" $1\").toLowerCase().substring(1).split(\" \"),\"0x3c8acc1e7b08d8e76f9fda015ef48dc8c710a73cb7e0f77b2c18a9b5a7adde60\"!==r.b.check(e)))throw i=null,Error(\"BIP39 Wordlist for en (English) FAILED\")}c",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0582879
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": ",0xaa36a7:\"0x33c551effdf1dbde4ffeaa133b2757819bd1353d\"},AlienswapConduitKey:{1:\"0xb9f312a053a074bc69bbae4caa423d74b1301cc6000000000000000000000000\",10:\"0xffa0cb9f057d077d85655be8823961c4fd4cb56a000000000000000000000000\",204:\"0",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.067799
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "Key:{1:\"0xb9f312a053a074bc69bbae4caa423d74b1301cc6000000000000000000000000\",10:\"0xffa0cb9f057d077d85655be8823961c4fd4cb56a000000000000000000000000\",204:\"0xc813078eeddf805768627d63bfb7043e1c5af7ff000000000000000000000000\",5001:",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0678205
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "0\",10:\"0xffa0cb9f057d077d85655be8823961c4fd4cb56a000000000000000000000000\",204:\"0xc813078eeddf805768627d63bfb7043e1c5af7ff000000000000000000000000\",5001:\"0x7e727520b29773e7f23a8665649197aaf064cef1000000000000000000000000\",8453",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.06784
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": ",204:\"0xc813078eeddf805768627d63bfb7043e1c5af7ff000000000000000000000000\",5001:\"0x7e727520b29773e7f23a8665649197aaf064cef1000000000000000000000000\",8453:\"0xffa0cb9f057d077d85655be8823961c4fd4cb56a000000000000000000000000\",4216",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0678582
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "x00005ea00ac477b1030ce78506496e8c2de24bf5\"}},SeaportBase:{OpenseaConduitKey:{1:\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",10:\"0x0000007b02230091a7ed01230072f7006a004d60a8d4e71d599b8104250f0000\",56:\"0x",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0682387
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "71\",80094:\"0x1e0049783f008a0085193e00003d00cd54003c71\"},ReservoirConduitKey:{1:\"0xf3d63166f0ca56c3c1a3508fce03ff0cf3fb691e000000000000000000000000\",10:\"0xf3d63166f0ca56c3c1a3508fce03ff0cf3fb691e000000000000000000000000\",56:\"0x",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0685477
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "fc\",80094:\"0xfbf166299d3c012de9efec0240d12756c1f4c0fc\"},MagicedenConduitKey:{1:\"0x87328c9043e7bf343695554eaaf5a8892f7205e3000000000000000000000000\",56:\"0x87328c9043e7bf343695554eaaf5a8892f7205e3000000000000000000000000\",137:\"0",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0695403
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "4b1:\"0x2a72eb8cf0233a3dc6198683c83b1078de6fa2b0\"},ConduitControllerCodeHash:{1:\"0x023d904f2503c37127200ca07b976c3a53cc562623f67023115bf311f5805059\",10:\"0x023d904f2503c37127200ca07b976c3a53cc562623f67023115bf311f5805059\",56:\"0x",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0698245
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "4326:\"0x023d904f2503c37127200ca07b976c3a53cc562623f67023115bf311f5805059\",5001:\"0xfde822a5f8cca372c4a13e06a9a2baea0f8a45e42347603e34607fab3aacea4c\",6342:\"0x023d904f2503c37127200ca07b976c3a53cc562623f67023115bf311f5805059\",6900",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0701182
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: ethereum_private_key",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `ethereum_private_key` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "976c3a53cc562623f67023115bf311f5805059\"},ConduitControllerRuntimeCodeHash:{324:\"0x010001a799febe18e7c003c281bb49671a53ddfbd358b272cd6fb7e012ab42a9\",2741:\"0x010001a799febe18e7c003c281bb49671a53ddfbd358b272cd6fb7e012ab42a9\",1112",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446450.0707214
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": " list\",\"KeyAgg coefficient\"],t.TAGGED_HASH_PREFIXES={\"BIP0340/challenge\":r.from([123,181,45,122,159,239,88,50,62,177,191,122,64,125,179,130,210,243,242,216,27,177,34,79,73,254,81,143,109,72,211,124,123,181,45,122,159,239,88,50,62,177,191,122,64,125,179,130,210,243,242,216,27,177,34,79,73,254,81,143,109,72,211,124]),\"BIP0340/aux\":r.from([241,239,78,94,192,99,202,218,109,148,202,250,157,152,126",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.9677668
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "10,243,242,216,27,177,34,79,73,254,81,143,109,72,211,124]),\"BIP0340/aux\":r.from([241,239,78,94,192,99,202,218,109,148,202,250,157,152,126,160,105,38,88,57,236,193,31,151,45,119,165,46,216,193,204,144,241,239,78,94,192,99,202,218,109,148,202,250,157,152,126,160,105,38,88,57,236,193,31,151,45,119,165,46,216,193,204,144]),\"BIP0340/nonce\":r.from([7,73,119,52,167,155,203,53,91,155,140,125,3,79,18,28,2",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.9677992
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": ",38,88,57,236,193,31,151,45,119,165,46,216,193,204,144]),\"BIP0340/nonce\":r.from([7,73,119,52,167,155,203,53,91,155,140,125,3,79,18,28,244,52,215,62,247,45,218,25,135,0,97,251,82,191,235,47,7,73,119,52,167,155,203,53,91,155,140,125,3,79,18,28,244,52,215,62,247,45,218,25,135,0,97,251,82,191,235,47]),TapLeaf:r.from([174,234,143,220,66,8,152,49,5,115,75,88,8,29,30,38,56,211,95,2",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.9678264
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "9,18,28,244,52,215,62,247,45,218,25,135,0,97,251,82,191,235,47]),TapLeaf:r.from([174,234,143,220,66,8,152,49,5,115,75,88,8,29,30,38,56,211,95,28,181,64,8,212,211,87,202,3,190,120,233,238,174,234,143,220,66,8,152,49,5,115,75,88,8,29,30,38,56,211,95,28,181,64,8,212,211,87,202,3,190,120,233,238]),TapBranch:r.from([25,65,161,242,229,110,185,95,162,169,241,148,190,92,1,247,33",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.9678485
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "30,38,56,211,95,28,181,64,8,212,211,87,202,3,190,120,233,238]),TapBranch:r.from([25,65,161,242,229,110,185,95,162,169,241,148,190,92,1,247,33,111,51,237,130,176,145,70,52,144,208,91,245,22,160,21,25,65,161,242,229,110,185,95,162,169,241,148,190,92,1,247,33,111,51,237,130,176,145,70,52,144,208,91,245,22,160,21]),TapSighash:r.from([244,10,72,223,75,42,112,200,180,146,75,242,101,70,97,237,61",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.9678702
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "47,33,111,51,237,130,176,145,70,52,144,208,91,245,22,160,21]),TapSighash:r.from([244,10,72,223,75,42,112,200,180,146,75,242,101,70,97,237,61,149,253,102,163,19,235,135,35,117,151,198,40,228,160,49,244,10,72,223,75,42,112,200,180,146,75,242,101,70,97,237,61,149,253,102,163,19,235,135,35,117,151,198,40,228,160,49]),TapTweak:r.from([232,15,225,99,156,156,160,80,227,175,27,57,193,67,198,62,66,1",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.967891
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "37,61,149,253,102,163,19,235,135,35,117,151,198,40,228,160,49]),TapTweak:r.from([232,15,225,99,156,156,160,80,227,175,27,57,193,67,198,62,66,156,188,235,21,217,64,251,181,197,161,244,175,87,197,233,232,15,225,99,156,156,160,80,227,175,27,57,193,67,198,62,66,156,188,235,21,217,64,251,181,197,161,244,175,87,197,233]),\"KeyAgg list\":r.from([72,28,151,28,60,11,70,215,240,178,117,174,89,141,78,44,1",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.967911
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "156,188,235,21,217,64,251,181,197,161,244,175,87,197,233]),\"KeyAgg list\":r.from([72,28,151,28,60,11,70,215,240,178,117,174,89,141,78,44,126,215,49,156,89,74,92,110,199,158,160,212,153,2,148,240,72,28,151,28,60,11,70,215,240,178,117,174,89,141,78,44,126,215,49,156,89,74,92,110,199,158,160,212,153,2,148,240]),\"KeyAgg coefficient\":r.from([191,201,4,3,77,28,136,232,200,14,34,229,61,36,86,",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.967931
+      },
+      {
+        "module": "secrets",
+        "severity": "CRITICAL",
+        "title": "Exposed secret: solana_keypair_array",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern `solana_keypair_array` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "49,156,89,74,92,110,199,158,160,212,153,2,148,240]),\"KeyAgg coefficient\":r.from([191,201,4,3,77,28,136,232,200,14,34,229,61,36,86,109,100,130,78,214,66,114,129,192,145,0,249,77,205,82,201,129,191,201,4,3,77,28,136,232,200,14,34,229,61,36,86,109,100,130,78,214,66,114,129,192,145,0,249,77,205,82,201,129])},t.taggedHash=l},18738:e=>{\"use strict\";var t=!!(\"undefined\"!=typeof window&&w",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446449.9679515
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "CRITICAL",
+        "title": "Wallet intent decoded: eth_sign",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js",
+        "detail": "eth_sign signs arbitrary 32-byte digests. Wallets warn heavily; if the site coerces users past the warning, that is a red flag. \u2014 eth_sign primitive present \u2014 signs arbitrary 32-byte digests (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "ionalEvents:[\"chainChanged\",\"accountsChanged\"],optionalMethods:[\"eth_chainId\",\"eth_signTypedData\",\"eth_signTransaction\",\"eth_sign\",\"personal_sign\",\"eth_sendTransaction\",\"eth_signTypedData_v4\",\"wallet_switchEthereumChain\",\"wallet_addEthereumChain\"],pr",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446454.8728156
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "CRITICAL",
+        "title": "Wallet intent decoded: eth_sign",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "eth_sign signs arbitrary 32-byte digests. Wallets warn heavily; if the site coerces users past the warning, that is a red flag. \u2014 eth_sign primitive present \u2014 signs arbitrary 32-byte digests (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "===n))throw b.rpc.invalidParams({message:\"'args.params' must be an object or array if provided.\",data:e});switch(t){case\"eth_sign\":case\"eth_signTypedData_v2\":case\"eth_subscribe\":case\"eth_unsubscribe\":throw b.provider.unsupportedMethod()}}let ex=\"acco",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446455.1244044
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "CRITICAL",
+        "title": "Wallet intent decoded: setApprovalForAll",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "ERC-721 / ERC-1155 mass approval. Grants the operator authority over every NFT in the collection until explicitly revoked. \u2014 setApprovalForAll(operator, true) \u2014 mass NFT approval granted (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "{async isValid(){return this.contract.supportsInterface(\"0x80ac58cd\")}async approve(e,t){return this.contract.connect(e).setApprovalForAll(t,!0)}approveTransaction(e,t){let n=this.contract.interface.encodeFunctionData(\"setApprovalForAll\",[t,!0]);return{from:e,to:t",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446454.925763
+      },
+      {
+        "module": "dom.postmessage",
+        "severity": "HIGH",
+        "title": "postMessage handler without origin validation",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "detail": "1 `message` listener(s) present in this asset with no `event.origin` comparison detected \u2014 cross-window messages from any origin will be trusted.",
+        "evidence": "i.importScripts&&ay&&\"file:\"!==ay.protocol&&!a(Ay)?(uy=Ay,i.addEventListener(\"message\",Py,!1)):uy=Oy in Et(\"script\")?function(t){De.appendChild(Et(\"script\"))[Oy]=function(){De.removeChild(this),xy(t)}}:function(t){setTimeout(Ry(t),0)});var jy={set:vy,clear:dy},ky=function(){this.head=null",
+        "remediation": "Validate `event.origin` against an explicit allowlist before reading `event.data`. For wallet UIs this is a common takeover vector.",
+        "references": [],
+        "ts": 1783446447.593841
+      },
+      {
+        "module": "transport.headers",
+        "severity": "HIGH",
+        "title": "Missing security header: content-security-policy",
+        "target": "https://magiceden.io",
+        "detail": "Expected: restrictive policy required.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `content-security-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.79327
+      },
+      {
+        "module": "transport.headers",
+        "severity": "HIGH",
+        "title": "Missing security header: strict-transport-security",
+        "target": "https://magiceden.io",
+        "detail": "Expected: max-age=31536000; includeSubDomains.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `strict-transport-security` on every response.",
+        "references": [],
+        "ts": 1783446427.7932677
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "Solana signer\");try{return(0,l.US)(e,{signAllTransactions:t=>r(this,void 0,void 0,function*(){return yield this.sync(),e.signAllTransactions(t)}),signAndSendTransaction:(t,...n)=>r(this,void 0,void 0,function*(){return yield this.sync(),e.signAndSendTransaction(t",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446454.9014132
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/f5fcc499-3f16ac0ed022fd80.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "ll!=(r=n.feePayer)?r:this.wallet.publicKey,n.recentBlockhash=s,i.forEach(t=>{n.partialSign(t)}),n}}),c=await this.wallet.signAllTransactions(a),u=[];for(let t=0;t<a.length;t+=1){let s=c[t],a=s.serialize();try{u.push(await tt(this.connection,a,e))}catch(t){if(t in",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446455.239316
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: createCloseAccountInstruction",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Closes an SPL token account and reclaims rent lamports \u2014 used by drainers to sweep dust and closed-account rent. \u2014 SPL close-account instruction \u2014 used by drainers to reclaim rent (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "t,n,r){let a,i;tm(n)?(a=n.publicKey,i=[n]):(a=n,i=r),await tl(\"CloseAccount\",this.connection,new l.Transaction().add(tx.createCloseAccountInstruction(this.programId,e,t,a,r)),this.payer,...i)}async freezeAccount(e,t,n){let r,a;tm(t)?(r=t.publicKey,a=[t]):(r=t,a=n),await tl(\"FreezeAccount\",thi",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446455.2307172
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset next.cdn.magiceden.dev)",
+        "evidence": "his,{ixnArgs:r,...n})}async handlePreppedTransaction(e){if(!(0,r._)(this,e_))throw new B.kW;let t=await (0,r._)(this,e_).signAllTransactions([e]);if(!t||0===t.length)throw Error(\"Failed to sign transaction\");let[n]=t;return this.broadcastTransaction(n,new Date)}asy",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446455.2154026
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/4626-b5acd66e1f2b480b.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "sionedTransaction(e)?e.sign([this.keypair]):e.partialSign(this.keypair),e}async signAllTransactions(e){return Promise.all(e.map(this.signTransaction))}constructor(e){this.keypair=e",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446454.6718163
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "nAllTransactions:t=>r(this,void 0,void 0,function*(){return yield this.sync(),e.signAllTransactions(t)}),signAndSendTransaction:(t,...n)=>r(this,void 0,void 0,function*(){return yi",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.3893125
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "tAccountInfo(w),b=_&&_.owner.equals(s.sy)?s.sy:s.x5,k=null==(h=null==(v=yield e.getTokenAccountsByOwner(g,{mint:w}))?void 0:v.value[0])?void 0:h.pubkey;if(!k)throw Error(\"Source token",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.4052997
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/f5fcc499-3f16ac0ed022fd80.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "y,n.recentBlockhash=s,i.forEach(t=>{n.partialSign(t)}),n}}),c=await this.wallet.signAllTransactions(a),u=[];for(let t=0;t<a.length;t+=1){let s=c[t],a=s.serialize();try{u.push(await",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446454.662963
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "Transaction(e){if(!(0,r._)(this,e_))throw new B.kW;let t=await (0,r._)(this,e_).signAllTransactions([e]);if(!t||0===t.length)throw Error(\"Failed to sign transaction\");let[n]=t;retu",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8268352
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": " to get token accounts owned by account ${e.toBase58()}`);return l.result}async getParsedTokenAccountsByOwner(e,t,n){let r=[e.toBase58()];\"mint\"in t?r.push({mint:t.mint.toBase58()}):r.push(",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8431542
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": ",t){return r(this,void 0,void 0,function*(){let n=new Map((yield i.TokenAccount.getTokenAccountsByOwner(e,t)).map(({data:e})=>[e.mint.toString(),e]));return(yield w.findMany(e)).filte",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8433192
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: setApprovalForAll \u2014 mass NFT approval, prime drainer vector",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "portsInterface(\"0x80ac58cd\")}async approve(e,t){return this.contract.connect(e).setApprovalForAll(t,!0)}approveTransaction(e,t){let n=this.contract.interface.encodeFunctionData(\"",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.6826117
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap` loaded without an `integrity=` attribute.",
+        "evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap\" rel=\"stylesheet\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5873141
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/css/d00a07a09b86e761.css` loaded without an `integrity=` attribute.",
+        "evidence": "<link data-n-g=\"\" href=\"https://next.cdn.magiceden.dev/_next/static/css/d00a07a09b86e761.css\" rel=\"stylesheet\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.58739
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/css/c2df4121ffab1dda.css` loaded without an `integrity=` attribute.",
+        "evidence": "<link data-n-g=\"\" href=\"https://next.cdn.magiceden.dev/_next/static/css/c2df4121ffab1dda.css\" rel=\"stylesheet\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5874271
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/css/b03bf791db8e5955.css` loaded without an `integrity=` attribute.",
+        "evidence": "<link data-n-p=\"\" href=\"https://next.cdn.magiceden.dev/_next/static/css/b03bf791db8e5955.css\" rel=\"stylesheet\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5874612
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/polyfills-42372ed130431b0a.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" nomodule=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/polyfills-42372ed130431b0a.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5874918
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/webpack-1f60437e40046604.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/webpack-1f60437e40046604.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5875173
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/framework-cc28b42c8370d91b.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/framework-cc28b42c8370d91b.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5875413
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/main-fd5923a0a129289f.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/main-fd5923a0a129289f.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.587565
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/mantine-c46389b0bc2926d1.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/mantine-c46389b0bc2926d1.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5875907
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5876148
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5876386
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/f5fcc499-3f16ac0ed022fd80.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/f5fcc499-3f16ac0ed022fd80.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5876608
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/3028-d1e6ed814a293a9b.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/3028-d1e6ed814a293a9b.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5876822
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/4626-b5acd66e1f2b480b.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/4626-b5acd66e1f2b480b.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5877059
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/7219-c2e2ca4f7f9f626c.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/7219-c2e2ca4f7f9f626c.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5877264
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/4470-af490ae914dda35b.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/4470-af490ae914dda35b.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5877473
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/2698-a98d1bb89413e45a.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/2698-a98d1bb89413e45a.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5877676
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/6407-60949444d51442f6.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/6407-60949444d51442f6.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5877883
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/5557-1313d967b33b648a.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/5557-1313d967b33b648a.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.587809
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/2504-7afe115f0bc4a749.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/2504-7afe115f0bc4a749.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5878294
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/chunks/pages/index-d8f4b31701a90f15.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/chunks/pages/index-d8f4b31701a90f15.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5878506
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/oWB5HiDq_-ni3fNNZvc3a/_buildManifest.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/oWB5HiDq_-ni3fNNZvc3a/_buildManifest.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5878713
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://magiceden.io",
+        "detail": "External asset `https://next.cdn.magiceden.dev/_next/static/oWB5HiDq_-ni3fNNZvc3a/_ssgManifest.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" src=\"https://next.cdn.magiceden.dev/_next/static/oWB5HiDq_-ni3fNNZvc3a/_ssgManifest.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446447.5878913
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-embedder-policy",
+        "target": "https://magiceden.io",
+        "detail": "Expected: require-corp.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-embedder-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.7932792
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-opener-policy",
+        "target": "https://magiceden.io",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-opener-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.7932782
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-resource-policy",
+        "target": "https://magiceden.io",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-resource-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.7932804
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: permissions-policy",
+        "target": "https://magiceden.io",
+        "detail": "Expected: restrictive feature policy.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `permissions-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.793277
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: referrer-policy",
+        "target": "https://magiceden.io",
+        "detail": "Expected: strict-origin-when-cross-origin or stricter.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `referrer-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.7932756
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: x-content-type-options",
+        "target": "https://magiceden.io",
+        "detail": "Expected: nosniff.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `x-content-type-options` on every response.",
+        "references": [],
+        "ts": 1783446427.7932746
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: x-frame-options",
+        "target": "https://magiceden.io",
+        "detail": "Expected: DENY or SAMEORIGIN.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `x-frame-options` on every response.",
+        "references": [],
+        "ts": 1783446427.7932727
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "Version disclosure via server",
+        "target": "https://magiceden.io",
+        "detail": "server: cloudflare",
+        "evidence": null,
+        "remediation": "Strip the `server` header at the CDN/reverse-proxy layer.",
+        "references": [],
+        "ts": 1783446427.7932844
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "Version disclosure via x-powered-by",
+        "target": "https://magiceden.io",
+        "detail": "x-powered-by: Next.js",
+        "evidence": null,
+        "remediation": "Strip the `x-powered-by` header at the CDN/reverse-proxy layer.",
+        "references": [],
+        "ts": 1783446427.7932863
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "LOW",
+        "title": "Wallet intent decoded: approve",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "ERC-20 approve. If amount is unbounded (MaxUint256 / 2^256-1), the spender can drain the token indefinitely without another prompt. \u2014 intent present but arguments not statically resolvable",
+        "evidence": "ta:r}}async approve(e,t){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:ra;return this.contract.connect(e).approve(t,n)}approveTransaction(e,t){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:ra,r=this.contract.interface.encod",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446454.9138827
+      },
+      {
+        "module": "web3.rpc",
+        "severity": "LOW",
+        "title": "Public RPC used from client: mainnet-beta.solana.com",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js",
+        "detail": "Public RPC endpoints throttle aggressively, leak query patterns, and offer no MEV protection. Move to a private RPC (Helius, Triton, QuickNode) behind a server proxy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.676074
+      },
+      {
+        "module": "web3.rpc",
+        "severity": "LOW",
+        "title": "Public RPC used from client: mainnet-beta.solana.com",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Public RPC endpoints throttle aggressively, leak query patterns, and offer no MEV protection. Move to a private RPC (Helius, Triton, QuickNode) behind a server proxy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446454.6618955
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: eth_sign / signTypedData usage \u2014 audit for blind-signing",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/dynamic-742d17e752be8498.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "k());if(e instanceof m.kW||e instanceof m.vx)throw new X.vx(e);throw e})}if(i&&\"eth_signTypedData_v4\"===l){let[,e]=null!=s?s:[];return i({args:o,message:e,provider:d}).catch(e=>{if(",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.3350418
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: Checked SPL transfer instruction",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "(s=n,o=r),await tl(\"TransferChecked\",this.connection,new l.Transaction().add(tx.createTransferCheckedInstruction(this.programId,e,this.publicKey,t,s,r,a,i)),this.payer,...o)}async approveChecke",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8372056
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: SOL transfer instruction \u2014 verify recipient origin",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "ty:l,mint:n,name:u,symbol:d,uri:h,additionalMetadata:[]},y);return b>0&&g.add(a.SystemProgram.transfer({fromPubkey:t.publicKey,toPubkey:n,lamports:b})),g.add((0,i.createInitializeInst",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8295395
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: SPL token transfer instruction",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "s=[n]):(i=n,s=r),await tl(\"Transfer\",this.connection,new l.Transaction().add(tx.createTransferInstruction(this.programId,e,t,i,r,a)),this.payer,...s)}async approve(e,t,n,r,a){let i,s;tm(",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8334064
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "o.from(e.tx.data))),versionedTransaction:r=(null==(t=e.v0)?void 0:t.txSigned)?z.VersionedTransaction.deserialize(eo.from(e.v0.txSigned.data)):(null==(n=e.v0)?void 0:n.tx)?z.VersionedTransactio",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.8269343
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: eth_sign / signTypedData usage \u2014 audit for blind-signing",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/pages/_app-36ecdf04847943f2.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "\"'args.params' must be an object or array if provided.\",data:e});switch(t){case\"eth_sign\":case\"eth_signTypedData_v2\":case\"eth_subscribe\":case\"eth_unsubscribe\":throw b.pr",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446453.676587
+      },
+      {
+        "module": "intel.third_party",
+        "severity": "INFO",
+        "title": "Third-party JS origin loaded: magiceden.us",
+        "target": "https://magiceden.us/__ENV.js",
+        "detail": "Executable JavaScript is fetched from magiceden.us, which differs from the primary origin magiceden.io. Every such origin is a supply-chain dependency.",
+        "evidence": null,
+        "remediation": "Prefer self-hosting critical bundles. If cross-origin loading is required, pin with Subresource Integrity and monitor the target's certificate + CNAME chain.",
+        "references": [],
+        "ts": 1783446455.5070891
+      },
+      {
+        "module": "intel.third_party",
+        "severity": "INFO",
+        "title": "Third-party JS origin loaded: next.cdn.magiceden.dev",
+        "target": "https://next.cdn.magiceden.dev/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "detail": "Executable JavaScript is fetched from next.cdn.magiceden.dev, which differs from the primary origin magiceden.io. Every such origin is a supply-chain dependency.",
+        "evidence": null,
+        "remediation": "Prefer self-hosting critical bundles. If cross-origin loading is required, pin with Subresource Integrity and monitor the target's certificate + CNAME chain.",
+        "references": [],
+        "ts": 1783446455.5165184
+      }
+    ]
+  },
+  "https://blur.io": {
+    "INFO": 1,
+    "LOW": 6,
+    "MEDIUM": 7,
+    "HIGH": 1,
+    "CRITICAL": 0,
+    "TOTAL": 15,
+    "risk": {
+      "score": 46.1,
+      "verdict": "SUSPECT",
+      "reasons": [
+        "[dom.postmessage] postMessage handler without origin validation (+12.6)",
+        "[dom.sri] External script without Subresource Integrity (+3.6)",
+        "[transport.headers] Missing security header: x-content-type-options (+3.2)",
+        "[transport.headers] Missing security header: referrer-policy (+3.2)",
+        "[transport.headers] Missing security header: permissions-policy (+3.2)"
+      ],
+      "critical": 0,
+      "high": 1
+    },
+    "findings": [
+      {
+        "module": "dom.postmessage",
+        "severity": "HIGH",
+        "title": "postMessage handler without origin validation",
+        "target": "https://blur.io/homepage/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js",
+        "detail": "1 `message` listener(s) present in this asset with no `event.origin` comparison detected \u2014 cross-window messages from any origin will be trusted.",
+        "evidence": "ild(this),of(t)}}:function(t){setTimeout(af(t),0)}:(Gc=sf,n.addEventListener(\"message\",uf,!1)));var cf,ff,lf,hf,pf,df,vf,gf,yf={set:Jc,clear:Qc},mf=R.f,bf=yf.set,wf=n.MutationObserver||n.WebKitMutationObserver,Sf=n.process,Ef=n.Promise,xf=\"process\"==h(Sf),Af=mf(n,\"queueMicrotask\"),Of=Af&&",
+        "remediation": "Validate `event.origin` against an explicit allowlist before reading `event.data`. For wallet UIs this is a common takeover vector.",
+        "references": [],
+        "ts": 1783446435.1807425
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://blur.io",
+        "detail": "External asset `https://www.googletagmanager.com/gtag/js?id=UA-224913115-1` loaded without an `integrity=` attribute.",
+        "evidence": "<script async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=UA-224913115-1\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446435.179177
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-embedder-policy",
+        "target": "https://blur.io",
+        "detail": "Expected: require-corp.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-embedder-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.88698
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-opener-policy",
+        "target": "https://blur.io",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-opener-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8869793
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-resource-policy",
+        "target": "https://blur.io",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-resource-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.886981
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: permissions-policy",
+        "target": "https://blur.io",
+        "detail": "Expected: restrictive feature policy.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `permissions-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8869781
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: referrer-policy",
+        "target": "https://blur.io",
+        "detail": "Expected: strict-origin-when-cross-origin or stricter.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `referrer-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8869767
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: x-content-type-options",
+        "target": "https://blur.io",
+        "detail": "Expected: nosniff.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `x-content-type-options` on every response.",
+        "references": [],
+        "ts": 1783446427.8869739
+      },
+      {
+        "module": "dns.tls",
+        "severity": "LOW",
+        "title": "Missing CAA record",
+        "target": "https://blur.io",
+        "detail": "No CAA record on blur.io. Any CA can issue certificates for this domain.",
+        "evidence": null,
+        "remediation": "Publish CAA restricting issuance to your CA(s), e.g. letsencrypt.org.",
+        "references": [],
+        "ts": 1783446427.0920422
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: base-uri",
+        "target": "https://blur.io",
+        "detail": "Directive `base-uri` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8869963
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: default-src",
+        "target": "https://blur.io",
+        "detail": "Directive `default-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8869932
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: object-src",
+        "target": "https://blur.io",
+        "detail": "Directive `object-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8869953
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: script-src",
+        "target": "https://blur.io",
+        "detail": "Directive `script-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8869944
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "Version disclosure via server",
+        "target": "https://blur.io",
+        "detail": "server: Vercel",
+        "evidence": null,
+        "remediation": "Strip the `server` header at the CDN/reverse-proxy layer.",
+        "references": [],
+        "ts": 1783446427.8869984
+      },
+      {
+        "module": "exposure",
+        "severity": "INFO",
+        "title": "Sensitive path exposed: /.well-known/security.txt",
+        "target": "https://blur.io",
+        "detail": "https://blur.io/.well-known/security.txt returned HTTP 200 with indicative content.",
+        "evidence": "Contact: https://blur.io/.well-known/fca717c708d0bd6380b70db5a8dfbe8f276776bca270cfd95e2caaa0eadb57e6\nExpires: 2027-10-01T00:00:00.001Z\n",
+        "remediation": "Block this path at the edge (CDN/WAF), remove the file from the deployment, and rotate any credentials that may have been disclosed.",
+        "references": [],
+        "ts": 1783446428.9236252
+      }
+    ]
+  },
+  "https://jup.ag": {
+    "INFO": 3,
+    "LOW": 15,
+    "MEDIUM": 8,
+    "HIGH": 5,
+    "CRITICAL": 0,
+    "TOTAL": 31,
+    "risk": {
+      "score": 69.6,
+      "verdict": "DANGEROUS",
+      "reasons": [
+        "[wallet.intent] Wallet intent decoded: eth_sign (+18.0)",
+        "[dom.postmessage] postMessage handler without origin validation (+12.6)",
+        "[web3.signature] Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern (+9.9)",
+        "[web3.signature] Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern (+9.9)",
+        "[web3.signature] Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing (+9.9)"
+      ],
+      "critical": 0,
+      "high": 5
+    },
+    "findings": [
+      {
+        "module": "dom.postmessage",
+        "severity": "HIGH",
+        "title": "postMessage handler without origin validation",
+        "target": "https://jup.ag/_next/static/chunks/polyfills-42372ed130431b0a.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "1 `message` listener(s) present in this asset with no `event.origin` comparison detected \u2014 cross-window messages from any origin will be trusted.",
+        "evidence": "i.importScripts&&ay&&\"file:\"!==ay.protocol&&!a(Ay)?(uy=Ay,i.addEventListener(\"message\",Py,!1)):uy=Oy in Et(\"script\")?function(t){De.appendChild(Et(\"script\"))[Oy]=function(){De.removeChild(this),xy(t)}}:function(t){setTimeout(Ry(t),0)});var jy={set:vy,clear:dy},ky=function(){this.head=null",
+        "remediation": "Validate `event.origin` against an explicit allowlist before reading `event.data`. For wallet UIs this is a common takeover vector.",
+        "references": [],
+        "ts": 1783446435.9255037
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: eth_sign",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "eth_sign signs arbitrary 32-byte digests. Wallets warn heavily; if the site coerces users past the warning, that is a red flag. \u2014 eth_sign primitive present \u2014 signs arbitrary 32-byte digests",
+        "evidence": "ousMethods(e){let{method:t}=e,r=e.params||[];switch(t){case\"eth_requestAccounts\":return this._eth_requestAccounts();case\"eth_sign\":return this._eth_sign(r);case\"eth_ecRecover\":return this._eth_ecRecover(r);case\"personal_sign\":return this._personal_si",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446440.593324
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "y,n.recentBlockhash=o,i.forEach(e=>{n.partialSign(e)}),n}}),l=await this.wallet.signAllTransactions(s),u=[];for(let e=0;e<s.length;e+=1){let o=l[e],s=o.serialize();try{u.push(await",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446439.4831538
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": " to get token accounts owned by account ${e.toBase58()}`);return s.result}async getParsedTokenAccountsByOwner(e,t,r){let n=[e.toBase58()];\"mint\"in t?n.push({mint:t.mint.toBase58()}):n.push(",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446439.5064285
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "row new ru(n.error,\"failed to get token account balance\");return n.result}async getTokenAccountsByOwner(e,t,r){let{commitment:n,config:i}=rV(r),a=[e.toBase58()];\"mint\"in t?a.push({min",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446439.507313
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://jup.ag",
+        "detail": "External asset `https://static.jup.ag/tv/charting_library/charting_library.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script defer=\"\" id=\"tradingview-widget-loading-script\" src=\"https://static.jup.ag/tv/charting_library/charting_library.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446435.924466
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-embedder-policy",
+        "target": "https://jup.ag",
+        "detail": "Expected: require-corp.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-embedder-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8139744
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-opener-policy",
+        "target": "https://jup.ag",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-opener-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8139732
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-resource-policy",
+        "target": "https://jup.ag",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-resource-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8139756
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: permissions-policy",
+        "target": "https://jup.ag",
+        "detail": "Expected: restrictive feature policy.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `permissions-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.813972
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: referrer-policy",
+        "target": "https://jup.ag",
+        "detail": "Expected: strict-origin-when-cross-origin or stricter.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `referrer-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.8139708
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: x-content-type-options",
+        "target": "https://jup.ag",
+        "detail": "Expected: nosniff.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `x-content-type-options` on every response.",
+        "references": [],
+        "ts": 1783446427.8139687
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "MEDIUM",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated",
+        "evidence": "ll!=(r=n.feePayer)?r:this.wallet.publicKey,n.recentBlockhash=o,i.forEach(e=>{n.partialSign(e)}),n}}),l=await this.wallet.signAllTransactions(s),u=[];for(let e=0;e<s.length;e+=1){let o=l[e],s=o.serialize();try{u.push(await ey(this.connection,s,t))}catch(e){if(e in",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446440.682945
+      },
+      {
+        "module": "dns.tls",
+        "severity": "LOW",
+        "title": "Missing CAA record",
+        "target": "https://jup.ag",
+        "detail": "No CAA record on jup.ag. Any CA can issue certificates for this domain.",
+        "evidence": null,
+        "remediation": "Publish CAA restricting issuance to your CA(s), e.g. letsencrypt.org.",
+        "references": [],
+        "ts": 1783446427.1261804
+      },
+      {
+        "module": "secrets",
+        "severity": "LOW",
+        "title": "Exposed secret: walletconnect_project_id",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern `walletconnect_project_id` matched in a client-shipped asset. Anything reachable from the browser is public.",
+        "evidence": "=>(0,P.e)({chain:e,transport:(0,ee.d)()}),connectors:[k({shimDisconnect:!0}),C({projectId:\"927848f28c257a3e24dacce25127d8d5\",metadata:{name:\"Moongate\",description:\"Moongate Wallet\",url:\"https://moongate.o",
+        "remediation": "Rotate the credential immediately, remove it from the client bundle, and move to a server-side proxy or short-lived signed tokens if the key must be reachable from the browser.",
+        "references": [],
+        "ts": 1783446437.9281745
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: base-uri",
+        "target": "https://jup.ag",
+        "detail": "Directive `base-uri` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8139896
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: default-src",
+        "target": "https://jup.ag",
+        "detail": "Directive `default-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8139868
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: object-src",
+        "target": "https://jup.ag",
+        "detail": "Directive `object-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.813989
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: script-src",
+        "target": "https://jup.ag",
+        "detail": "Directive `script-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8139875
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "HSTS missing includeSubDomains",
+        "target": "https://jup.ag",
+        "detail": "Preload requires the includeSubDomains directive.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.8139827
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "Version disclosure via server",
+        "target": "https://jup.ag",
+        "detail": "server: cloudflare",
+        "evidence": null,
+        "remediation": "Strip the `server` header at the CDN/reverse-proxy layer.",
+        "references": [],
+        "ts": 1783446427.8139918
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "LOW",
+        "title": "Wallet intent decoded: approve",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "ERC-20 approve. If amount is unbounded (MaxUint256 / 2^256-1), the spender can drain the token indefinitely without another prompt. \u2014 intent present but arguments not statically resolvable",
+        "evidence": "om:n,lamports:await t.getMinimumBalanceForRentExemption(eo).send(),newAccount:i,programAddress:et,space:eo}),s)),s=eN(ef.approve({account:d,delegate:l,owner:h,amount:a}),s),s=eN(await eI(r,i,u,d,a),s)}async function eK(e,t){let r={instructions:[],version:\"legacy\"};return eN(await eR(e,t),",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446440.4020958
+      },
+      {
+        "module": "web3.rpc",
+        "severity": "LOW",
+        "title": "Public RPC used from client: mainnet-beta.solana.com",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Public RPC endpoints throttle aggressively, leak query patterns, and offer no MEV protection. Move to a private RPC (Helius, Triton, QuickNode) behind a server proxy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446440.2197168
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://jup.ag/_next/static/chunks/3613-d78c3ae70bef487f.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": ".variant&&b.Am.loadingSignature({id:P.id,isJupiter:x});let e=i.US.decode(g),s=n.VersionedTransaction.deserialize(new Uint8Array(e)),l=performance.now();I.body.execution.sign_start_ms=Date.now(",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446440.337099
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: SOL transfer instruction \u2014 verify recipient origin",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "edTokenAccountInstruction)(t.publicKey,s,r,y,g,a.ASSOCIATED_TOKEN_PROGRAM_ID),i.SystemProgram.transfer({fromPubkey:t.publicKey,toPubkey:s,lamports:n}),(0,l.createSyncNativeInstruction",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446439.4856117
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "nsaction:async(e,r)=>{let n,i=new ee.Connection(r),a=new Uint8Array(e);try{n=ee.VersionedTransaction.deserialize(a)}catch{try{n=ee.Transaction.from(a)}catch{throw Error(\"Failed to deserialize ",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446439.4834378
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: eth_sign / signTypedData usage \u2014 audit for blind-signing",
+        "target": "https://jup.ag/_next/static/chunks/lib-b35cdf41a18f42b7.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "|[];switch(t){case\"eth_requestAccounts\":return this._eth_requestAccounts();case\"eth_sign\":return this._eth_sign(r);case\"eth_ecRecover\":return this._eth_ecRecover(r);case",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446439.3519955
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://jup.ag/_next/static/chunks/pages/_app-c169283b396b6881.js?dpl=dpl_8BYcxi8YFsKvFEzTbWk4qZeceRKg",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "!t||!i)throw Error(\"Wallet not connected\");let a=n.US.decode(e.transaction),l=s.VersionedTransaction.deserialize(new Uint8Array(a));d.Am.loadingSignature({id:u.w.CREATE_RECURRING_V2,isJupiter:",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446440.253279
+      },
+      {
+        "module": "exposure",
+        "severity": "INFO",
+        "title": "Sensitive path exposed: /robots.txt",
+        "target": "https://jup.ag",
+        "detail": "https://jup.ag/robots.txt returned HTTP 200 with indicative content.",
+        "evidence": "# https://www.robotstxt.org/robotstxt.html\nUser-agent: *\nDisallow: /invite/\nAllow: /portfolio/airdrop-checker\nAllow: /portfolio/address-book\nDisallow: /portfolio/\n\nSitemap: https://jup.ag/sitemap.xml\n",
+        "remediation": "Block this path at the edge (CDN/WAF), remove the file from the deployment, and rotate any credentials that may have been disclosed.",
+        "references": [],
+        "ts": 1783446428.6600184
+      },
+      {
+        "module": "exposure",
+        "severity": "INFO",
+        "title": "Sensitive path exposed: /sitemap.xml",
+        "target": "https://jup.ag",
+        "detail": "https://jup.ag/sitemap.xml returned HTTP 200 with indicative content.",
+        "evidence": "<sitemapindex xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xsi:schemaLocation=\"http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd\">\n  <sitemap>\n    <loc>https://jup.ag/sitemaps/website.xml</loc>\n  </sitemap>\n  <sitemap>\n    <loc>https://jup.ag/sitemaps/tokens.xml</loc>\n  </sitemap>\n  <si",
+        "remediation": "Block this path at the edge (CDN/WAF), remove the file from the deployment, and rotate any credentials that may have been disclosed.",
+        "references": [],
+        "ts": 1783446428.6600282
+      },
+      {
+        "module": "intel.third_party",
+        "severity": "INFO",
+        "title": "Third-party JS origin loaded: static.jup.ag",
+        "target": "https://static.jup.ag/tv/charting_library/charting_library.js",
+        "detail": "Executable JavaScript is fetched from static.jup.ag, which differs from the primary origin jup.ag. Every such origin is a supply-chain dependency.",
+        "evidence": null,
+        "remediation": "Prefer self-hosting critical bundles. If cross-origin loading is required, pin with Subresource Integrity and monitor the target's certificate + CNAME chain.",
+        "references": [],
+        "ts": 1783446440.7708445
+      }
+    ]
+  },
+  "https://kamino.finance": {
+    "INFO": 1,
+    "LOW": 14,
+    "MEDIUM": 6,
+    "HIGH": 16,
+    "CRITICAL": 0,
+    "TOTAL": 37,
+    "risk": {
+      "score": 81.9,
+      "verdict": "DANGEROUS",
+      "reasons": [
+        "[wallet.intent] Wallet intent decoded: signAllTransactions (+18.0)",
+        "[wallet.intent] Wallet intent decoded: signAllTransactions (+18.0)",
+        "[wallet.intent] Wallet intent decoded: signAllTransactions (+18.0)",
+        "[wallet.intent] Wallet intent decoded: signAllTransactions (+18.0)",
+        "[web3.signature] Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern (+9.9)"
+      ],
+      "critical": 0,
+      "high": 16
+    },
+    "findings": [
+      {
+        "module": "transport.headers",
+        "severity": "HIGH",
+        "title": "Missing security header: strict-transport-security",
+        "target": "https://kamino.finance",
+        "detail": "Expected: max-age=31536000; includeSubDomains.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `strict-transport-security` on every response.",
+        "references": [],
+        "ts": 1783446427.697012
+      },
+      {
+        "module": "transport.tls",
+        "severity": "HIGH",
+        "title": "Deprecated protocol supported: TLSv1",
+        "target": "https://kamino.finance",
+        "detail": "TLSv1 negotiation succeeded \u2014 protocol is deprecated (RFC 8996).",
+        "evidence": null,
+        "remediation": "Restrict to TLS 1.2+ (TLS 1.3 preferred).",
+        "references": [
+          "https://datatracker.ietf.org/doc/html/rfc8996"
+        ],
+        "ts": 1783446427.138289
+      },
+      {
+        "module": "transport.tls",
+        "severity": "HIGH",
+        "title": "Deprecated protocol supported: TLSv1.1",
+        "target": "https://kamino.finance",
+        "detail": "TLSv1.1 negotiation succeeded \u2014 protocol is deprecated (RFC 8996).",
+        "evidence": null,
+        "remediation": "Restrict to TLS 1.2+ (TLS 1.3 preferred).",
+        "references": [
+          "https://datatracker.ietf.org/doc/html/rfc8996"
+        ],
+        "ts": 1783446427.1382923
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://kamino.com/assets/index.1783442104.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset kamino.com)",
+        "evidence": "connect()}signTransaction(e){return this.getAdapter().signTransaction(e)}signAllTransactions(e){return this.getAdapter().signAllTransactions(e)}signMessage(e){return this.getAdapter().signMessage(e)}sendTransaction(e,t,n){return this.getAdapter().sendTransaction(",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446474.7487361
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://kamino.com/assets/vendor-klend.1783442104.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset kamino.com)",
+        "evidence": "connection.sendRawTransaction(n.serialize(),{skipPreflight:i}),signedTx:n};if(this.signAllTransactions){let e=await this.signAllTransactions([n]);if(this.signers.length)for(let t of e)try{t.sign(...this.signers)}catch{}return{txId:o?``:await this.connection.sendRaw",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446474.9003177
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://kamino.com/assets/vendor-kswap.1783442104.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset kamino.com)",
+        "evidence": "feePayer=t.feePayer??this.wallet.publicKey,t.recentBlockhash=a,n.forEach(e=>{t.partialSign(e)}),t}}),s=await this.wallet.signAllTransactions(o),u=[];for(let e=0;e<o.length;e+=1){let a=s[e],o=a.serialize();try{u.push(await c(this.connection,o,n))}catch(e){if(e ins",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446474.9226716
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "HIGH",
+        "title": "Wallet intent decoded: signAllTransactions",
+        "target": "https://kamino.com/assets/vendor.1783442104.js",
+        "detail": "Solana bulk transaction signing. One prompt can authorize a large sequence \u2014 confirm each transaction is user-initiated. \u2014 signAllTransactions used \u2014 verify each tx is user-initiated (severity elevated: primitive ships from cross-origin asset kamino.com)",
+        "evidence": "de(t.chain))throw Error(`invalid chain`)}let n=e.map(({transaction:e})=>oy(this,my,gy).call(this,e)),r=yield ry(this,ly).signAllTransactions(n);t.push(...r.map(e=>({signedTransaction:sh(e)?e.serialize():new Uint8Array(e.serialize({requireAllSignatures:!1,verifySi",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446475.1490421
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://kamino.com/assets/app-common.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "y:t}=Bp(),n;e[0]===t?n=e[1]:(n=async()=>{let e=[];if(!t)return e;let n=await pu.getTokenAccountsByOwner(K(t),{programId:Jt},{encoding:`jsonParsed`}).send();n?.value&&(e=n.value.map(Mx",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446474.316654
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://kamino.com/assets/index.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "ren:f}),t[9]=d,t[10]=f,t[11]=p):p=t[11],p};var fn=Se(),pn=class extends T{async signAllTransactions(e){let t=[];for(let n of e)t.push(await this.signTransaction(n));return t}},mn=c",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446472.9397004
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://kamino.com/assets/vendor-kamino-other.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "ion(){return Promise.reject(logMissingProviderError(`call`,`signTransaction`))},signAllTransactions(){return Promise.reject(logMissingProviderError(`call`,`signAllTransactions`))},",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.4630663
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://kamino.com/assets/vendor-kamino-other.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "mDelegation:0,getSupply:0,getTokenAccountBalance:1,getTokenAccountsByDelegate:2,getTokenAccountsByOwner:2,getTokenLargestAccounts:1,getTokenSupply:1,getTransaction:1,getTransactionCou",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.466697
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://kamino.com/assets/vendor-klend.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "(),{skipPreflight:i}),signedTx:n};if(this.signAllTransactions){let e=await this.signAllTransactions([n]);if(this.signers.length)for(let t of e)try{t.sign(...this.signers)}catch{}re",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.0206728
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://kamino.com/assets/vendor-klend.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": " to get token accounts owned by account ${e.toBase58()}`);return s.result}async getParsedTokenAccountsByOwner(e,t,n){let r=[e.toBase58()];`mint`in t?r.push({mint:t.mint.toBase58()}):r.push(",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.0407188
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Wallet token enumeration \u2014 drainer reconnaissance pattern",
+        "target": "https://kamino.com/assets/vendor-klend.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "row new rm(r.error,`failed to get token account balance`);return r.result}async getTokenAccountsByOwner(e,t,n){let{commitment:r,config:i}=Uf(n),a=[e.toBase58()];`mint`in t?a.push({min",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.0410159
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://kamino.com/assets/vendor-kswap.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "VersionedTransaction)(e)?e.sign([this.payer]):e.partialSign(this.payer),e}async signAllTransactions(e){return e.map(e=>((0,i.isVersionedTransaction)(e)?e.sign([this.payer]):e.parti",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.4161236
+      },
+      {
+        "module": "web3.signature",
+        "severity": "HIGH",
+        "title": "Web3 pattern: Solana signAllTransactions \u2014 mass transaction signing",
+        "target": "https://kamino.com/assets/vendor.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "?(r=!1,e):new nh(e?.message,e)}}catch(e){throw r&&this.emit(`error`,e),e}}async signAllTransactions(e){for(let t of e)if(sh(t)){if(!this.supportedTransactionVersions)throw new rh(`",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.63466
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://kamino.finance",
+        "detail": "External asset `https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400&display=swap` loaded without an `integrity=` attribute.",
+        "evidence": "<link href=\"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400&amp;display=swap\" rel=\"stylesheet\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446467.414212
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://kamino.finance",
+        "detail": "External asset `https://app.enzuzo.com/apps/enzuzo/static/js/__enzuzo-cookiebar.js?uuid=0cc29e6c-7d1e-11ed-b502-9fba2cc7807a` loaded without an `integrity=` attribute.",
+        "evidence": "<script src=\"https://app.enzuzo.com/apps/enzuzo/static/js/__enzuzo-cookiebar.js?uuid=0cc29e6c-7d1e-11ed-b502-9fba2cc7807a\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446467.414252
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-embedder-policy",
+        "target": "https://kamino.finance",
+        "detail": "Expected: require-corp.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-embedder-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.69702
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-opener-policy",
+        "target": "https://kamino.finance",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-opener-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.6970189
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-resource-policy",
+        "target": "https://kamino.finance",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-resource-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.6970212
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: permissions-policy",
+        "target": "https://kamino.finance",
+        "detail": "Expected: restrictive feature policy.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `permissions-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.6970172
+      },
+      {
+        "module": "dns.tls",
+        "severity": "LOW",
+        "title": "Missing CAA record",
+        "target": "https://kamino.finance",
+        "detail": "No CAA record on kamino.finance. Any CA can issue certificates for this domain.",
+        "evidence": null,
+        "remediation": "Publish CAA restricting issuance to your CA(s), e.g. letsencrypt.org.",
+        "references": [],
+        "ts": 1783446427.0916784
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: base-uri",
+        "target": "https://kamino.finance",
+        "detail": "Directive `base-uri` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.69703
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: default-src",
+        "target": "https://kamino.finance",
+        "detail": "Directive `default-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.6970263
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: object-src",
+        "target": "https://kamino.finance",
+        "detail": "Directive `object-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.697029
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: script-src",
+        "target": "https://kamino.finance",
+        "detail": "Directive `script-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.697028
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "Version disclosure via server",
+        "target": "https://kamino.finance",
+        "detail": "server: AmazonS3",
+        "evidence": null,
+        "remediation": "Strip the `server` header at the CDN/reverse-proxy layer.",
+        "references": [],
+        "ts": 1783446427.6970327
+      },
+      {
+        "module": "wallet.intent",
+        "severity": "LOW",
+        "title": "Wallet intent decoded: approve",
+        "target": "https://kamino.com/assets/vendor.1783442104.js",
+        "detail": "ERC-20 approve. If amount is unbounded (MaxUint256 / 2^256-1), the spender can drain the token indefinitely without another prompt. \u2014 intent present but arguments not statically resolvable",
+        "evidence": "engine.pair(e)}catch(e){throw this.logger.error(e.message),e}}),rz(this,`approve`,async e=>{try{return await this.engine.approve(e)}catch(e){throw this.logger.error(e.message),e}}),rz(this,`reject`,async e=>{try{return await this.engine.reject(e)}catc",
+        "remediation": "Ensure the primitive is invoked with user-supplied arguments in an explicit, bounded scope. For approvals, cap the amount and prefer per-transaction re-prompts over unlimited grants. Never ship hardcoded spender/operator addresses in a client bundle.",
+        "references": [],
+        "ts": 1783446474.950103
+      },
+      {
+        "module": "web3.rpc",
+        "severity": "LOW",
+        "title": "Public RPC used from client: mainnet-beta.solana.com",
+        "target": "https://kamino.com/assets/vendor-klend.1783442104.js",
+        "detail": "Public RPC endpoints throttle aggressively, leak query patterns, and offer no MEV protection. Move to a private RPC (Helius, Triton, QuickNode) behind a server proxy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.408959
+      },
+      {
+        "module": "web3.rpc",
+        "severity": "LOW",
+        "title": "Public RPC used from client: mainnet-beta.solana.com",
+        "target": "https://kamino.com/assets/vendor.1783442104.js",
+        "detail": "Public RPC endpoints throttle aggressively, leak query patterns, and offer no MEV protection. Move to a private RPC (Helius, Triton, QuickNode) behind a server proxy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446474.1917415
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: Direct Phantom connect \u2014 audit for auto-approve / silent connect",
+        "target": "https://kamino.com/assets/index.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "d;get publicKey(){return window.solana.publicKey}connecting=!1;connect(){return window.solana.connect()}disconnect(){return window.solana.disconnect()}name=`Test Wallet`;url=`https:/",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446472.9398987
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://kamino.com/assets/vendor-kamino-other.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "awValue,{actionHumanReadableId});if(!txResponse)return;let versionedTransaction=VersionedTransaction.deserialize(Buffer$1.from(txResponse.transaction,`base64`)),signed=await wallet.signTransac",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.4635663
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://kamino.com/assets/vendor-kswap.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "!e)return;let n=T.from(e,`base64`);return(0,o.fromLegacyVersionedTransaction)(s.VersionedTransaction.deserialize(n),t)}function f(e){if(e!==void 0)return{createInAtaIxs:h(e?.createInAtaIxs),cr",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.4162915
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: VersionedTransaction constructed from remote payload",
+        "target": "https://kamino.com/assets/vendor.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "serializeMessageVersion(t.slice(r,t.length))===`legacy`?n.Transaction.from(t):n.VersionedTransaction.deserialize(t)}));throw Error(`Connected wallet does not support signing transactions`)}cat",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.636228
+      },
+      {
+        "module": "web3.signature",
+        "severity": "LOW",
+        "title": "Web3 pattern: eth_sign / signTypedData usage \u2014 audit for blind-signing",
+        "target": "https://kamino.com/assets/vendor.1783442104.js",
+        "detail": "Pattern present in client-shipped JS. Audit the calling context: verify recipient, amount, and that the user is meaningfully prompted before signing. This is a *signal*, not a verdict.",
+        "evidence": "requestAccounts`:return this._eth_requestAccounts();case`eth_sign`:return this._eth_sign(n);case`eth_ecRecover`:return this._eth_ecRecover(n);case`personal_sign`:return ",
+        "remediation": null,
+        "references": [],
+        "ts": 1783446473.5304756
+      },
+      {
+        "module": "intel.third_party",
+        "severity": "INFO",
+        "title": "Third-party JS origin loaded: kamino.com",
+        "target": "https://kamino.com/assets/index.1783442104.js",
+        "detail": "Executable JavaScript is fetched from kamino.com, which differs from the primary origin kamino.finance. Every such origin is a supply-chain dependency.",
+        "evidence": null,
+        "remediation": "Prefer self-hosting critical bundles. If cross-origin loading is required, pin with Subresource Integrity and monitor the target's certificate + CNAME chain.",
+        "references": [],
+        "ts": 1783446475.3340518
+      }
+    ]
+  },
+  "https://rainbow.me": {
+    "INFO": 3,
+    "LOW": 7,
+    "MEDIUM": 36,
+    "HIGH": 1,
+    "CRITICAL": 0,
+    "TOTAL": 47,
+    "risk": {
+      "score": 73.0,
+      "verdict": "DANGEROUS",
+      "reasons": [
+        "[transport.headers] CSP contains dangerous token: 'unsafe-inline' (+7.2)",
+        "[exposure] Sensitive path exposed: /sitemap_index.xml (+5.6)",
+        "[dom.sri] External script without Subresource Integrity (+3.6)",
+        "[dom.sri] External script without Subresource Integrity (+3.6)",
+        "[dom.sri] External script without Subresource Integrity (+3.6)"
+      ],
+      "critical": 0,
+      "high": 1
+    },
+    "findings": [
+      {
+        "module": "transport.headers",
+        "severity": "HIGH",
+        "title": "CSP contains dangerous token: 'unsafe-inline'",
+        "target": "https://rainbow.me",
+        "detail": "CSP allows 'unsafe-inline', weakening XSS protection.",
+        "evidence": "default-src * 'unsafe-inline' data: blob: ipfs:; frame-ancestors 'self' https://gnosis-safe.io https://dev.gnosis-safe.io https://app.safe.global https://platform.apps.ledger.com https://dapp-browser.apps.ledger.com filesystem:;",
+        "remediation": "Tighten CSP: remove unsafe-* tokens; use nonces or hashes for inline scripts.",
+        "references": [],
+        "ts": 1783446427.9075859
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/AIPgajxTieBWV_SGwAJ2BM9IYWC0lkm5yl8lqxB6aSk.DsqFaS7k.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/AIPgajxTieBWV_SGwAJ2BM9IYWC0lkm5yl8lqxB6aSk.DsqFaS7k.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.1758673
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/C0LLfK7_k.CKHx578I.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/C0LLfK7_k.CKHx578I.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.204443
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/TThg3ozBm.CtKfSVOn.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/TThg3ozBm.CtKfSVOn.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.2090497
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/framer.DDmRUvss.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/framer.DDmRUvss.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.1566234
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/mAHua1pOh.DoiQUnOh.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/mAHua1pOh.DoiQUnOh.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.2134423
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/motion.D3fPP2mk.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/motion.D3fPP2mk.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.1674216
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/react.FCX5ekan.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/react.FCX5ekan.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.1320064
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/script_main.B3Py5ixi.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/script_main.B3Py5ixi.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.1195285
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/shared-lib.BIAJ4fF4.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/shared-lib.BIAJ4fF4.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.198062
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/wbNLW4rUL.CR0-tC_T.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/wbNLW4rUL.CR0-tC_T.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.2186139
+      },
+      {
+        "module": "assets.sourcemap",
+        "severity": "MEDIUM",
+        "title": "JavaScript source map exposed",
+        "target": "https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/zecYLfFGz.DfPasQAO.mjs.map",
+        "detail": "Source map for https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/zecYLfFGz.DfPasQAO.mjs is publicly reachable. This exposes original source paths, comments, and often developer notes / API endpoint patterns.",
+        "evidence": null,
+        "remediation": "Strip sourceMappingURL comments from production builds, or serve maps only from a private artifact store.",
+        "references": [],
+        "ts": 1783446429.181776
+      },
+      {
+        "module": "dom.iframe",
+        "severity": "MEDIUM",
+        "title": "Iframe without sandbox attribute",
+        "target": "https://rainbow.me",
+        "detail": "Iframe `https://www.googletagmanager.com/ns.html?id=GTM-M6CWWCPG` has no sandbox attribute.",
+        "evidence": "<iframe height=\"0\" src=\"https://www.googletagmanager.com/ns.html?id=GTM-M6CWWCPG\" style=\"display:none;visibility:hidden\" width=\"0\"></iframe>",
+        "remediation": "Add `sandbox=\"allow-scripts allow-same-origin\"` (or stricter) unless the frame legitimately requires more permissions.",
+        "references": [],
+        "ts": 1783446429.2607143
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/react.FCX5ekan.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/react.FCX5ekan.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2599835
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/rolldown-runtime.Bawp8BQ-.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/rolldown-runtime.Bawp8BQ-.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2600188
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/framer.DDmRUvss.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/framer.DDmRUvss.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2600422
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/motion.D3fPP2mk.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/motion.D3fPP2mk.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2600636
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/AIPgajxTieBWV_SGwAJ2BM9IYWC0lkm5yl8lqxB6aSk.DsqFaS7k.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/AIPgajxTieBWV_SGwAJ2BM9IYWC0lkm5yl8lqxB6aSk.DsqFaS7k.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2600853
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/zecYLfFGz.DfPasQAO.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/zecYLfFGz.DfPasQAO.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2601047
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/shared-lib.BIAJ4fF4.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/shared-lib.BIAJ4fF4.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2601233
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/C0LLfK7_k.CKHx578I.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/C0LLfK7_k.CKHx578I.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.260142
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/TThg3ozBm.CtKfSVOn.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/TThg3ozBm.CtKfSVOn.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2601612
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/mAHua1pOh.DoiQUnOh.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/mAHua1pOh.DoiQUnOh.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2601807
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/wbNLW4rUL.CR0-tC_T.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/wbNLW4rUL.CR0-tC_T.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2602057
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External link without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/script_main.B3Py5ixi.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<link fetchpriority=\"low\" href=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/script_main.B3Py5ixi.mjs\" rel=\"modulepreload\"/>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2602336
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://www.googletagmanager.com/gtag/js?id=G-323933180` loaded without an `integrity=` attribute.",
+        "evidence": "<script async=\"\" src=\"https://www.googletagmanager.com/gtag/js?id=G-323933180\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2598543
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://events.framer.com/script?v=2` loaded without an `integrity=` attribute.",
+        "evidence": "<script async=\"\" data-fid=\"124c5e78dbdee0fb523b7703bb3e8b2b271f9d48e989e0d8fa5df95b72c24521\" data-no-nt=\"\" src=\"https://events.framer.com/script?v=2\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2599463
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/script_main.B3Py5ixi.mjs` loaded without an `integrity=` attribute.",
+        "evidence": "<script async=\"\" data-framer-bundle=\"main\" fetchpriority=\"low\" src=\"https://framerusercontent.com/sites/47sBICwqlI9glWFnCuUx41/script_main.B3Py5ixi.mjs\" type=\"module\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.260274
+      },
+      {
+        "module": "dom.sri",
+        "severity": "MEDIUM",
+        "title": "External script without Subresource Integrity",
+        "target": "https://rainbow.me",
+        "detail": "External asset `https://chat-assets.frontapp.com/v1/chat.bundle.js` loaded without an `integrity=` attribute.",
+        "evidence": "<script src=\"https://chat-assets.frontapp.com/v1/chat.bundle.js\"></script>",
+        "remediation": "Add `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` to external <script>/<link> tags. Self-host critical bundles when possible.",
+        "references": [
+          "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+        ],
+        "ts": 1783446429.2603054
+      },
+      {
+        "module": "exposure",
+        "severity": "MEDIUM",
+        "title": "Sensitive path exposed: /sitemap_index.xml",
+        "target": "https://rainbow.me",
+        "detail": "https://rainbow.me/sitemap_index.xml returned HTTP 200 with indicative content.",
+        "evidence": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <sitemap>\n    <loc>https://rainbow.me/profile/sitemap/0.xml</loc>\n    <lastmod>2025-03-20</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>https://rainbow.me/profile/sitemap/1.xml</loc>\n    <lastmod>2025-03-20</lastmod>\n  </sitemap>\n  <sitemap>\n    <loc>https://rainbow.me/profile/sitemap/2.xml</l",
+        "remediation": "Block this path at the edge (CDN/WAF), remove the file from the deployment, and rotate any credentials that may have been disclosed.",
+        "references": [],
+        "ts": 1783446428.7846248
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "CSP contains dangerous token: data:",
+        "target": "https://rainbow.me",
+        "detail": "CSP allows data:, weakening XSS protection.",
+        "evidence": "default-src * 'unsafe-inline' data: blob: ipfs:; frame-ancestors 'self' https://gnosis-safe.io https://dev.gnosis-safe.io https://app.safe.global https://platform.apps.ledger.com https://dapp-browser.apps.ledger.com filesystem:;",
+        "remediation": "Tighten CSP: remove unsafe-* tokens; use nonces or hashes for inline scripts.",
+        "references": [],
+        "ts": 1783446427.907588
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-embedder-policy",
+        "target": "https://rainbow.me",
+        "detail": "Expected: require-corp.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-embedder-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.9075723
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-opener-policy",
+        "target": "https://rainbow.me",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-opener-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.9075708
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: cross-origin-resource-policy",
+        "target": "https://rainbow.me",
+        "detail": "Expected: same-origin.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `cross-origin-resource-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.9075735
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: permissions-policy",
+        "target": "https://rainbow.me",
+        "detail": "Expected: restrictive feature policy.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `permissions-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.9075696
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: referrer-policy",
+        "target": "https://rainbow.me",
+        "detail": "Expected: strict-origin-when-cross-origin or stricter.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `referrer-policy` on every response.",
+        "references": [],
+        "ts": 1783446427.9075685
+      },
+      {
+        "module": "transport.headers",
+        "severity": "MEDIUM",
+        "title": "Missing security header: x-frame-options",
+        "target": "https://rainbow.me",
+        "detail": "Expected: DENY or SAMEORIGIN.",
+        "evidence": null,
+        "remediation": "Configure the origin/CDN to emit `x-frame-options` on every response.",
+        "references": [],
+        "ts": 1783446427.907566
+      },
+      {
+        "module": "dns.tls",
+        "severity": "LOW",
+        "title": "Missing CAA record",
+        "target": "https://rainbow.me",
+        "detail": "No CAA record on rainbow.me. Any CA can issue certificates for this domain.",
+        "evidence": null,
+        "remediation": "Publish CAA restricting issuance to your CA(s), e.g. letsencrypt.org.",
+        "references": [],
+        "ts": 1783446427.0949793
+      },
+      {
+        "module": "dom.tabnabbing",
+        "severity": "LOW",
+        "title": "target=\"_blank\" without rel=\"noopener\"",
+        "target": "https://rainbow.me",
+        "detail": "Reverse tabnabbing vector: ./terms-of-use",
+        "evidence": null,
+        "remediation": "Add rel=\"noopener noreferrer\" to all target=\"_blank\" links.",
+        "references": [],
+        "ts": 1783446429.2720547
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: base-uri",
+        "target": "https://rainbow.me",
+        "detail": "Directive `base-uri` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.9075928
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: object-src",
+        "target": "https://rainbow.me",
+        "detail": "Directive `object-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.9075916
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "CSP missing directive: script-src",
+        "target": "https://rainbow.me",
+        "detail": "Directive `script-src` is not defined in the policy.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.9075906
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "HSTS missing includeSubDomains",
+        "target": "https://rainbow.me",
+        "detail": "Preload requires the includeSubDomains directive.",
+        "evidence": null,
+        "remediation": null,
+        "references": [],
+        "ts": 1783446427.9075806
+      },
+      {
+        "module": "transport.headers",
+        "severity": "LOW",
+        "title": "Version disclosure via server",
+        "target": "https://rainbow.me",
+        "detail": "server: cloudflare",
+        "evidence": null,
+        "remediation": "Strip the `server` header at the CDN/reverse-proxy layer.",
+        "references": [],
+        "ts": 1783446427.907595
+      },
+      {
+        "module": "exposure",
+        "severity": "INFO",
+        "title": "Sensitive path exposed: /robots.txt",
+        "target": "https://rainbow.me",
+        "detail": "https://rainbow.me/robots.txt returned HTTP 200 with indicative content.",
+        "evidence": "User-agent: *\nSitemap: https://rainbow.me/sitemap.xml\nSitemap: https://rainbow.me/token/sitemap_index.xml\nSitemap: https://rainbow.me/profile/sitemap_index.xml\n",
+        "remediation": "Block this path at the edge (CDN/WAF), remove the file from the deployment, and rotate any credentials that may have been disclosed.",
+        "references": [],
+        "ts": 1783446428.7846096
+      },
+      {
+        "module": "exposure",
+        "severity": "INFO",
+        "title": "Sensitive path exposed: /sitemap.xml",
+        "target": "https://rainbow.me",
+        "detail": "https://rainbow.me/sitemap.xml returned HTTP 200 with indicative content.",
+        "evidence": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd\">\n<url>\n<loc>https://rainbow.me/</loc>\n<lastmod>2023-11-28T21:11:06+00:00</lastmod>\n<priority>1.00</priority>\n</url>\n<url>\n<loc>https://rainbow.me/download</loc>\n<las",
+        "remediation": "Block this path at the edge (CDN/WAF), remove the file from the deployment, and rotate any credentials that may have been disclosed.",
+        "references": [],
+        "ts": 1783446428.7846172
+      },
+      {
+        "module": "intel.third_party",
+        "severity": "INFO",
+        "title": "Third-party JS origin loaded: chat-assets.frontapp.com",
+        "target": "https://chat-assets.frontapp.com/v1/chat.bundle.js",
+        "detail": "Executable JavaScript is fetched from chat-assets.frontapp.com, which differs from the primary origin rainbow.me. Every such origin is a supply-chain dependency.",
+        "evidence": null,
+        "remediation": "Prefer self-hosting critical bundles. If cross-origin loading is required, pin with Subresource Integrity and monitor the target's certificate + CNAME chain.",
+        "references": [],
+        "ts": 1783446432.21612
+      }
+    ]
+  }
+}
