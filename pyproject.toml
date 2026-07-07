@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinelscan"
+version = "2.1.0"
+description = "Web3 site vulnerability assessment engine — wallet-intent decoding, headless runtime instrumentation, drainer intel feeds, bundle integrity baseline, webhook alerts."
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9,<4.0",
+    "aiodns>=3.1",
+    "beautifulsoup4>=4.12",
+    "lxml>=4.9",
+    "cryptography>=41.0",
+    "dnspython>=2.4",
+    "rich>=13.7",
+    "tldextract>=5.1",
+]
+
+[project.optional-dependencies]
+runtime = [
+    "playwright>=1.40",
+]
+
+[project.scripts]
+sentinelscan = "sentinelscan.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sentinelscan*"]
