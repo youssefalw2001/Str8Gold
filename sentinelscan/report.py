@@ -1,4 +1,4 @@
-"""Console + HTML rendering of scan results."""
+"""Console + HTML rendering of scan results, with unified risk verdict."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,6 +9,7 @@ from rich.panel import Panel
 from rich.table import Table
 
 from .findings import FindingBucket, Severity
+from .risk_score import score_bucket
 
 
 _SEVERITY_STYLE = {
@@ -19,6 +20,14 @@ _SEVERITY_STYLE = {
     "INFO": "dim",
 }
 
+_VERDICT_STYLE = {
+    "MALICIOUS": "bold white on red",
+    "DANGEROUS": "bold red",
+    "SUSPECT":   "bold yellow",
+    "LOW":       "cyan",
+    "SAFE":      "bold green",
+}
+
 
 def render_console(
     results: dict[str, FindingBucket],
@@ -27,15 +36,27 @@ def render_console(
 ) -> None:
     threshold = Severity.from_string(min_severity)
     for target, bucket in results.items():
+        risk = score_bucket(bucket)
         summary = bucket.summary()
+
+        verdict_line = (
+            f"[{_VERDICT_STYLE[risk.verdict]}] {risk.verdict} [/]"
+            f"  score=[bold]{risk.score:.1f}[/]/100"
+        )
         badges = " ".join(
             f"[{_SEVERITY_STYLE[s]}]{s}={summary[s]}[/]"
             for s in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")
         )
+        body = f"{verdict_line}\n{badges}"
+        if risk.reasons:
+            body += "\n\n[bold]top drivers:[/bold]\n" + "\n".join(
+                f"  - {r}" for r in risk.reasons
+            )
+
         console.print(Panel.fit(
-            badges,
+            body,
             title=f"[bold]{target}[/bold]",
-            subtitle=f"total={summary['TOTAL']}",
+            subtitle=f"total findings={summary['TOTAL']}",
         ))
 
         if not bucket.items:
@@ -44,7 +65,7 @@ def render_console(
 
         table = Table(box=box.SIMPLE_HEAD, show_lines=False, expand=True)
         table.add_column("SEV", width=9)
-        table.add_column("MODULE", width=22)
+        table.add_column("MODULE", width=24)
         table.add_column("TITLE", overflow="fold")
         table.add_column("TARGET", overflow="fold")
 
@@ -68,6 +89,20 @@ _HTML_TEMPLATE = """<!doctype html>
   h2 { margin: 24px 0 8px 0; word-break: break-all; }
   .target { background:#fff; padding: 16px 20px; margin: 16px 0; border-radius:10px;
             box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .verdict-row { display:flex; align-items:center; gap:14px; flex-wrap: wrap;
+                 margin-bottom: 10px; }
+  .verdict { display:inline-block; padding: 6px 14px; border-radius: 999px;
+             font-weight: 700; letter-spacing: 1px; font-size: 13px; }
+  .v-MALICIOUS { background:#7a0000; color:#fff; }
+  .v-DANGEROUS { background:#c00; color:#fff; }
+  .v-SUSPECT   { background:#e0a800; color:#111; }
+  .v-LOW       { background:#2c8ac9; color:#fff; }
+  .v-SAFE      { background:#137a3b; color:#fff; }
+  .score { font-size: 28px; font-weight: 700; }
+  .score-bar { flex-grow: 1; height: 10px; background:#eee; border-radius: 5px;
+               position: relative; overflow: hidden; min-width: 200px; }
+  .score-bar > div { height: 100%; background: linear-gradient(90deg,#137a3b 0%,
+                     #e0a800 40%, #c00 70%, #7a0000 100%); }
   .summary { margin: 4px 0 12px 0; }
   .summary span { display:inline-block; padding: 3px 9px; margin-right: 6px;
                   border-radius: 4px; font-size: 12px; font-weight: 600; }
@@ -76,6 +111,9 @@ _HTML_TEMPLATE = """<!doctype html>
   .sev-MEDIUM   { background:#e0a800; color:#111; }
   .sev-LOW      { background:#2c8ac9; color:#fff; }
   .sev-INFO     { background:#666; color:#fff; }
+  .reasons { background:#faf7ec; border-left: 3px solid #e0a800; padding: 10px 14px;
+             margin: 8px 0 14px 0; font-size: 13px; }
+  .reasons ul { margin: 4px 0; padding-left: 18px; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
   th { background:#f0f0f0; }
@@ -112,6 +150,8 @@ def render_html(results: dict[str, FindingBucket], out_path: Path) -> None:
     total = 0
     for target, bucket in results.items():
         total += len(bucket)
+        risk = score_bucket(bucket)
+        risk_pct = min(100.0, max(0.0, risk.score))
         rows = []
         for f in bucket.sorted():
             evidence = ""
@@ -138,9 +178,24 @@ def render_html(results: dict[str, FindingBucket], out_path: Path) -> None:
             f'<tbody>{"".join(rows)}</tbody></table>'
             if rows else "<p><em>No findings.</em></p>"
         )
+        reasons_html = ""
+        if risk.reasons:
+            reasons_html = (
+                '<div class="reasons"><strong>Top drivers of this score:</strong>'
+                '<ul>' +
+                "".join(f"<li>{_escape(r)}</li>" for r in risk.reasons) +
+                '</ul></div>'
+            )
         sections.append(
             f'<div class="target"><h2>{_escape(target)}</h2>'
+            f'<div class="verdict-row">'
+            f'<span class="verdict v-{risk.verdict}">{risk.verdict}</span>'
+            f'<span class="score">{risk.score:.1f}</span>'
+            f'<div class="score-bar" title="risk 0-100">'
+            f'<div style="width:{risk_pct:.1f}%"></div></div>'
+            f'</div>'
             f'<div class="summary">{_sev_badges(bucket.summary())}</div>'
+            f'{reasons_html}'
             f'{table_html}</div>'
         )
     html = (

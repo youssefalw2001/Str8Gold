@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentinelscan"
-version = "1.0.0"
-description = "Web3 site vulnerability assessment engine — drainers, exposed keys, transport posture, DOM security."
+version = "2.0.0"
+description = "Web3 site vulnerability assessment engine — wallet-intent decoding, drainer intel, obfuscation detection, JWT/dep audit, unified risk verdict."
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp>=3.9,<4.0",

@@ -10,6 +10,7 @@ from pathlib import Path
 from rich.console import Console
 
 from .report import render_console, render_html
+from .risk_score import score_bucket
 from .scanner import scan_targets
 
 
@@ -89,10 +90,12 @@ def main(argv: list[str] | None = None) -> int:
     render_console(results, console, min_severity=ns.severity_min)
 
     if ns.json:
-        payload = {
-            t: b.summary() | {"findings": [f.to_dict() for f in b.sorted()]}
-            for t, b in results.items()
-        }
+        payload = {}
+        for t, b in results.items():
+            payload[t] = b.summary() | {
+                "risk": score_bucket(b).to_dict(),
+                "findings": [f.to_dict() for f in b.sorted()],
+            }
         ns.json.write_text(json.dumps(payload, indent=2))
         console.print(f"[cyan]JSON report:[/cyan] {ns.json}")
 
