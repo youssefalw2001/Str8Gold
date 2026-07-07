@@ -144,3 +144,48 @@ def validate_mnemonic(phrase: str) -> tuple[bool, str | None, bool]:
 
 def is_known_test_evm_key(hex_key: str) -> bool:
     return hex_key.lower() in _KNOWN_TEST_EVM_KEYS
+
+
+# Well-known elliptic curve constants that pass scalar validation but are NOT
+# private keys. These are public mathematical parameters embedded in every
+# crypto library (noble-curves, elliptic, secp256k1-js, etc.)
+_KNOWN_CURVE_CONSTANTS: frozenset[str] = frozenset({
+    # --- secp256k1 ---
+    "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",  # field prime p
+    "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",  # curve order n
+    "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",  # generator Gx
+    "0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",  # generator Gy
+    "0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee",  # endomorphism beta
+    "0x5363ad4cc05c30e0a5261c028812645a122e22ea20816678df02967c1b23bd72",  # endomorphism lambda split
+    "0x3086d221a7d46bcde86c90e49284eb15",  # GLV split k1
+    "0xe4437ed6010e88286f547fa90abfe4c3",  # GLV split k2
+    # --- Ed25519 / Curve25519 ---
+    "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffed",  # field prime (2^255-19)
+    "0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed",  # curve order L
+    "0x52036cee2b6ffe738cc740797779e89800700a4d4141d8ab75eb4dca135978a3",  # curve param d
+    "0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51a",  # generator Gx (base point x)
+    "0x6666666666666666666666666666666666666666666666666666666666666658",  # generator Gy (base point y)
+    # --- P-256 (secp256r1 / prime256v1) ---
+    "0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff",  # field prime
+    "0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",  # curve order
+    "0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b",  # param b
+    "0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",  # generator Gx
+    "0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",  # generator Gy
+    # --- P-384 (secp384r1) ---
+    "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",  # field prime
+    "0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",  # order
+    # --- Ed25519 derived constants ---
+    "0x2b8324804fc1df0b2b4d00993dfbd7a72f431806ad2fe478c4ee1b274a0ea0b0",  # sqrt(-1) mod p
+    "0x547cdb7fb03e20f4d4b2ff66c2042858d0bce7f952d01b873b11e4d8b5f15f3d",  # sqrt(-1) related
+    # --- Boundary / degenerate values commonly in test vectors ---
+    "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",  # max 256-bit value
+    "0x0000000000000000000000000000000000000000000000000000000000000001",  # scalar 1
+})
+
+
+def is_known_curve_constant(hex_key: str) -> bool:
+    """Return True if the hex value is a well-known EC curve parameter."""
+    normalized = hex_key.lower()
+    if not normalized.startswith("0x"):
+        normalized = "0x" + normalized
+    return normalized in _KNOWN_CURVE_CONSTANTS

@@ -16,6 +16,7 @@ from rich.table import Table
 from .apikey_probe import PROBES
 from .candidates import Candidate, extract
 from .crypto_check import (
+    is_known_curve_constant,
     is_known_test_evm_key,
     validate_evm_private_key,
     validate_mnemonic,
@@ -142,6 +143,8 @@ async def _classify(
         return leak
 
     if c.kind == "evm_hex":
+        if is_known_curve_constant(v):
+            return None
         ok, addr = validate_evm_private_key(v)
         if not ok:
             return None
