@@ -24,6 +24,7 @@ from .modules import (
     obfuscation_module,
     runtime_module,
     secrets_module,
+    sourcemap_module,
     transport_module,
     wallet_intent_module,
     web3_module,
@@ -71,6 +72,7 @@ async def _scan_single(
         obfuscation_module.run(target, bucket, assets),
         jwt_module.run(target, bucket, assets),
         dependency_module.run(target, bucket, assets),
+        sourcemap_module.run(target, bucket, assets),
     ]
     if run_runtime:
         phase3_tasks.append(runtime_module.run(target, bucket, assets))

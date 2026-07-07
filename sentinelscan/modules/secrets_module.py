@@ -181,6 +181,97 @@ def _is_part_of_longer_hex(content: str, start: int, end: int) -> bool:
     return (ext_before + ext_after) > 8
 
 
+# --- Bundler dependency array false-positive suppression ------------------
+# Vite (__vite__mapDeps), webpack (webpackChunkId), Rollup, Parcel, and
+# other bundlers emit arrays of integer module/chunk indices inside JS
+# bundles. These arrays can be exactly 64 elements with values in [0, 255]
+# when the app has ~64-250 chunks — colliding perfectly with the
+# solana_keypair_array regex.
+#
+# Real ed25519 private keys have specific statistical properties:
+#   - Byte values are uniformly distributed across 0-255
+#   - Sequential pair direction is ~50% increasing (coin-flip)
+#   - No structural bias toward low or high values
+#
+# Bundler arrays are structurally different:
+#   - max(values) is typically < 200 (bounded by total chunk count)
+#   - Often mostly-increasing (sorted dependency order)
+#   - Surrounded by bundler-specific syntax (mapDeps, import(), etc.)
+
+_BUNDLER_CONTEXT_MARKERS = re.compile(
+    r"(?i)"
+    r"(?:"
+    r"__vite__mapDeps|vite_mapDeps|mapDeps|"
+    r"__webpack_require__|webpackChunk|webpackModule|"
+    r"__rollup_|rollupChunk|"
+    r"__parcel_|parcelRequire|"
+    r"import\s*\(\s*[`'\"]\.\/|"
+    r"lazy\s*\(\s*\(\s*\)\s*=>|"
+    r"React\.lazy|useCallback|createContext|"
+    r"__vite__mapDeps\.viteFileDeps|"
+    r"chunk|module|deps|dependencies"
+    r")"
+)
+
+
+def _is_bundler_dep_array(
+    nums: list[int],
+    content: str,
+    start: int,
+    end: int,
+    surrounding: str,
+) -> bool:
+    """Return True if the 64-int array is a bundler dependency map, not a key.
+
+    Uses three independent signals — any TWO passing = suppress:
+      1. Context: bundler syntax nearby (strongest signal)
+      2. Distribution: max value < 200 (keys use full 0-255 range)
+      3. Monotonicity: >65% increasing pairs (random = ~50%)
+    """
+    signals = 0
+
+    # Signal 1: Bundler context in surrounding code
+    # Expand the window beyond the default ±80 chars for more context
+    ctx_start = max(0, start - 200)
+    ctx_end = min(len(content), end + 200)
+    wide_context = content[ctx_start:ctx_end]
+    if _BUNDLER_CONTEXT_MARKERS.search(wide_context):
+        signals += 2  # Strong signal — auto-suppress on its own
+
+    # Signal 2: Value distribution — real keys spread across full byte range.
+    # Bundler indices are bounded by total chunk count (rarely > 200).
+    max_val = max(nums)
+    min_val = min(nums)
+    if max_val < 200:
+        signals += 1
+    # Even stricter: if all 64 values are unique AND max < 150,
+    # it's almost certainly sequential indices, not random bytes.
+    if len(set(nums)) == len(nums) and max_val < 150:
+        signals += 1
+
+    # Signal 3: Monotonicity — count increasing adjacent pairs.
+    # Random bytes: ~50% increasing. Bundler dep arrays: 65-80%+
+    # because dependencies are often listed in roughly sorted order.
+    increasing = sum(1 for i in range(len(nums) - 1) if nums[i] < nums[i + 1])
+    monotonicity = increasing / (len(nums) - 1)
+    if monotonicity > 0.65:
+        signals += 1
+
+    # Signal 4: Gap analysis — real random bytes rarely have the specific
+    # "small integers counting up" pattern. If the median is < 80 and the
+    # standard deviation is < 40, it's index-shaped, not key-shaped.
+    sorted_nums = sorted(nums)
+    median = sorted_nums[len(sorted_nums) // 2]
+    mean = sum(nums) / len(nums)
+    variance = sum((x - mean) ** 2 for x in nums) / len(nums)
+    stddev = variance ** 0.5
+    if median < 80 and stddev < 40:
+        signals += 1
+
+    # Two or more signals = suppress. Context alone (score=2) is enough.
+    return signals >= 2
+
+
 def _is_probably_secret(
     kind: str,
     value: str,
@@ -262,6 +353,12 @@ def _is_probably_secret(
         # Also: the first half equals the second half is a strong tag-hash
         # signature (BIP-340 concatenates the same hash twice).
         if nums[:32] == nums[32:]:
+            return False
+        # --- v2.1.1: Bundler/framework FP suppression ---------------------
+        # Vite __vite__mapDeps, webpack chunk maps, and other bundler
+        # dependency arrays are 64-int arrays of module indices that happen
+        # to fall in [0, 255]. They are NOT keys.
+        if _is_bundler_dep_array(nums, content, start, end, surrounding):
             return False
         return True
 
