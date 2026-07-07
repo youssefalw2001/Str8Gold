@@ -22,6 +22,37 @@ from ..intel_data import (
     SUSPICIOUS_HOSTS,
     SUSPICIOUS_JS_URL_MARKERS,
 )
+from ..intel_feed import load_cached_intel
+
+
+# Lazy-loaded merged intel (static frozensets + refreshed feed on disk).
+_MERGED_ETH: frozenset[str] | None = None
+_MERGED_SOL: frozenset[str] | None = None
+_MERGED_HOSTS: frozenset[str] | None = None
+
+
+def _load_merged() -> tuple[frozenset[str], frozenset[str], frozenset[str]]:
+    global _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS
+    if _MERGED_ETH is not None:
+        return _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS  # type: ignore[return-value]
+    eth = set(KNOWN_DRAINER_ETH)
+    sol = set(KNOWN_DRAINER_SOL)
+    hosts = set(SUSPICIOUS_HOSTS)
+    cached = load_cached_intel()
+    if cached is not None:
+        eth |= cached.eth_addresses
+        sol |= cached.sol_addresses
+        hosts |= cached.hosts
+    _MERGED_ETH = frozenset(eth)
+    _MERGED_SOL = frozenset(sol)
+    _MERGED_HOSTS = frozenset(hosts)
+    return _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS
+
+
+def reset_intel_cache() -> None:
+    """Force a reload of the merged intel database on next scan."""
+    global _MERGED_ETH, _MERGED_SOL, _MERGED_HOSTS
+    _MERGED_ETH = _MERGED_SOL = _MERGED_HOSTS = None
 
 
 _ETH_ADDR = re.compile(r"\b0x[a-fA-F0-9]{40}\b")
@@ -47,6 +78,7 @@ def _iter_urls_in(text: str) -> list[str]:
 
 async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> None:
     target_host = (urlparse(target).hostname or "").lower()
+    drainer_eth, drainer_sol, suspicious_hosts = _load_merged()
 
     reported_addrs: set[str] = set()
     reported_hosts: set[str] = set()
@@ -59,7 +91,7 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
         # 1) Ethereum drainer sinks
         for match in _ETH_ADDR.findall(content):
             low = match.lower()
-            if low in KNOWN_DRAINER_ETH and low not in reported_addrs:
+            if low in drainer_eth and low not in reported_addrs:
                 reported_addrs.add(low)
                 bucket.add(Finding(
                     module="intel.drainer",
@@ -88,7 +120,7 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
         for candidate in _SOL_ADDR.findall(content):
             if not _plausible_sol_pubkey(candidate):
                 continue
-            if candidate in KNOWN_DRAINER_SOL and candidate not in reported_addrs:
+            if candidate in drainer_sol and candidate not in reported_addrs:
                 reported_addrs.add(candidate)
                 bucket.add(Finding(
                     module="intel.drainer",
@@ -105,7 +137,7 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
 
         # 3) Phishing / drainer-kit infra hosts referenced anywhere in the bundle
         low_content = content.lower()
-        for host in SUSPICIOUS_HOSTS:
+        for host in suspicious_hosts:
             if host in low_content and host not in reported_hosts:
                 reported_hosts.add(host)
                 bucket.add(Finding(
