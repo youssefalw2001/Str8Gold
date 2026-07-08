@@ -1,9 +1,12 @@
 """Detection modules exposed to the scanner orchestrator."""
 from . import (
     dependency_module,
+    dispatch_module,
     dns_module,
     dom_module,
+    encoded_secrets_module,
     exposure_module,
+    identifier_module,
     injection_module,
     intel_module,
     js_module,
@@ -19,9 +22,12 @@ from . import (
 
 __all__ = [
     "dependency_module",
+    "dispatch_module",
     "dns_module",
     "dom_module",
+    "encoded_secrets_module",
     "exposure_module",
+    "identifier_module",
     "injection_module",
     "intel_module",
     "js_module",

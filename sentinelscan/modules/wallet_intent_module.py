@@ -18,6 +18,7 @@ rate in practice.
 from __future__ import annotations
 
 import re
+import time
 from typing import Any
 from urllib.parse import urlparse
 
@@ -87,7 +88,6 @@ def _classify_deadline(ts: int) -> tuple[Severity, str] | None:
     if ts >= 4102444800:  # 2100-01-01
         return Severity.HIGH, "permit deadline in year 2100+ (effectively infinite)"
     # >5 years out is suspicious for a runtime approval prompt
-    import time
     now = int(time.time())
     if ts - now > 5 * 365 * 24 * 3600:
         years = (ts - now) // (365 * 24 * 3600)

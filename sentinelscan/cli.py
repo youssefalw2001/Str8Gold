@@ -9,7 +9,7 @@ from pathlib import Path
 
 from rich.console import Console
 
-from .integrity import BaselineStore
+from .integrity import BaselineStore, ManifestStore
 from .intel_feed import (
     DEFAULT_CACHE_PATH as INTEL_DEFAULT_CACHE,
     cache_age_seconds,
@@ -81,6 +81,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--baseline-update", action="store_true",
         help=("Rewrite the baseline with the current scan's hashes (use after "
               "a legitimate deploy)."),
+    )
+    # -- CI Manifest --
+    p.add_argument(
+        "--manifest", type=Path,
+        help=("Path to a CI-produced asset manifest (JSON). Compares live assets "
+              "against known-good build output — catches compromise even on first scan."),
     )
     # -- Runtime module --
     p.add_argument(
@@ -175,6 +181,23 @@ def main(argv: list[str] | None = None) -> int:
             f"({'loaded' if loaded else 'new'})[/dim]"
         )
 
+    # Prepare manifest store if requested.
+    manifest_store: ManifestStore | None = None
+    if ns.manifest:
+        manifest_store = ManifestStore(ns.manifest)
+        loaded = manifest_store.load()
+        if loaded:
+            console.print(
+                f"[dim]manifest: {ns.manifest} "
+                f"(build_id={manifest_store.build_id}, "
+                f"{len(manifest_store)} assets)[/dim]"
+            )
+        else:
+            console.print(
+                f"[red]manifest: {ns.manifest} — failed to load[/red]"
+            )
+            manifest_store = None
+
     console.print(
         f"[cyan]sentinelscan[/cyan] :: {len(targets)} target(s) "
         f"| concurrency={ns.concurrency} timeout={ns.timeout}s "
@@ -191,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         run_runtime=ns.runtime,
         baseline_store=baseline_store,
         baseline_update=ns.baseline_update,
+        manifest_store=manifest_store,
     ))
 
     render_console(results, console, min_severity=ns.severity_min)

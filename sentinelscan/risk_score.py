@@ -69,6 +69,18 @@ _MODULE_WEIGHTS: dict[str, float] = {
     "deps.inventory": 0.5,
     "intel.third_party": 0.3,
     "web3.rpc": 0.4,
+    # Sourcemap module (PR #4)
+    "sourcemap.secret": 1.5,
+    "sourcemap.structure": 0.6,
+    "sourcemap.sensitive_path": 0.8,
+    "sourcemap": 0.3,
+    # v2.2 hardening modules
+    "wallet.dispatch": 1.9,
+    "obfuscation.identifiers": 1.4,
+    "secrets.encoded": 1.6,
+    "runtime.dom": 1.2,
+    "intel.fresh_address": 1.8,
+    "integrity.manifest": 2.0,
 }
 
 _DEFAULT_WEIGHT = 1.0

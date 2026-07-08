@@ -206,6 +206,9 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
     """Parse all source maps in assets, emit findings, populate attribution data."""
     global _EXTRACTED_SOURCES
 
+    # Clear per-target to prevent cross-target state leakage in multi-target scans
+    _EXTRACTED_SOURCES.clear()
+
     target_host = (urlparse(target).hostname or "").lower()
     maps_found = 0
     total_sources_exposed = 0
