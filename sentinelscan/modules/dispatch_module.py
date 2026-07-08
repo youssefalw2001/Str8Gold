@@ -109,6 +109,20 @@ _EVAL_DISPATCH = re.compile(
     re.IGNORECASE,
 )
 
+# Known library artifacts that use eval legitimately — NOT evasion
+_EVAL_LIBRARY_EXCLUSIONS = (
+    "getEvalledConstructor",   # es-abstract / get-intrinsic
+    "AsyncGenerator",          # es-abstract
+    "AsyncGeneratorFunction",  # es-abstract
+    "%AsyncIteratorPrototype%", # get-intrinsic
+    "goog.TRANSPILER",         # Google Closure
+    "goog.hasBadLetScoping",   # Google Closure
+    "globalData.frameRate",    # Lottie animation library
+    "elem.data.op",            # Lottie animation library
+    "elem.comp.globalData",    # Lottie animation library
+    "lottie",                  # Lottie animation library
+)
+
 # Pattern 8: Computed property in window['eth' + 'ereum'] style
 _WINDOW_COMPUTED = re.compile(
     r"window\s*\[\s*(?:"
@@ -325,6 +339,10 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
 
         # --- eval/Function with wallet method fragments ---
         for match in _EVAL_DISPATCH.finditer(content):
+            # v2.2.1: Skip known library artifacts that use eval legitimately
+            snippet = content[max(0, match.start() - 100):match.end() + 100]
+            if any(marker in snippet for marker in _EVAL_LIBRARY_EXCLUSIONS):
+                continue
             key = (asset_url, f"eval:{match.start()}")
             if key in seen:
                 continue

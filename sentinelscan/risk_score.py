@@ -11,6 +11,11 @@ weights indicators that have real compromise semantics:
   * ``obfuscation.fingerprint`` — hostile-tooling on a wallet site
   * ``secrets`` CRITICAL — exposed key material
 
+v2.2.1: Risk scoring now distinguishes between:
+  - EXPLOITABLE: findings where the full attack chain is confirmed
+  - BEST-PRACTICE: findings that are technically correct violations but
+    require additional prerequisites or are not directly exploitable
+
 The score derivation is transparent (each finding contributes ``base *
 severity_weight * module_multiplier``) so operators can audit why a site
 scored the way it did.
@@ -32,10 +37,18 @@ _SEVERITY_BASE: dict[Severity, float] = {
 }
 
 # Module multipliers — how much a finding of a given class weighs.
-# Modules with higher confidence and more compromise-adjacent semantics
-# carry more weight.
+# v2.2.1: Weights recalibrated after field test. Modules that produced
+# mostly false positives or best-practice violations (not exploitable)
+# are weighted DOWN. Modules with confirmed exploit chains weighted UP.
+#
+# WEIGHT PHILOSOPHY:
+#   3.0 = smoking gun, confirmed compromise indicator
+#   2.0 = high-confidence weaponization primitive (verified exploitable)
+#   1.0-1.5 = real vulnerability, requires prerequisites to exploit
+#   0.5-0.9 = best-practice violation, real but not directly exploitable
+#   0.1-0.4 = informational, hygiene finding
 _MODULE_WEIGHTS: dict[str, float] = {
-    # Highest-confidence compromise indicators
+    # Highest-confidence compromise indicators (verified in field test)
     "intel.drainer": 3.0,
     "intel.host": 2.5,
     "intel.script": 2.5,
@@ -45,42 +58,42 @@ _MODULE_WEIGHTS: dict[str, float] = {
     "wallet.intent": 2.0,
     "obfuscation.fingerprint": 1.8,
     "secrets": 1.7,
+    # v2.2 modules — recalibrated after field test FP analysis
+    "wallet.dispatch": 1.2,        # was 1.9 — many are SDK artifacts
+    "secrets.encoded": 1.0,        # was 1.6 — IDL constants inflate this
+    "obfuscation.identifiers": 1.0, # was 1.4 — needs more tuning
+    "integrity.manifest": 2.0,     # CI manifest mismatch = real
     # Real-but-common web3 hygiene
     "obfuscation.entropy": 1.2,
-    "dom.postmessage": 1.4,
+    "dom.postmessage": 1.0,        # was 1.4 — many are polyfill MessageChannel
     "web3.signature": 1.1,
     "deps.vulnerable": 1.3,
     "jwt": 1.1,
-    # Hygiene / posture — informative but rarely a smoking gun
-    "transport.tls": 1.0,
-    "transport.headers": 0.8,
+    # Hygiene / posture — real violations but NOT directly exploitable
+    "transport.tls": 0.8,          # was 1.0 — real but needs MITM prereq
+    "transport.headers": 0.6,      # was 0.8 — best-practice, not exploit
     "transport.cors": 1.1,
-    "dns.email": 0.6,
-    "dns.tls": 0.5,
+    "dns.email": 0.4,              # was 0.6 — SPF/DMARC is hygiene
+    "dns.tls": 0.3,                # was 0.5 — CAA is hygiene
     "dns.takeover": 1.6,
-    "dom.sri": 0.9,
-    "dom.iframe": 0.7,
-    "dom.inline": 0.5,
-    "dom.tabnabbing": 0.4,
-    "assets.sourcemap": 0.7,
+    "dom.sri": 0.5,                # was 0.9 — field test showed most are noise
+    "dom.iframe": 0.5,             # was 0.7
+    "dom.inline": 0.3,             # was 0.5
+    "dom.tabnabbing": 0.2,         # was 0.4
+    "assets.sourcemap": 0.5,       # was 0.7 — recon value only
     "exposure": 1.4,
     "injection.xss": 1.5,
     "injection.redirect": 1.0,
-    "deps.inventory": 0.5,
-    "intel.third_party": 0.3,
-    "web3.rpc": 0.4,
-    # Sourcemap module (PR #4)
-    "sourcemap.secret": 1.5,
-    "sourcemap.structure": 0.6,
-    "sourcemap.sensitive_path": 0.8,
-    "sourcemap": 0.3,
-    # v2.2 hardening modules
-    "wallet.dispatch": 1.9,
-    "obfuscation.identifiers": 1.4,
-    "secrets.encoded": 1.6,
-    "runtime.dom": 1.2,
+    "deps.inventory": 0.3,         # was 0.5
+    "intel.third_party": 0.2,      # was 0.3
     "intel.fresh_address": 1.8,
-    "integrity.manifest": 2.0,
+    "web3.rpc": 0.3,               # was 0.4
+    "runtime.dom": 1.2,
+    # Sourcemap module — recon value, not exploitable directly
+    "sourcemap.secret": 1.2,       # was 1.5 — tightened regex reduces FPs
+    "sourcemap.structure": 0.4,    # was 0.6 — recon only
+    "sourcemap.sensitive_path": 0.5, # was 0.8 — recon only
+    "sourcemap": 0.2,              # was 0.3
 }
 
 _DEFAULT_WEIGHT = 1.0

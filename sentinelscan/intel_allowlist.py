@@ -17,6 +17,10 @@ from typing import Final
 
 
 LEGIT_INFRASTRUCTURE_HOSTS: Final[frozenset[str]] = frozenset({
+    # -- Google properties (feeds list these because phishing URLs reference them) --
+    "google.com", "www.google.com", "docs.google.com", "sites.google.com",
+    "drive.google.com", "mail.google.com", "maps.google.com",
+    "calendar.google.com", "translate.google.com",
     # -- Social / media (constantly referenced from bundles) ----------------
     "twitter.com", "x.com", "t.co",
     "facebook.com", "connect.facebook.net", "www.facebook.com",

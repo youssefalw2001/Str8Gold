@@ -219,6 +219,36 @@ def main(argv: list[str] | None = None) -> int:
 
     render_console(results, console, min_severity=ns.severity_min)
 
+    # v2.2.1: Print honest severity guidance after results
+    console.print()
+    console.print(
+        "[dim]────────────────────────────────────────────────────────[/dim]"
+    )
+    console.print(
+        "[dim]SEVERITY GUIDE (v2.2.1):[/dim]"
+    )
+    console.print(
+        "[dim]  CRITICAL = Confirmed exploit chain (leaked key, active phish)[/dim]"
+    )
+    console.print(
+        "[dim]  HIGH     = Verified vulnerability, requires prerequisite to exploit[/dim]"
+    )
+    console.print(
+        "[dim]  MEDIUM   = Best-practice violation with real but indirect risk[/dim]"
+    )
+    console.print(
+        "[dim]  LOW/INFO = Hygiene finding, not directly exploitable[/dim]"
+    )
+    console.print(
+        "[dim]  ⚠ Install keyhunter deps (base58, nacl, coincurve) to reduce[/dim]"
+    )
+    console.print(
+        "[dim]    ethereum_private_key FPs from curve constants.[/dim]"
+    )
+    console.print(
+        "[dim]────────────────────────────────────────────────────────[/dim]"
+    )
+
     if ns.json:
         payload = {}
         for t, b in results.items():

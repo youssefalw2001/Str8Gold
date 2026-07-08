@@ -131,6 +131,27 @@ def _has_key_context(content: str, start: int, end: int) -> bool:
     return any(m in window for m in markers)
 
 
+def _is_anchor_idl_context(content: str, start: int, end: int) -> bool:
+    """Check if the byte array is inside an Anchor IDL program constant.
+
+    Anchor IDL definitions contain 32-byte arrays as program addresses,
+    discriminators, and instruction constants. These are NOT secrets.
+    """
+    ctx_start = max(0, start - 300)
+    ctx_end = min(len(content), end + 300)
+    window = content[ctx_start:ctx_end]
+    idl_markers = (
+        '"kind":"const"', "'kind':'const'",
+        '"kind":"account"', "'kind':'account'",
+        '"kind":"program"', "'kind':'program'",
+        "instruction", "discriminator", "programId",
+        "IDL", "idl", "anchor",
+        '"path":"token_program"', '"path":"system_program"',
+        '"program":{', "program_id",
+    )
+    return any(m in window for m in idl_markers)
+
+
 async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> None:
     seen: set[tuple[str, str]] = set()
 
@@ -209,6 +230,9 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
         # --- Short byte arrays (32 elements) in key context ---
         for match in _SHORT_BYTE_ARRAY.finditer(content):
             if not _has_key_context(content, match.start(), match.end()):
+                continue
+            # v2.2.1: Skip Anchor IDL program constants
+            if _is_anchor_idl_context(content, match.start(), match.end()):
                 continue
             key = (asset_url, f"short_array:{match.start()}")
             if key in seen:

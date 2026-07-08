@@ -32,6 +32,21 @@ async def run(
     target_host = (parsed_target.hostname or "").lower()
 
     # 1) Subresource Integrity on external scripts and stylesheets
+    # v2.2.1: Skip origins where SRI is either impractical or meaningless
+    _SRI_SKIP_HOSTS = frozenset({
+        # Same-platform CDNs (site loads its own code from its own host)
+        "framerusercontent.com",
+        "github.githubassets.com",
+        # Dynamic content where SRI cannot work (content changes per request)
+        "www.googletagmanager.com",
+        "googletagmanager.com",
+        # Google infrastructure (hardened, not a realistic attack vector)
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "ajax.googleapis.com",
+        "www.gstatic.com",
+    })
+
     for tag in soup.find_all(["script", "link"]):
         src = tag.get("src") or tag.get("href")
         if not src:
@@ -39,6 +54,9 @@ async def run(
         full = urljoin(target + "/", src)
         parsed = urlparse(full)
         if not parsed.hostname or parsed.hostname.lower() == target_host:
+            continue
+        # Skip origins where SRI is not meaningful
+        if parsed.hostname.lower() in _SRI_SKIP_HOSTS:
             continue
         if tag.name == "link":
             rel = " ".join(tag.get("rel") or []).lower()
