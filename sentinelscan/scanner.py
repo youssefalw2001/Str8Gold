@@ -116,6 +116,7 @@ async def scan_targets(
     baseline_store: BaselineStore | None = None,
     baseline_update: bool = False,
     manifest_store: ManifestStore | None = None,
+    enrich: bool = False,
 ) -> dict[str, FindingBucket]:
     normalized = [_normalize_target(t) for t in targets if t.strip()]
     results: dict[str, FindingBucket] = {t: FindingBucket() for t in normalized}
@@ -138,5 +139,11 @@ async def scan_targets(
     # Persist baseline once at the end so we do a single write per scan.
     if baseline_store is not None:
         baseline_store.save()
+
+    # On-chain enrichment pass — validate and enrich key findings with dollar values
+    if enrich:
+        from .enrichment import _enrich_findings
+        for target, bucket in results.items():
+            _enrich_findings(bucket)
 
     return results

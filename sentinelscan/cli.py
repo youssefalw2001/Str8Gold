@@ -95,6 +95,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
               "`pip install \"sentinelscan[runtime]\"` and `playwright install "
               "chromium`)."),
     )
+    # -- On-chain enrichment --
+    p.add_argument(
+        "--enrich", action="store_true",
+        help=("Enable on-chain enrichment: validate leaked keys cryptographically "
+              "and look up balance/authority/activity. Attaches dollar values to findings."),
+    )
     # -- Webhook notify --
     p.add_argument(
         "--webhook", type=str,
@@ -215,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
         baseline_store=baseline_store,
         baseline_update=ns.baseline_update,
         manifest_store=manifest_store,
+        enrich=ns.enrich,
     ))
 
     render_console(results, console, min_severity=ns.severity_min)
