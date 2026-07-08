@@ -298,6 +298,21 @@ def _is_probably_secret(
         # after signature-adjacent markers. Bail on obvious signature context.
         if _is_hash_context(surrounding):
             return False
+
+        # Token/contract address context — if the hex is surrounded by
+        # name, symbol, decimals, address fields, it's a contract address not a key
+        token_context_markers = re.compile(
+            r"(?i)(?:name|symbol|decimals|address|token|coin|currency|"
+            r"mint|contract|chainId|chain_id|logoURI|logo_uri|"
+            r"coingecko|coinmarketcap|native)"
+        )
+        ctx_start = max(0, start - 150)
+        ctx_end = min(len(content), end + 150)
+        token_window = content[ctx_start:ctx_end]
+        # If 3+ token-context markers appear near the hex, it's a contract address
+        token_hits = len(token_context_markers.findall(token_window))
+        if token_hits >= 2:
+            return False
         return True
 
     # ------------ Ethereum private keys ----------------------------------
@@ -325,6 +340,21 @@ def _is_probably_secret(
         if _is_url_path_hex(content, start, end):
             return False
         if _is_hash_context(surrounding):
+            return False
+
+        # Token/contract address context — if the hex is surrounded by
+        # name, symbol, decimals, address fields, it's a contract address not a key
+        token_context_markers = re.compile(
+            r"(?i)(?:name|symbol|decimals|address|token|coin|currency|"
+            r"mint|contract|chainId|chain_id|logoURI|logo_uri|"
+            r"coingecko|coinmarketcap|native)"
+        )
+        ctx_start = max(0, start - 150)
+        ctx_end = min(len(content), end + 150)
+        token_window = content[ctx_start:ctx_end]
+        # If 3+ token-context markers appear near the hex, it's a contract address
+        token_hits = len(token_context_markers.findall(token_window))
+        if token_hits >= 2:
             return False
         return True
 
