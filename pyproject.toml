@@ -3,9 +3,10 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sentinelscan"
-version = "2.2.0"
-description = "Web3 site vulnerability assessment engine — wallet-intent decoding, dynamic dispatch detection, headless runtime instrumentation, drainer intel feeds, bundle integrity baseline + CI manifest, encoded secret detection, identifier entropy analysis, webhook alerts."
+name = "str8gold"
+version = "2.2.1"
+description = "Web3 audit toolkit with SentinelScan posture checks, KeyHunter leak validation, and Meridian campaign attribution."
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp>=3.9,<4.0",
@@ -16,15 +17,31 @@ dependencies = [
     "dnspython>=2.4",
     "rich>=13.7",
     "tldextract>=5.1",
+    "pynacl>=1.5",
+    "coincurve>=19.0",
+    "mnemonic>=0.20",
+    "base58>=2.1",
+    "pycryptodome>=3.19",
+    "bip-utils>=2.9",
+    "python-whois>=0.9.0",
 ]
 
 [project.optional-dependencies]
 runtime = [
     "playwright>=1.40",
 ]
+dev = [
+    "pytest>=8.0",
+]
 
 [project.scripts]
 sentinelscan = "sentinelscan.cli:main"
+keyhunter = "keyhunter.cli:main"
+meridian = "meridian.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["sentinelscan*"]
+include = [
+    "sentinelscan*",
+    "keyhunter*",
+    "meridian*",
+]
