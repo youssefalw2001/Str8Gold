@@ -13,3 +13,9 @@ mnemonic>=0.20
 base58>=2.1
 pycryptodome>=3.19
 bip-utils>=2.9
+
+
+# Meridian dependencies
+dnspython>=2.4.0
+python-whois>=0.9.0
+tldextract>=5.1.0
