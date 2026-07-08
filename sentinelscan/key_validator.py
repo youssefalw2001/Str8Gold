@@ -240,19 +240,25 @@ def validate_helius_key(key: str) -> ValidationResult:
     Helius returns HTTP 200 even for invalid keys — the error is in the
     JSON body. Must inspect the response body, not just the status code.
     """
+    # Use getAsset (DAS endpoint) — this actually validates the API key.
+    # getHealth is unauthenticated and returns "ok" for anyone.
+    # Invalid key returns: {"error":{"code":-32401,"message":"Invalid API key"}}
     status, _, body = _request(
         f"https://mainnet.helius-rpc.com/?api-key={key}",
         headers={"Content-Type": "application/json"},
         method="POST",
-        data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getHealth"}).encode(),
+        data=json.dumps({
+            "jsonrpc": "2.0", "id": 1, "method": "getAsset",
+            "params": {"id": "F9Lw3ki3hJ7PF9HQXsBzoY8GyE6sPoEZZdXJBsTTD2rk"}
+        }).encode(),
     )
 
     if status == 200:
         try:
             data = json.loads(body)
-            # Real success: {"jsonrpc":"2.0","id":1,"result":"ok"}
-            # Invalid key: {"jsonrpc":"2.0","error":{"code":-32603,"message":"..."}}
-            if data.get("result") == "ok" and "error" not in data:
+            # Invalid key returns error with code -32401
+            # Valid key returns result (asset data) or null for non-existent asset
+            if "error" not in data:
                 return ValidationResult(
                     service="Helius",
                     key_type="rpc_api_key",
