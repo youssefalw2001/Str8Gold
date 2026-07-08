@@ -201,6 +201,24 @@ _KNOWN_CURVE_CONSTANTS: frozenset[str] = frozenset({
     "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
     # Empty trie root (keccak256 of empty RLP node).
     "0x000000000000000000000000000000000000000000000000000000000000dead",
+
+    # --- BN254 / alt_bn128 (Ethereum precompile curve) ---
+    # These appear in every ZK-proof library (snarkjs, circomlibjs, ethers BN128)
+    # and in every site that does on-chain verification (Tornado Cash forks, mixers, ZK bridges)
+    "0x8e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38e38daaaaa88c",  # BN254 modular inverse
+    "0x4bda12f684bda12f684bda12f684bda12f684bda12f684bda12f684b8e38e23c",  # BN254 coefficient
+    "0x534c328d23f234e6e2a413deca25caece4506144037c40314ecbd0b53d9dd262",  # BN254 Fp2 frobenius
+    "0x7d3d4c80bc321d5b9f315cea7fd44c5d595d2fc0bf63b92dfff1044f17c6581",  # BN254 twist parameter
+    "0xd35771193d94918a9ca34ccbb7b640dd86cd409542f8487d9fe6b745781eb49b",  # BN254 Fp6 frobenius
+    "0xedadc6f64383dc1df7c4b2d51b54225406d36b641f5e41bbc52a56612a8c6d14",  # BN254 Fp12 coefficient
+    "0xc75e0c32d5cb7c0fa9d0a54b12a0a6d5647ab046d686da6fdffc90fc201d71a3",  # BN254 curve param
+    "0x29a6194691f91a73715209ef6512e576722830a201be2018a765e85a9ecee931",  # BN254 curve param
+    "0x2f684bda12f684bda12f684bda12f684bda12f684bda12f684bda12f38e38d84",  # BN254 inverse variant
+    "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffff93b",  # BN254 field prime variant
+    "0x7a06534bb8bdb49fd5e9e6632722c2989467c1bfc8e8d978dfb425d2685c2573",  # BN254 GLV param
+    "0x6484aa716545ca2cf3a70c3fa8fe337e0a3d21162f0d6299a7bf8192bfd2a76f",  # BN254 GLV param
+    "0x3f8731abdd661adca08a5558f0f5d272e953d363cb6f0e5d405447c01a444533",  # BN254 SWU map param
+
 })
 
 

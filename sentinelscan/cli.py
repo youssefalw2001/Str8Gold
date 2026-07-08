@@ -9,7 +9,7 @@ from pathlib import Path
 
 from rich.console import Console
 
-from .integrity import BaselineStore
+from .integrity import BaselineStore, ManifestStore
 from .intel_feed import (
     DEFAULT_CACHE_PATH as INTEL_DEFAULT_CACHE,
     cache_age_seconds,
@@ -82,12 +82,24 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=("Rewrite the baseline with the current scan's hashes (use after "
               "a legitimate deploy)."),
     )
+    # -- CI Manifest --
+    p.add_argument(
+        "--manifest", type=Path,
+        help=("Path to a CI-produced asset manifest (JSON). Compares live assets "
+              "against known-good build output — catches compromise even on first scan."),
+    )
     # -- Runtime module --
     p.add_argument(
         "--runtime", action="store_true",
         help=("Enable headless-browser runtime instrumentation (requires "
               "`pip install \"sentinelscan[runtime]\"` and `playwright install "
               "chromium`)."),
+    )
+    # -- On-chain enrichment --
+    p.add_argument(
+        "--enrich", action="store_true",
+        help=("Enable on-chain enrichment: validate leaked keys cryptographically "
+              "and look up balance/authority/activity. Attaches dollar values to findings."),
     )
     # -- Webhook notify --
     p.add_argument(
@@ -175,6 +187,23 @@ def main(argv: list[str] | None = None) -> int:
             f"({'loaded' if loaded else 'new'})[/dim]"
         )
 
+    # Prepare manifest store if requested.
+    manifest_store: ManifestStore | None = None
+    if ns.manifest:
+        manifest_store = ManifestStore(ns.manifest)
+        loaded = manifest_store.load()
+        if loaded:
+            console.print(
+                f"[dim]manifest: {ns.manifest} "
+                f"(build_id={manifest_store.build_id}, "
+                f"{len(manifest_store)} assets)[/dim]"
+            )
+        else:
+            console.print(
+                f"[red]manifest: {ns.manifest} — failed to load[/red]"
+            )
+            manifest_store = None
+
     console.print(
         f"[cyan]sentinelscan[/cyan] :: {len(targets)} target(s) "
         f"| concurrency={ns.concurrency} timeout={ns.timeout}s "
@@ -191,9 +220,41 @@ def main(argv: list[str] | None = None) -> int:
         run_runtime=ns.runtime,
         baseline_store=baseline_store,
         baseline_update=ns.baseline_update,
+        manifest_store=manifest_store,
+        enrich=ns.enrich,
     ))
 
     render_console(results, console, min_severity=ns.severity_min)
+
+    # v2.2.1: Print honest severity guidance after results
+    console.print()
+    console.print(
+        "[dim]────────────────────────────────────────────────────────[/dim]"
+    )
+    console.print(
+        "[dim]SEVERITY GUIDE (v2.2.1):[/dim]"
+    )
+    console.print(
+        "[dim]  CRITICAL = Confirmed exploit chain (leaked key, active phish)[/dim]"
+    )
+    console.print(
+        "[dim]  HIGH     = Verified vulnerability, requires prerequisite to exploit[/dim]"
+    )
+    console.print(
+        "[dim]  MEDIUM   = Best-practice violation with real but indirect risk[/dim]"
+    )
+    console.print(
+        "[dim]  LOW/INFO = Hygiene finding, not directly exploitable[/dim]"
+    )
+    console.print(
+        "[dim]  ⚠ Install keyhunter deps (base58, nacl, coincurve) to reduce[/dim]"
+    )
+    console.print(
+        "[dim]    ethereum_private_key FPs from curve constants.[/dim]"
+    )
+    console.print(
+        "[dim]────────────────────────────────────────────────────────[/dim]"
+    )
 
     if ns.json:
         payload = {}

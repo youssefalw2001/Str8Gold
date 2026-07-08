@@ -308,3 +308,196 @@ def update_baseline(
     if not store.created_at:
         store.created_at = int(time.time())
     return count
+
+
+
+# ---- CI Manifest comparison ----------------------------------------------
+# A CI manifest is a JSON file produced by the build pipeline listing
+# expected asset URLs and their SHA-256 hashes. Unlike the baseline store
+# (which trusts the first scan), a manifest is produced from a known-good
+# build and can detect compromise even on the very first scan.
+#
+# Manifest schema:
+#   {
+#     "version": 1,
+#     "build_id": "<ci_build_id>",
+#     "created_at": <unix_ts>,
+#     "assets": {
+#       "<asset_url_pattern>": "<sha256_hex>",
+#       ...
+#     }
+#   }
+#
+# Asset URL patterns support:
+#   - Exact match: "https://example.com/app.js"
+#   - Suffix match: "*/app.js"  (matches any asset URL ending in /app.js)
+#   - Contains match: "*chunk*"  (matches any URL containing "chunk")
+
+
+@dataclass(slots=True)
+class ManifestDrift:
+    """Drift report comparing live assets against a CI-produced manifest."""
+    mismatched: list[tuple[str, str, str]]  # (asset_url, expected_hash, actual_hash)
+    unexpected: list[tuple[str, str]]       # (asset_url, actual_hash) — not in manifest
+    missing: list[str]                      # manifest entries with no matching asset
+
+    def has_drift(self) -> bool:
+        return bool(self.mismatched or self.unexpected)
+
+
+class ManifestStore:
+    """Loads and queries a CI-produced asset manifest."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        self.build_id: str = ""
+        self.created_at: int = 0
+        self._assets: dict[str, str] = {}  # pattern -> sha256
+
+    def load(self) -> bool:
+        if not self.path.exists():
+            return False
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            return False
+        if not isinstance(data, dict) or data.get("version") != 1:
+            return False
+        self.build_id = str(data.get("build_id", ""))
+        self.created_at = int(data.get("created_at", 0))
+        assets = data.get("assets")
+        if not isinstance(assets, dict):
+            return False
+        self._assets = {k: v for k, v in assets.items() if isinstance(v, str)}
+        return True
+
+    def _match_pattern(self, pattern: str, url: str) -> bool:
+        """Check if a URL matches a manifest pattern."""
+        if pattern == url:
+            return True
+        if pattern.startswith("*/"):
+            return url.endswith(pattern[1:])
+        if pattern.startswith("*") and pattern.endswith("*"):
+            return pattern[1:-1] in url
+        if pattern.startswith("*"):
+            return url.endswith(pattern[1:])
+        if pattern.endswith("*"):
+            return url.startswith(pattern[:-1])
+        return False
+
+    def find_expected_hash(self, url: str) -> str | None:
+        """Return the expected SHA-256 for a URL, or None if not in manifest."""
+        # Exact match first
+        if url in self._assets:
+            return self._assets[url]
+        # Pattern matching
+        for pattern, expected_hash in self._assets.items():
+            if "*" in pattern and self._match_pattern(pattern, url):
+                return expected_hash
+        return None
+
+    @property
+    def patterns(self) -> set[str]:
+        return set(self._assets.keys())
+
+    def __len__(self) -> int:
+        return len(self._assets)
+
+
+def compare_manifest(
+    target: str,
+    assets: dict[str, Any],
+    manifest: ManifestStore,
+) -> ManifestDrift:
+    """Compare live assets against a CI-produced manifest.
+
+    Unlike compare_target() (which diffs against the last observed state),
+    this diffs against a known-good build output. It catches compromise
+    even on the very first scan.
+    """
+    current_hashes: dict[str, str] = {}
+    for asset_url, content in assets.get("text", {}).items():
+        if not isinstance(asset_url, str) or not isinstance(content, str):
+            continue
+        if not _is_hashable(asset_url):
+            continue
+        current_hashes[asset_url] = _sha256_of(content)
+
+    mismatched: list[tuple[str, str, str]] = []
+    unexpected: list[tuple[str, str]] = []
+    matched_patterns: set[str] = set()
+
+    for url, actual_hash in current_hashes.items():
+        expected = manifest.find_expected_hash(url)
+        if expected is None:
+            unexpected.append((url, actual_hash))
+        else:
+            # Track which manifest entries were matched
+            for pattern in manifest.patterns:
+                if manifest._match_pattern(pattern, url):
+                    matched_patterns.add(pattern)
+            if expected != actual_hash:
+                mismatched.append((url, expected, actual_hash))
+
+    # Manifest entries that had no matching live asset
+    missing = sorted(manifest.patterns - matched_patterns)
+
+    return ManifestDrift(
+        mismatched=mismatched,
+        unexpected=unexpected,
+        missing=missing,
+    )
+
+
+def apply_manifest_findings(
+    target: str,
+    drift: ManifestDrift,
+    bucket: FindingBucket,
+    manifest: ManifestStore,
+) -> None:
+    """Emit findings from manifest comparison."""
+    for asset_url, expected, actual in drift.mismatched:
+        bucket.add(Finding(
+            module="integrity.manifest",
+            severity=Severity.CRITICAL,
+            title=f"Asset hash mismatch vs CI manifest: {asset_url.rsplit('/', 1)[-1]}",
+            target=asset_url,
+            detail=(
+                f"Live asset hash does not match the CI-produced manifest "
+                f"(build_id={manifest.build_id}). "
+                f"Expected sha256={expected[:16]}… got sha256={actual[:16]}… "
+                "This indicates the deployed bundle differs from the build output — "
+                "either a CDN injection, supply-chain compromise, or unauthorized deploy."
+            ),
+            evidence=f"expected={expected} actual={actual}",
+            remediation=(
+                "IMMEDIATE: Take the deployment offline. Compare the live bundle "
+                "byte-for-byte against your CI artifact. Check CDN configuration, "
+                "deploy credentials, and CI pipeline integrity. If the mismatch "
+                "is unexplained, assume compromise — rotate all secrets, audit "
+                "recent transactions, and notify users."
+            ),
+        ))
+
+    # Only flag unexpected assets if there are also mismatches or if the
+    # count is suspiciously high (a few extra assets from analytics/etc is normal)
+    if drift.mismatched or len(drift.unexpected) > 5:
+        for asset_url, actual_hash in drift.unexpected[:10]:
+            bucket.add(Finding(
+                module="integrity.manifest",
+                severity=Severity.HIGH,
+                title=f"Asset not in CI manifest: {asset_url.rsplit('/', 1)[-1]}",
+                target=asset_url,
+                detail=(
+                    f"Asset is served in production but has no corresponding entry "
+                    f"in the CI manifest (build_id={manifest.build_id}). "
+                    "This could be a legitimate third-party script (analytics, CDN) "
+                    "or an injected payload."
+                ),
+                evidence=f"sha256={actual_hash}",
+                remediation=(
+                    "Verify this asset is expected. If it's a third-party script, "
+                    "add it to the manifest with its expected hash. If unexpected, "
+                    "investigate its origin."
+                ),
+            ))

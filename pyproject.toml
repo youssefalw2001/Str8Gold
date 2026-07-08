@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sentinelscan"
-version = "2.1.0"
-description = "Web3 site vulnerability assessment engine — wallet-intent decoding, headless runtime instrumentation, drainer intel feeds, bundle integrity baseline, webhook alerts."
+version = "2.2.0"
+description = "Web3 site vulnerability assessment engine — wallet-intent decoding, dynamic dispatch detection, headless runtime instrumentation, drainer intel feeds, bundle integrity baseline + CI manifest, encoded secret detection, identifier entropy analysis, webhook alerts."
 requires-python = ">=3.11"
 dependencies = [
     "aiohttp>=3.9,<4.0",

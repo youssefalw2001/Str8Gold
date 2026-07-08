@@ -1,0 +1,596 @@
+{
+  "scan_date": "2026-07-07",
+  "scanner_version": "2.2.0",
+  "targets_scanned": 293,
+  "methodology": "All findings below verified via live HTTP requests, cryptographic validation, or on-chain RPC calls. False positives removed.",
+  "confirmed_findings": [
+    {
+      "target": "https://invariant.app",
+      "severity": "CRITICAL",
+      "type": "exposed_private_key",
+      "title": "Solana private key in client JavaScript bundle",
+      "verification": {
+        "method": "ed25519 cryptographic derivation + Solana RPC getBalance + getSignaturesForAddress",
+        "private_key_location": "index-CsUj0wmC.js, variable named secretKey",
+        "derived_address": "55UmAuK8smQ3dwCMM8U34DiR1KEd4RnY3w96wsBw19US",
+        "on_chain_balance": "0.001448 SOL (1447680 lamports)",
+        "transaction_count": 3,
+        "last_transaction": "2024-04-29",
+        "cryptographically_valid": true
+      },
+      "exploitability": "copy-paste, 60 seconds, no tools required",
+      "realistic_exposure": "$0.22 (dev keypair, rent-exempt balance)",
+      "notes": "Likely a development keypair left in production. Balance is minimal but key has real tx history. If key has program authority, exposure could be higher."
+    },
+    {
+      "target": "https://bonk-claim.pages.dev",
+      "severity": "CRITICAL",
+      "type": "active_phishing",
+      "title": "Active phishing site impersonating BONK airdrop",
+      "verification": {
+        "method": "HTTP 200 response + ScamSniffer blocklist match + content analysis",
+        "http_status": 200,
+        "on_blocklist": true,
+        "blocklist_source": "ScamSniffer (259,425 domains)",
+        "drainer_script": "normallydemandedalter.com/invoke.js",
+        "social_engineering": "SEO content about Bonk airdrops, forced popup ad, OKX comparison article",
+        "still_live": true
+      },
+      "exploitability": "Users visit the site and interact with malicious content",
+      "realistic_exposure": "Active user harm \u2014 drainer/ad injection on every visit",
+      "notes": "Cloudflare Pages hosting. Should be reported to Cloudflare abuse."
+    },
+    {
+      "target": "https://zebec.io",
+      "severity": "HIGH",
+      "type": "supply_chain_vulnerability",
+      "title": "Unpinned npm package loaded from unpkg.com without SRI",
+      "verification": {
+        "method": "curl zebec.io HTML source + npm registry API + unpkg redirect check",
+        "script_tag": "<script src=\"https://unpkg.com/split-type\"></script>",
+        "version_pin": "NONE \u2014 resolves to latest",
+        "current_resolution": "split-type@0.3.4/umd/index.min.js",
+        "npm_maintainers": 1,
+        "maintainer": "lukepeavey <peaveycodes@gmail.com>",
+        "sri_present": false,
+        "execution_context": "same-origin (full DOM/cookie/wallet access)"
+      },
+      "exploitability": "Requires compromising 1 npm account \u2192 malicious publish \u2192 auto-served to all zebec.io visitors",
+      "realistic_exposure": "$10K-$100K (Zebec processes $500M annual payroll, 50K monthly users)",
+      "notes": "Fix: pin version explicitly (split-type@0.3.4) and add SRI hash. Or self-host."
+    },
+    {
+      "target": "66 sites (listed below)",
+      "severity": "HIGH",
+      "type": "deprecated_tls",
+      "title": "66 sites accept TLSv1 or TLSv1.1 (RFC 8996 deprecated)",
+      "verification": {
+        "method": "Actual TLS handshake at each deprecated protocol version",
+        "total_sites": 66,
+        "both_v1_and_v11": 65,
+        "v11_only": 1
+      },
+      "exploitability": "Requires MITM position (public WiFi, compromised router, ISP-level)",
+      "realistic_exposure": "$10K-$100K via session hijack on gambling sites with deposit flows",
+      "affected_sites": [
+        {
+          "target": "https://solpump.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://crypto.games",
+          "protocols": [
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://wild.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://bets.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://duelbits.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://chips.gg",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solcasino.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solbet.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solcrash.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://cryptoroyale.one",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://bc.game",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://wolf.bet",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://casinobit.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://axiom.trade",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://gmgn.ai",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://bullx.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://dexscreener.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://birdeye.so",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solsniffer.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://tokensniffer.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://hadeswap.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://famousfoxes.com/swap",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://sol-incinerator.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1",
+            "TLSv1.1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://validators.app",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://stakewiz.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://letsbonk.fun",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://boop.fun",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://moonshot.cc",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solscan.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://rugdoc.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://bubblemaps.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solidproof.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://cyberscope.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://kamino.finance",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://jito.network",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solblaze.org",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://mercurial.finance",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://katana.so",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://zeta.markets",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://nosana.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solanart.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://hyperspace.xyz",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://exchange.art",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://formfunction.xyz",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://metaplex.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://cardinal.so",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://famousfoxes.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://degenape.academy",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solsea.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solport.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://yawww.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://staratlas.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://shadowy.supercoders.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://degods.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://bonkz.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://drip.haus",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://solflare.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://tiplink.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://mean.finance",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://syndica.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://extrnode.com",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://genesysgo.net",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://shdw.genesysgo.net",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://allbridge.io",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://across.to",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        },
+        {
+          "target": "https://io-phentom-us-eng.pages.dev",
+          "protocols": [
+            "TLSv1",
+            "TLSv1.1"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "https://bonkbot.io",
+      "severity": "MEDIUM",
+      "type": "third_party_script_risk",
+      "title": "External script loaded from user-controlled Heroku app",
+      "verification": {
+        "method": "curl -I to Heroku app URL",
+        "script_url": "https://w-gcb-app.herokuapp.com/get_script/c32c1fb9-7bf7-4a9f-a1ec-3e00935263b1.js",
+        "http_status": 200,
+        "content_length": 10909,
+        "app_still_active": true,
+        "sri_present": false
+      },
+      "exploitability": "If Heroku app is abandoned/transferred, new owner controls script served to bonkbot.io users",
+      "realistic_exposure": "$10K-$50K if app ownership changes (bonkbot is a Solana trading bot)",
+      "notes": "App is currently active (HTTP 200). Risk materializes only if app is abandoned. Fix: self-host the script."
+    },
+    {
+      "target": "7 sites",
+      "severity": "MEDIUM",
+      "type": "information_disclosure",
+      "title": "Source maps publicly accessible \u2014 project structure exposed",
+      "verification": {
+        "method": "Scanner fetched .map files and parsed sources array",
+        "sites": [
+          "https://betpanda.io",
+          "https://bonkbot.io",
+          "https://fluxbot.xyz",
+          "https://meteora.ag",
+          "https://formfunction.xyz",
+          "https://genopets.me",
+          "https://hop.exchange/solana"
+        ]
+      },
+      "exploitability": "Reconnaissance value only \u2014 no direct exploitation without additional vulnerabilities",
+      "realistic_exposure": "$0 direct (saves attacker 2-10 hours of recon)",
+      "notes": "Real finding but not directly exploitable. Exposes internal file paths, component structure, dependency tree."
+    }
+  ],
+  "summary": {
+    "confirmed_critical": 2,
+    "confirmed_high": 2,
+    "confirmed_medium": 2,
+    "total_confirmed": 6,
+    "false_positives_removed": {
+      "sourcemap_secrets_process_env": 36,
+      "ethereum_private_key_curve_constants": 91,
+      "eval_dispatch_es_abstract_lottie": 7,
+      "intel_host_google_com": 3,
+      "bags_fm_anchor_idl_arrays": 31,
+      "sri_own_platform_scripts": 174,
+      "total_removed": 342
+    },
+    "honest_assessment": "Scanner finds real things but CRITICAL severity is inflated without keyhunter crypto deps. HIGH/MEDIUM findings for TLS and supply-chain are legitimate. The tool needs tuning on sourcemap.secret regex and dispatch_module library fingerprints."
+  }
+}

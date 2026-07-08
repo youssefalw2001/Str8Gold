@@ -113,15 +113,32 @@ _SENSITIVE_SOURCE_PATTERNS: tuple[tuple[re.Pattern[str], str, Severity], ...] = 
 
 
 # --- Source content secret patterns (lighter than full secrets_module) ------
+# v2.2.1: Tightened after field test showed 33/36 FPs from process.env.NODE_ENV.
+# The env-var pattern now REQUIRES an inlined value (not just a reference).
+# Standard build flags (NODE_ENV, BUILD_STAGE, etc.) are explicitly excluded.
+_ENV_VAR_EXCLUSIONS = re.compile(
+    r"(?i)process\.env\.(?:"
+    r"NODE_ENV|BUILD_STAGE|NEXT_PUBLIC_\w+|GATSBY_\w+|APP_ENV|"
+    r"REACT_APP_\w+|VITE_\w+|CYPRESS_\w+|CI|DEBUG|VERCEL|"
+    r"npm_\w+|HOME|PATH|USER|SHELL|TERM"
+    r")"
+)
+
 _SOURCE_SECRET_HINTS: tuple[tuple[re.Pattern[str], str], ...] = (
-    (re.compile(r"(?i)(?:api[_-]?key|secret|private[_-]?key|password)\s*[:=]\s*['\"][^'\"]{8,}['\"]"),
+    # Actual hardcoded values — key=value with a real secret string
+    (re.compile(r"(?i)(?:api[_-]?key|secret[_-]?key|private[_-]?key|auth[_-]?token|access[_-]?token)\s*[:=]\s*['\"][a-zA-Z0-9_\-/+=]{16,}['\"]"),
      "Hardcoded secret/key in original source"),
-    (re.compile(r"(?i)process\.env\.[A-Z_]{3,}"),
-     "Environment variable reference (check if value is inlined)"),
+    # Database connection strings with credentials embedded
+    (re.compile(r"(?i)(?:mongodb|postgres|mysql|redis)://[^'\"\s]+:[^'\"\s@]+@[^'\"\s]+"),
+     "Database connection string with credentials"),
+    # AWS access keys (always real — these are never build flags)
     (re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
      "AWS access key in source"),
-    (re.compile(r"(?i)(?:mongodb|postgres|mysql|redis)://[^'\"\s]+@[^'\"\s]+"),
-     "Database connection string in source"),
+    # Env vars with INLINED values (the value is right there, not a reference)
+    # This matches: process.env.SECRET_KEY = "actual_value_here"
+    # But NOT: if (process.env.NODE_ENV === 'development')
+    (re.compile(r"(?i)process\.env\.([A-Z][A-Z0-9_]{2,})\s*(?:=|:)\s*['\"]([^'\"]{16,})['\"]"),
+     "Environment variable with inlined value"),
 )
 
 
@@ -205,6 +222,9 @@ def get_source_attribution(
 async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> None:
     """Parse all source maps in assets, emit findings, populate attribution data."""
     global _EXTRACTED_SOURCES
+
+    # Clear per-target to prevent cross-target state leakage in multi-target scans
+    _EXTRACTED_SOURCES.clear()
 
     target_host = (urlparse(target).hostname or "").lower()
     maps_found = 0
@@ -318,6 +338,17 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
                     continue
                 for pattern, desc in _SOURCE_SECRET_HINTS:
                     for match in pattern.finditer(src_content):
+                        # v2.2.1: Skip standard build-time env var references
+                        # These are NOT secrets — they're framework flags
+                        matched_text = match.group(0)
+                        if "process.env" in matched_text:
+                            if _ENV_VAR_EXCLUSIONS.search(matched_text):
+                                continue
+                            # Also skip bare comparisons (no inlined value)
+                            # e.g., process.env.NODE_ENV === 'development'
+                            ctx_after = src_content[match.end():match.end()+30]
+                            if any(op in ctx_after for op in ('===', '!==', '==', '!=')):
+                                continue
                         # Deduplicate
                         key = f"{src_path}:{desc}:{match.group(0)[:30]}"
                         if key in secrets_found:

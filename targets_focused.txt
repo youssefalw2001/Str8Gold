@@ -1,0 +1,19 @@
+# Sites that had CRITICAL findings — rescan with keyhunter active
+invariant.app
+dexsport.io
+bags.fm
+helius.dev
+jumper.exchange
+phantom.app
+degods.com
+solbet.io
+hyperspace.xyz
+wolf.bet
+betpanda.io
+bonk-claim.pages.dev
+formfunction.xyz
+genopets.me
+meteora.ag
+degenape.academy
+apricot.one
+marinade.finance
