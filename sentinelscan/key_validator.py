@@ -235,7 +235,11 @@ def validate_telegram_bot_token(token: str) -> ValidationResult:
 
 
 def validate_helius_key(key: str) -> ValidationResult:
-    """Validate Helius RPC key."""
+    """Validate Helius RPC key.
+
+    Helius returns HTTP 200 even for invalid keys — the error is in the
+    JSON body. Must inspect the response body, not just the status code.
+    """
     status, _, body = _request(
         f"https://mainnet.helius-rpc.com/?api-key={key}",
         headers={"Content-Type": "application/json"},
@@ -244,15 +248,22 @@ def validate_helius_key(key: str) -> ValidationResult:
     )
 
     if status == 200:
-        return ValidationResult(
-            service="Helius",
-            key_type="rpc_api_key",
-            is_valid=True,
-            account_info=f"Active RPC key",
-            permissions="Full Solana RPC + DAS API access — usage-billed",
-            risk_level="medium",
-            bounty_value="$500-$2,000 (API abuse / bill inflation)",
-        )
+        try:
+            data = json.loads(body)
+            # Real success: {"jsonrpc":"2.0","id":1,"result":"ok"}
+            # Invalid key: {"jsonrpc":"2.0","error":{"code":-32603,"message":"..."}}
+            if data.get("result") == "ok" and "error" not in data:
+                return ValidationResult(
+                    service="Helius",
+                    key_type="rpc_api_key",
+                    is_valid=True,
+                    account_info=f"Active RPC key",
+                    permissions="Full Solana RPC + DAS API access — usage-billed",
+                    risk_level="medium",
+                    bounty_value="$500-$2,000 (API abuse / bill inflation)",
+                )
+        except (json.JSONDecodeError, ValueError):
+            pass
     return ValidationResult(
         service="Helius", key_type="rpc_api_key", is_valid=False,
         account_info=f"HTTP {status}", permissions="", risk_level="low",
