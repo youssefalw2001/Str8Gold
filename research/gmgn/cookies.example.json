@@ -1,0 +1,10 @@
+[
+  {"domain": ".gmgn.ai", "name": "sid",       "value": "REPLACE_WITH_YOUR_SESSION_ID"},
+  {"domain": ".gmgn.ai", "name": "_wt",       "value": "REPLACE_WITH_YOUR_WT"},
+  {"domain": ".gmgn.ai", "name": "__cf_bm",   "value": "REPLACE_WITH_CLOUDFLARE_BM"},
+  {"domain": ".gmgn.ai", "name": "_csrf",     "value": "REPLACE_WITH_CSRF"},
+  {"domain": ".gmgn.ai", "name": "_did",      "value": "REPLACE_WITH_DEVICE_ID"},
+  {"domain": ".gmgn.ai", "name": "_ga",       "value": "GA_TRACKING_ID"},
+  {"domain": ".gmgn.ai", "name": "_ga_UGLVBMV4Z0", "value": "GA_SESSION_TOKEN"},
+  {"domain": ".gmgn.ai", "name": "_ga_0XM0LYXGC8", "value": "GA_SESSION_TOKEN_2"}
+]
