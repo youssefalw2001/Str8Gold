@@ -45,6 +45,8 @@ greed = "greed.cli:main"
 siphon = "siphon.cli:main"
 voucher = "voucher.cli:main"
 phantom = "phantom.cli:main"
+hydra = "hydra.cli:main"
+omen = "omen.cli:main"
 
 [tool.setuptools.packages.find]
 include = [
@@ -58,4 +60,6 @@ include = [
     "siphon*",
     "voucher*",
     "phantom*",
+    "hydra*",
+    "omen*",
 ]
