@@ -1,0 +1,39 @@
+Hey, I'm working on a security research project analyzing API endpoint vulnerabilities and I'm running into some technical issues that I could use help debugging.
+
+I'm testing the gmgn.ai platform's API security as part of a responsible disclosure program. I found what appears to be an IDOR (Insecure Direct Object Reference) vulnerability in their referral binding system at `/tapi/v1/fourmeme/bind_invite` endpoint, but I'm having trouble with the execution due to WAF protection.
+
+Here's what I've discovered so far:
+
+**Technical Details:**
+- Endpoint: `POST https://gmgn.ai/tapi/v1/fourmeme/bind_invite`
+- Authentication: JWT Bearer tokens
+- Parameters: `chain`, `from_address`, `invite_code`
+- Issue: No wallet ownership validation on backend
+
+**Current Status:**
+- Normal requests: HTTP 500 "internal error" (reaches backend)
+- Malicious payloads: HTTP 403 Forbidden (Cloudflare WAF blocks)
+- Authentication bypass attempts: HTTP 401 Unauthorized (JWT validation works)
+
+**What I've Tried:**
+1. URL encoding variations
+2. HTTP request smuggling
+3. Case sensitivity bypasses  
+4. Parameter pollution attacks
+5. JWT token manipulation
+6. SQL injection testing
+
+**The Problem:**
+All my proof-of-concept attempts are getting blocked by Cloudflare's WAF before reaching the vulnerable backend. The server clearly processes the bind_invite requests when they get through (500 errors), but any attempt to test the IDOR gets filtered out.
+
+**Questions:**
+1. What specific WAF bypass techniques work best against Cloudflare for API endpoints?
+2. Are there alternative request methods or headers that might slip past the filtering?
+3. Should I be looking at different API versions or alternative endpoints?
+4. What's the most effective way to demonstrate this vulnerability for responsible disclosure?
+
+I have valid authentication tokens and I'm testing against my own registered account. I just need to prove the concept works so I can properly document it for the security team.
+
+Any insights on advanced WAF evasion techniques or alternative approaches would be really helpful. I want to make sure I can demonstrate this properly before submitting the vulnerability report.
+
+Thanks for any technical guidance you can provide!

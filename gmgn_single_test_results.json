@@ -1,0 +1,67 @@
+{
+  "timestamp": 1783628336.0319886,
+  "test_type": "single_wallet_idor_validation",
+  "target_endpoint": "/tapi/v1/fourmeme/bind_invite",
+  "test_wallet": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+  "referral_code": "WFgLmx3u",
+  "initial_stats": {
+    "/rebate/api/v1/profile/base": {
+      "status": 401,
+      "data": "{\"code\":40101612,\"reason\":\"P_GMGN_IN_UNAUTHORIZED\",\"message\":\"{\\\"code\\\":40010100,\\\"status\\\":\\\"token has invalid claims: token is expired\\\"}\",\"data\":null}"
+    },
+    "/defi/quotation/v1/invite/get_user_invitation_info_list": {
+      "status": 400,
+      "data": "{\"code\":40010100,\"msg\":\"token expired\",\"data\":{}}"
+    },
+    "/rebate/api/v1/statistic/wallet/total": {
+      "status": 401,
+      "data": "{\"code\":40101612,\"reason\":\"P_GMGN_IN_UNAUTHORIZED\",\"message\":\"{\\\"code\\\":40010100,\\\"status\\\":\\\"token has invalid claims: token is expired\\\"}\",\"data\":null}"
+    }
+  },
+  "test_result": {
+    "wallet": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+    "payload": {
+      "chain": "bsc",
+      "from_address": "0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56",
+      "invite_code": "WFgLmx3u"
+    },
+    "status": 403,
+    "headers": {
+      "Date": "Thu, 09 Jul 2026 20:18:55 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "keep-alive",
+      "x-envoy-upstream-service-time": "3",
+      "Server": "cloudflare",
+      "cf-cache-status": "DYNAMIC",
+      "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline' https://gmgn.ai https://*.gmgn.ai https://*.gmgn.cc https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com https://www.recaptcha.net https://performance.radar.cloudflare.com https://gcaptcha4.geetest.com https://static.geetest.com https://www.gstatic.com https://www.gstatic.cn https://www.google-analytics.com https://cdn.tailwindcss.com https://widget-mediator.zopim.com https://*.intercom.io https://*.intercomcdn.com https://*.intercomassets.com https://accounts.google.com; frame-src 'self' https://gmgn.ai https://*.gmgn.ai https://app.insightx.network https://pro.chaininsight.vip https://faster100x.com https://www.recaptcha.net https://challenges.cloudflare.com https://player.twitch.tv https://verify.walletconnect.org https://www.youtube.com https://www.instagram.com https://www.tiktok.com https://*.twimg.com https://truthsocial.com https://connect.solflare.com https://zauthx402.com https://iframe.bubblemaps.io https://farcaster.xyz https://embed.insightx.network https://intercom-sheets.com blob:; object-src 'none'; base-uri 'self'; worker-src 'self' blob:; connect-src 'self' https://gmgn.ai https://*.gmgn.ai wss://*.gmgn.ai wss://gmgn.ai https://*.google-analytics.com https://*.sentry.io https://pulse.walletconnect.org https://api.web3modal.org wss://relay.walletconnect.org https://eth.merkle.io https://mainnet.base.org https://infragrid.v.network https://56.rpc.thirdweb.com https://www.googletagmanager.com https://gmgn-upload-video.s3.us-west-2.amazonaws.com https://*.twimg.com https://www.recaptcha.net wss://*.metamask.io https://*.metamask.io https://static.four.meme https://wallet.binance.com https://api.bankr.bot https://uploads.pinata.cloud https://www.google.com https://*.openfpcdn.io https://ipfs.io https://cloudflare-eth.com wss://beta.helius-rpc.com https://gmgn-cooking.s3.filebase.com https://ipapi.co https://www.cloudflare.com https://www.gstatic.com https://*.intercom.io wss://*.intercom.io wss://*.intercom-messenger.com https://*.intercomcdn.com blob:; img-src 'self' https://gmgn.ai https://*.gmgn.ai https://static.four.meme https://*.twimg.com https://*.intercomassets.com https://*.intercomcdn.com https: data: blob:; media-src 'self' https://*.twimg.com https://*.truthsocial.com https://public.bnbstatic.com https://igmedia.1322.io https://*.intercomcdn.com blob: data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://static.geetest.com https://*.intercomassets.com blob:; font-src 'self' https://fonts.gstatic.com https://at.alicdn.com https://fonts.intercomcdn.com data:; form-action 'self' https://gmgn.ai https://*.gmgn.ai https://api-iam.intercom.io; frame-ancestors 'self'; manifest-src 'self'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==; report-to gmgn-csp-endpoint",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+      "x-content-type-options": "nosniff",
+      "expect-ct": "max-age=86400, enforce",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-frame-options": "SAMEORIGIN",
+      "x-xss-protection": "1; mode=block",
+      "Reporting-Endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==\"",
+      "Content-Encoding": "br",
+      "CF-RAY": "a18a0549ef71a14d-IAD"
+    },
+    "response": "{\"code\":40010100,\"reason\":\"GMGN_TRADE_TOKEN_EXPIRED\",\"message\":\"token expired\",\"data\":null}",
+    "timestamp": 1783628335.7675433,
+    "vulnerability_confirmed": false
+  },
+  "final_stats": {
+    "/rebate/api/v1/profile/base": {
+      "status": 401,
+      "data": "{\"code\":40101612,\"reason\":\"P_GMGN_IN_UNAUTHORIZED\",\"message\":\"{\\\"code\\\":40010100,\\\"status\\\":\\\"token has invalid claims: token is expired\\\"}\",\"data\":null}"
+    },
+    "/defi/quotation/v1/invite/get_user_invitation_info_list": {
+      "status": 400,
+      "data": "{\"code\":40010100,\"msg\":\"token expired\",\"data\":{}}"
+    },
+    "/rebate/api/v1/statistic/wallet/total": {
+      "status": 401,
+      "data": "{\"code\":40101612,\"reason\":\"P_GMGN_IN_UNAUTHORIZED\",\"message\":\"{\\\"code\\\":40010100,\\\"status\\\":\\\"token has invalid claims: token is expired\\\"}\",\"data\":null}"
+    }
+  },
+  "vulnerability_status": false
+}

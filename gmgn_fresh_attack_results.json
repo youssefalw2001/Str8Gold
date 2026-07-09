@@ -1,0 +1,12 @@
+{
+  "timestamp": 1783628646.884711,
+  "attack_type": "gmgn.ai_idor_fresh_token_test",
+  "target_endpoint": "/tapi/v1/fourmeme/bind_invite",
+  "referral_code": "WFgLmx3u",
+  "attack_result": {
+    "success": false,
+    "status": 500,
+    "response": "{\"code\":50001300,\"reason\":\"\",\"message\":\"internal error\",\"data\":null}",
+    "vulnerability_confirmed": false
+  }
+}

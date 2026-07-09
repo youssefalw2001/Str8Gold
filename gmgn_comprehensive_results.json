@@ -1,0 +1,21 @@
+{
+  "timestamp": 1783628893.267361,
+  "attack_type": "comprehensive_idor_exploitation",
+  "target": "gmgn.ai",
+  "user_id": "00dae870-8490-4d19-bfc0-39ce49e906b5",
+  "referral_code": "WFgLmx3u",
+  "successful_exploits": [],
+  "endpoints_tested": [
+    "/tapi/v1/fourmeme/bind_invite",
+    "/defi/quotation/v1/invite/update_invitation_code",
+    "/defi/quotation/v1/invite/add_tg_invite_info",
+    "/defi/quotation/v1/invite/add_tx_tg_invite_info",
+    "/rebate/api/v1/rebate/claim",
+    "/rebate/api/v2/rebate/claim",
+    "/api/v1/fourmeme/bind_invite",
+    "/v1/fourmeme/bind_invite",
+    "/fourmeme/bind_invite"
+  ],
+  "total_attempts": 180,
+  "success_rate": 0
+}
