@@ -1,0 +1,105 @@
+name: SentinelScan Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Daily 08:00 UTC — regression detection on your own perimeter.
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: 'Space-separated target URLs (overrides targets.txt)'
+        required: false
+      run_injection:
+        description: 'Enable non-destructive XSS/redirect probes'
+        type: boolean
+        default: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Resolve target source
+        id: targets
+        run: |
+          if [ -n "${{ github.event.inputs.targets }}" ]; then
+            echo "mode=inline" >> "$GITHUB_OUTPUT"
+          elif [ -f targets.txt ]; then
+            echo "mode=file" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No targets provided. Add a targets.txt (see targets.example.txt) or use workflow_dispatch."
+            echo "mode=none" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run SentinelScan
+        if: steps.targets.outputs.mode != 'none'
+        run: |
+          mkdir -p artifacts
+          INJECTION_FLAG="--no-injection"
+          if [ "${{ github.event.inputs.run_injection }}" = "true" ]; then
+            INJECTION_FLAG=""
+          fi
+          if [ "${{ steps.targets.outputs.mode }}" = "file" ]; then
+            python -m sentinelscan \
+              -f targets.txt \
+              $INJECTION_FLAG \
+              --json artifacts/report.json \
+              --html artifacts/report.html \
+              --severity-min LOW
+          else
+            python -m sentinelscan \
+              ${{ github.event.inputs.targets }} \
+              $INJECTION_FLAG \
+              --json artifacts/report.json \
+              --html artifacts/report.html \
+              --severity-min LOW
+          fi
+
+      - name: Upload reports
+        if: always() && steps.targets.outputs.mode != 'none'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinelscan-report-${{ github.run_number }}
+          path: artifacts/
+          retention-days: 30
+
+      - name: Summarize findings
+        if: always() && steps.targets.outputs.mode != 'none' && hashFiles('artifacts/report.json') != ''
+        run: |
+          python <<'PY'
+          import json, os, pathlib
+          data = json.loads(pathlib.Path("artifacts/report.json").read_text())
+          summary = pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"])
+          lines = ["# SentinelScan Report", ""]
+          for target, bucket in data.items():
+              lines.append(f"## `{target}`")
+              lines.append("")
+              lines.append("| Severity | Count |")
+              lines.append("|---|---|")
+              for sev in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"):
+                  lines.append(f"| **{sev}** | {bucket.get(sev, 0)} |")
+              lines.append(f"| _total_ | **{bucket.get('TOTAL', 0)}** |")
+              lines.append("")
+              for f in bucket.get("findings", [])[:20]:
+                  lines.append(f"- **{f['severity']}** `{f['module']}` — {f['title']}")
+              lines.append("")
+          summary.write_text("\n".join(lines))
+          PY
