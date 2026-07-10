@@ -23,3 +23,11 @@ targets.txt
 artifacts/
 demo/bundle.js
 demo/report.json
+
+
+
+# gmgn research secrets — never commit
+research/gmgn/secrets.local.json
+research/gmgn/attack_scripts/*_evidence*.json
+research/gmgn/attack_scripts/live_evidence_*.json
+research/gmgn/recon_output/
