@@ -72,6 +72,7 @@ authenticated client that constructs the request manually.
 
 ### Documentation
 
+- **`research/gmgn/HANDOFF.md`** — start here if continuing this work
 - `research/gmgn/README.md` — full research state, tooling, methodology
 - `research/gmgn/submissions/` — HackenProof submission drafts
 - `research/gmgn/findings/` — evidence and confirmation traces

@@ -1,5 +1,10 @@
 # research/gmgn — HackenProof engagement toolkit
 
+**→ Continuing this work from a fresh session? Read
+[`HANDOFF.md`](./HANDOFF.md) first.** It contains the current state,
+immediate action queue, design decisions, and a bootstrap prompt for any
+AI assistant.
+
 Active research against **gmgn.ai** under the HackenProof
 [GMGN Web & Mobile Vulnerability Bounty](https://hackenproof.com/programs/gmgn-web-and-mobile)
 program. Documents the full workflow — discovery, mock-proof, live confirmation,
