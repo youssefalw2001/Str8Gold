@@ -18,6 +18,15 @@ env/
 report.html
 report.json
 *_report.json
+
+# --- research/gmgn — NEVER commit live session data ---
+research/gmgn/cookies.json
+research/gmgn/token.txt
+research/gmgn/analysis.json
+research/gmgn/*_dump.json
+research/gmgn/rewards.html
+research/gmgn/bundles.txt
+research/gmgn/chunks/
 *_report.html
 targets.txt
 artifacts/
