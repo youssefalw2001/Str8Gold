@@ -1,0 +1,319 @@
+{
+  "test_start": 1783649515.909888,
+  "jwt_payload": {
+    "aud": "gmgn.ai/access",
+    "data": {
+      "user_id": "00dae870-8490-4d19-bfc0-39ce49e906b5",
+      "client_id": "gmgn_web_20260709-1920-f01b7ee",
+      "device_id": "acf898c7-5063-4d0f-b992-d1e5d568409e",
+      "father_id": "ca62d89d-9b8c-4916-88a1-a79921ce24bf",
+      "fingerprint": "v1f1608589cfd57b9504345aa82dcea412",
+      "app": "gmgn",
+      "platform": "web"
+    },
+    "exp": 1783650664,
+    "iat": 1783648864,
+    "iss": "gmgn.ai/signer",
+    "jti": "d9b21715-7930-4fa8-ae93-24eb72eabdb7",
+    "nbf": 1783648864,
+    "sub": "gmgn.ai/access",
+    "user_id": "00dae870-8490-4d19-bfc0-39ce49e906b5",
+    "ver": "1.0"
+  },
+  "pre_father_id": "ca62d89d-9b8c-4916-88a1-a79921ce24bf",
+  "step1_baseline": {
+    "status": 200,
+    "response": "{\"code\":0,\"reason\":\"\",\"message\":\"success\",\"data\":{\"referral_code\":\"NN7R2SDZDFKS\",\"invited_user_id\":0,\"invited_address\":\"\",\"invited_user_name\":\"\",\"invited_avatar\":\"\",\"invited_code\":\"\",\"invite_count\":0,\"invite_rate\":\"0.1\",\"rebate_rets\":[{\"symbol\":\"BNB\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"CAKE\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"WHY\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"USDT\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"BNX\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"binancedog\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"BabyDoge\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"Koge\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"LisUSD\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"Thena\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"SHELL\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"USD1\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"FORM\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"ASTER\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"BNB_MPC\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"U\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"USDC\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"UUSD\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"\u5e01\u5b89\u4eba\u751f\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"Broccoli714\",\"amount\":\"0\",\"amount_usd\":\"\"}],\"total_amount_usd\":\"0.000000\"}}",
+    "parsed": {
+      "code": 0,
+      "reason": "",
+      "message": "success",
+      "data": {
+        "referral_code": "NN7R2SDZDFKS",
+        "invited_user_id": 0,
+        "invited_address": "",
+        "invited_user_name": "",
+        "invited_avatar": "",
+        "invited_code": "",
+        "invite_count": 0,
+        "invite_rate": "0.1",
+        "rebate_rets": [
+          {
+            "symbol": "BNB",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "CAKE",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "WHY",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "USDT",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "BNX",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "binancedog",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "BabyDoge",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "Koge",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "LisUSD",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "Thena",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "SHELL",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "USD1",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "FORM",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "ASTER",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "BNB_MPC",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "U",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "USDC",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "UUSD",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "\u5e01\u5b89\u4eba\u751f",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "Broccoli714",
+            "amount": "0",
+            "amount_usd": ""
+          }
+        ],
+        "total_amount_usd": "0.000000"
+      }
+    },
+    "timestamp": 1783649516.4339788
+  },
+  "step2_bind": {
+    "status": 200,
+    "response": "{\"code\":0,\"reason\":\"\",\"message\":\"success\",\"data\":{\"success\":false,\"message\":\"the invite can not be yourself\"}}",
+    "parsed": {
+      "code": 0,
+      "reason": "",
+      "message": "success",
+      "data": {
+        "success": false,
+        "message": "the invite can not be yourself"
+      }
+    },
+    "headers": {
+      "Date": "Fri, 10 Jul 2026 02:11:56 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "keep-alive",
+      "x-envoy-upstream-service-time": "127",
+      "Server": "cloudflare",
+      "cf-cache-status": "DYNAMIC",
+      "Content-Security-Policy-Report-Only": "script-src 'unsafe-inline' 'unsafe-eval'; report-uri https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=yWwycd85tDI_kjnVnBiAnR7vcu1Quazqx6O2TQ6RqnQ-1783649516.4371586-1.0.1.1-lJlQXnigBM2bVuQqDJbLPU54D.MQyIG1rkFCz3WA3THhARHrZKGFz_2FvRelVHonHUVONTsOIMXOfaaljmFt4.xqjgxnc4SqlH4Z_m03GayY2VeqI8wqjmrK6IF7YU32rFBbKaVOOAxPc_j7Jf8VocyrMMSp_UEyHj.ZTM5.Tn.k_LLlB4s38opFzXGKs_Rg; report-to cf-csp-endpoint",
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+      "x-content-type-options": "nosniff",
+      "expect-ct": "max-age=86400, enforce",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-frame-options": "SAMEORIGIN",
+      "x-xss-protection": "1; mode=block",
+      "Reporting-Endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==\"",
+      "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline' https://gmgn.ai https://*.gmgn.ai https://*.gmgn.cc https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com https://www.recaptcha.net https://performance.radar.cloudflare.com https://gcaptcha4.geetest.com https://static.geetest.com https://www.gstatic.com https://www.gstatic.cn https://www.google-analytics.com https://cdn.tailwindcss.com https://widget-mediator.zopim.com https://*.intercom.io https://*.intercomcdn.com https://*.intercomassets.com https://accounts.google.com; frame-src 'self' https://gmgn.ai https://*.gmgn.ai https://app.insightx.network https://pro.chaininsight.vip https://faster100x.com https://www.recaptcha.net https://challenges.cloudflare.com https://player.twitch.tv https://verify.walletconnect.org https://www.youtube.com https://www.instagram.com https://www.tiktok.com https://*.twimg.com https://truthsocial.com https://connect.solflare.com https://zauthx402.com https://iframe.bubblemaps.io https://farcaster.xyz https://embed.insightx.network https://intercom-sheets.com blob:; object-src 'none'; base-uri 'self'; worker-src 'self' blob:; connect-src 'self' https://gmgn.ai https://*.gmgn.ai wss://*.gmgn.ai wss://gmgn.ai https://*.google-analytics.com https://*.sentry.io https://pulse.walletconnect.org https://api.web3modal.org wss://relay.walletconnect.org https://eth.merkle.io https://mainnet.base.org https://infragrid.v.network https://56.rpc.thirdweb.com https://www.googletagmanager.com https://gmgn-upload-video.s3.us-west-2.amazonaws.com https://*.twimg.com https://www.recaptcha.net wss://*.metamask.io https://*.metamask.io https://static.four.meme https://wallet.binance.com https://api.bankr.bot https://uploads.pinata.cloud https://www.google.com https://*.openfpcdn.io https://ipfs.io https://cloudflare-eth.com wss://beta.helius-rpc.com https://gmgn-cooking.s3.filebase.com https://ipapi.co https://www.cloudflare.com https://www.gstatic.com https://*.intercom.io wss://*.intercom.io wss://*.intercom-messenger.com https://*.intercomcdn.com blob:; img-src 'self' https://gmgn.ai https://*.gmgn.ai https://static.four.meme https://*.twimg.com https://*.intercomassets.com https://*.intercomcdn.com https: data: blob:; media-src 'self' https://*.twimg.com https://*.truthsocial.com https://public.bnbstatic.com https://igmedia.1322.io https://*.intercomcdn.com blob: data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://static.geetest.com https://*.intercomassets.com blob:; font-src 'self' https://fonts.gstatic.com https://at.alicdn.com https://fonts.intercomcdn.com data:; form-action 'self' https://gmgn.ai https://*.gmgn.ai https://api-iam.intercom.io; frame-ancestors 'self'; manifest-src 'self'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==; report-to gmgn-csp-endpoint",
+      "Report-To": "{\"group\":\"cf-csp-endpoint\",\"max_age\":86400,\"endpoints\":[{\"url\":\"https://csp-reporting.cloudflare.com/cdn-cgi/script_monitor/report?m=yWwycd85tDI_kjnVnBiAnR7vcu1Quazqx6O2TQ6RqnQ-1783649516.4371586-1.0.1.1-lJlQXnigBM2bVuQqDJbLPU54D.MQyIG1rkFCz3WA3THhARHrZKGFz_2FvRelVHonHUVONTsOIMXOfaaljmFt4.xqjgxnc4SqlH4Z_m03GayY2VeqI8wqjmrK6IF7YU32rFBbKaVOOAxPc_j7Jf8VocyrMMSp_UEyHj.ZTM5.Tn.k_LLlB4s38opFzXGKs_Rg\"}]}",
+      "Content-Encoding": "gzip",
+      "CF-RAY": "a18c0a65b89282c2-IAD"
+    },
+    "timestamp": 1783649516.6710324
+  },
+  "step3_posttest": {
+    "status": 200,
+    "response": "{\"code\":0,\"reason\":\"\",\"message\":\"success\",\"data\":{\"referral_code\":\"NN7R2SDZDFKS\",\"invited_user_id\":0,\"invited_address\":\"\",\"invited_user_name\":\"\",\"invited_avatar\":\"\",\"invited_code\":\"\",\"invite_count\":0,\"invite_rate\":\"0.1\",\"rebate_rets\":[{\"symbol\":\"BNB\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"CAKE\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"WHY\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"USDT\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"BNX\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"binancedog\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"BabyDoge\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"Koge\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"LisUSD\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"Thena\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"SHELL\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"USD1\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"FORM\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"ASTER\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"BNB_MPC\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"U\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"USDC\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"UUSD\",\"amount\":\"0\",\"amount_usd\":\"0.000000\"},{\"symbol\":\"\u5e01\u5b89\u4eba\u751f\",\"amount\":\"0\",\"amount_usd\":\"\"},{\"symbol\":\"Broccoli714\",\"amount\":\"0\",\"amount_usd\":\"\"}],\"total_amount_usd\":\"0.000000\"}}",
+    "parsed": {
+      "code": 0,
+      "reason": "",
+      "message": "success",
+      "data": {
+        "referral_code": "NN7R2SDZDFKS",
+        "invited_user_id": 0,
+        "invited_address": "",
+        "invited_user_name": "",
+        "invited_avatar": "",
+        "invited_code": "",
+        "invite_count": 0,
+        "invite_rate": "0.1",
+        "rebate_rets": [
+          {
+            "symbol": "BNB",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "CAKE",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "WHY",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "USDT",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "BNX",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "binancedog",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "BabyDoge",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "Koge",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "LisUSD",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "Thena",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "SHELL",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "USD1",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "FORM",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "ASTER",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "BNB_MPC",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "U",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "USDC",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "UUSD",
+            "amount": "0",
+            "amount_usd": "0.000000"
+          },
+          {
+            "symbol": "\u5e01\u5b89\u4eba\u751f",
+            "amount": "0",
+            "amount_usd": ""
+          },
+          {
+            "symbol": "Broccoli714",
+            "amount": "0",
+            "amount_usd": ""
+          }
+        ],
+        "total_amount_usd": "0.000000"
+      }
+    },
+    "timestamp": 1783649517.8983274
+  },
+  "state_changed": false,
+  "step5_invitation_list": {
+    "status": 200,
+    "response": "{\"code\":40002300,\"msg\":\"invalid argument: invalid address/user_id\",\"data\":{}}",
+    "parsed": {
+      "code": 40002300,
+      "msg": "invalid argument: invalid address/user_id",
+      "data": {}
+    },
+    "timestamp": 1783649517.9897957
+  },
+  "verdict": "HARDENED_CONFIRMED",
+  "test_end": 1783649517.9901762,
+  "duration_seconds": 2.0802881717681885
+}
