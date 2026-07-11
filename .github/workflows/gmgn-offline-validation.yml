@@ -4,13 +4,12 @@ on:
   push:
     branches:
       - agent/gmgn-order-idor
-  pull_request:
-    branches:
-      - agent/gmgn-behavioral-twin
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: write
+  pull-requests: write
 
 jobs:
   validate:
@@ -29,9 +28,16 @@ jobs:
         run: python -m pip install --disable-pip-version-check pytest
 
       - name: Run complete test suite
-        run: python -m pytest -q
+        id: tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q 2>&1 | tee pytest-output.txt
 
       - name: Import HAR and build sanitized research report
+        id: report
+        continue-on-error: true
         shell: bash
         run: |
           python - <<'PY'
@@ -49,8 +55,6 @@ jobs:
           har_path = Path("research/gmgn/twin/gmgn_observed.har.json")
           imported = import_har(har_path)
 
-          # ContractRegistry currently reads response_status, while the HAR importer
-          # emits status. Normalize without retaining any credential value.
           records = []
           for record in imported["records"]:
               normalized = dict(record)
@@ -143,10 +147,43 @@ jobs:
           print(json.dumps(summary, indent=2, sort_keys=True))
           PY
 
-      - name: Upload sanitized summary
-        uses: actions/upload-artifact@v4
+      - name: Comment sanitized validation result
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          REPORT_OUTCOME: ${{ steps.report.outcome }}
         with:
-          name: gmgn-validation-summary
-          path: gmgn-validation-summary.json
-          if-no-files-found: error
-          retention-days: 7
+          script: |
+            const fs = require('fs');
+            let summary = null;
+            let pytestTail = '';
+            if (fs.existsSync('gmgn-validation-summary.json')) {
+              summary = JSON.parse(fs.readFileSync('gmgn-validation-summary.json', 'utf8'));
+            }
+            if (fs.existsSync('pytest-output.txt')) {
+              const lines = fs.readFileSync('pytest-output.txt', 'utf8').split('\n');
+              pytestTail = lines.slice(-12).join('\n');
+            }
+            const body = [
+              '## Offline GMGN validation',
+              '',
+              `- Test step: **${process.env.TEST_OUTCOME}**`,
+              `- HAR/report step: **${process.env.REPORT_OUTCOME}**`,
+              '',
+              summary ? '```json\n' + JSON.stringify(summary, null, 2) + '\n```' : '_No report summary was generated._',
+              '',
+              pytestTail ? '```text\n' + pytestTail + '\n```' : '_No pytest output was generated._',
+              '',
+              'No token, cookie, signature, wallet, user ID, JTI, or OAuth value is printed by this workflow.'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 13,
+              body
+            });
+
+      - name: Enforce validation result
+        if: steps.tests.outcome != 'success' || steps.report.outcome != 'success'
+        run: exit 1
