@@ -92,7 +92,7 @@ def _readiness(
     if observed_high == 0:
         blockers.append("No high-risk endpoint is backed by observed production traffic.")
     if observed_critical_impact == 0:
-        blockers.append("No critical-impact candidate is both production-observed and independently confirmed.")
+        blockers.append("No critical-impact candidate is backed by a production-observed endpoint contract.")
 
     stage = (
         "controlled_live_confirmation_ready"
