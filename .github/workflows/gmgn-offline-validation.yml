@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - agent/gmgn-order-idor
+  pull_request:
+    branches:
+      - agent/gmgn-order-idor
   workflow_dispatch:
 
 permissions:
@@ -147,42 +150,14 @@ jobs:
           print(json.dumps(summary, indent=2, sort_keys=True))
           PY
 
-      - name: Comment sanitized validation result
-        if: always()
-        uses: actions/github-script@v7
-        env:
-          TEST_OUTCOME: ${{ steps.tests.outcome }}
-          REPORT_OUTCOME: ${{ steps.report.outcome }}
+      - name: Upload sanitized summary
+        if: always() && hashFiles('gmgn-validation-summary.json') != ''
+        uses: actions/upload-artifact@v4
         with:
-          script: |
-            const fs = require('fs');
-            let summary = null;
-            let pytestTail = '';
-            if (fs.existsSync('gmgn-validation-summary.json')) {
-              summary = JSON.parse(fs.readFileSync('gmgn-validation-summary.json', 'utf8'));
-            }
-            if (fs.existsSync('pytest-output.txt')) {
-              const lines = fs.readFileSync('pytest-output.txt', 'utf8').split('\n');
-              pytestTail = lines.slice(-12).join('\n');
-            }
-            const body = [
-              '## Offline GMGN validation',
-              '',
-              `- Test step: **${process.env.TEST_OUTCOME}**`,
-              `- HAR/report step: **${process.env.REPORT_OUTCOME}**`,
-              '',
-              summary ? '```json\n' + JSON.stringify(summary, null, 2) + '\n```' : '_No report summary was generated._',
-              '',
-              pytestTail ? '```text\n' + pytestTail + '\n```' : '_No pytest output was generated._',
-              '',
-              'No token, cookie, signature, wallet, user ID, JTI, or OAuth value is printed by this workflow.'
-            ].join('\n');
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: 13,
-              body
-            });
+          name: gmgn-validation-summary
+          path: gmgn-validation-summary.json
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Enforce validation result
         if: steps.tests.outcome != 'success' || steps.report.outcome != 'success'
