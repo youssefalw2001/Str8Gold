@@ -94,7 +94,7 @@ def assess_high_value(record: SurfaceRecord) -> HighValueAssessment:
 
     if session_hits and (token_hits or {"refresh", "logout", "session", "access"} & path_tokens):
         hypotheses.add("session_persistence_or_account_takeover")
-        score += 30
+        score += 40
         reasons.append("Session/token lifecycle terms appear in the route or request contract.")
         requirements.append(
             "An old controlled credential must survive a real revocation boundary and remain usable on a harmless authenticated endpoint."
