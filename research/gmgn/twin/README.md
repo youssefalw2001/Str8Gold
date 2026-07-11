@@ -28,14 +28,45 @@ python -m research.gmgn.twin.har_importer capture.har \
 
 Review the output before sharing it. Keep the original HAR outside Git.
 
+## Learn endpoint contracts
+
+`ContractRegistry` groups redacted observations by method and path and records:
+
+- observed request and response shapes;
+- status-code buckets;
+- query keys;
+- authentication and content-type presence;
+- observation counts and source identifiers.
+
+Fields absent from one observation are marked optional. The registry never assumes an observed field is universally required.
+
+```python
+from research.gmgn.twin.contract_registry import ContractRegistry
+
+registry = ContractRegistry()
+registry.ingest(redacted_records)
+contract_document = registry.to_dict()
+```
+
+## Capture and compare state
+
+`StateSnapshot` removes volatile timing and trace fields before comparison. Use snapshots from both accounts:
+
+1. before the controlled request;
+2. immediately afterward;
+3. after a fresh login/session.
+
+`persisted_changes()` returns only changes that remain visible in the fresh session. This is the standard required for a persistent-state verdict.
+
 ## Strict verdict policy
 
 The verdict engine requires positive proof of:
 
 1. distinct account identities;
-2. wallet ownership for both controlled accounts;
-3. a working legitimate-owner baseline;
-4. an observable unauthorized read, write or persistent state transition.
+2. isolated browser sessions/cookie jars;
+3. wallet ownership for both controlled accounts;
+4. a working legitimate-owner baseline;
+5. an observable unauthorized read, write or persistent state transition.
 
 These are **not** sufficient confirmation by themselves:
 
@@ -46,12 +77,17 @@ These are **not** sufficient confirmation by themselves:
 - an unsigned transaction;
 - a response code different from one assumed hardened code.
 
+`differential_runner.evaluate()` converts redacted baseline, cross-account, and snapshot evidence into the shared conservative verdict model. It never sends network traffic.
+
 ## Run tests
 
 ```bash
-pytest -q tests/test_gmgn_twin.py
+pytest -q tests/test_gmgn_twin.py tests/test_gmgn_twin_milestone2.py
 ```
 
 ## Next integration milestone
 
-The next step is to feed redacted records into a contract registry and replay them against a local state-machine twin. Every generated behavior will carry its confidence label and source hash so synthetic assumptions cannot be reported as live findings.
+- add a CLI that converts imported HAR records directly into a versioned contract document;
+- add browser-bundle AST extraction and merge frontend-inferred contracts without upgrading their confidence;
+- adapt the existing controlled live harnesses to emit `StateSnapshot` records;
+- build a local state-machine server from observed contracts and explicitly labelled synthetic behavior.
