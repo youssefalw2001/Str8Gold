@@ -1,0 +1,149 @@
+name: GMGN Offline Validation
+
+on:
+  push:
+    branches:
+      - agent/gmgn-order-idor
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependency
+        run: python -m pip install --disable-pip-version-check pytest
+
+      - name: Run complete test suite
+        run: python -m pytest -q
+
+      - name: Import HAR and build sanitized research report
+        shell: bash
+        run: |
+          python - <<'PY'
+          from __future__ import annotations
+
+          import base64
+          import hashlib
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          from research.gmgn.twin.har_importer import import_har
+          from research.gmgn.twin.research_orchestrator import ResearchInputs, build_report
+
+          har_path = Path("research/gmgn/twin/gmgn_observed.har.json")
+          imported = import_har(har_path)
+
+          # ContractRegistry currently reads response_status, while the HAR importer
+          # emits status. Normalize without retaining any credential value.
+          records = []
+          for record in imported["records"]:
+              normalized = dict(record)
+              normalized["response_status"] = normalized.get("status")
+              normalized["url"] = f'{normalized.get("origin", "")}{normalized.get("path", "")}'
+              records.append(normalized)
+
+          report = build_report(
+              ResearchInputs(observed_records=tuple(records)),
+              top_n=20,
+          ).to_dict()
+
+          raw = json.loads(har_path.read_text(encoding="utf-8"))
+          refresh_calls = 0
+          refresh_successes = 0
+          refresh_token_hashes: set[str] = set()
+          access_jtis: set[str] = set()
+
+          def decode_jwt_payload(token: str) -> dict:
+              try:
+                  payload = token.split(".")[1]
+                  payload += "=" * (-len(payload) % 4)
+                  return json.loads(base64.urlsafe_b64decode(payload).decode("utf-8"))
+              except Exception:
+                  return {}
+
+          for entry in raw.get("log", {}).get("entries", []):
+              request = entry.get("request", {})
+              if urlsplit(str(request.get("url", ""))).path != "/account/refresh_access_token":
+                  continue
+              refresh_calls += 1
+              try:
+                  request_body = json.loads((request.get("postData") or {}).get("text") or "{}")
+                  refresh_token = str(request_body.get("refresh_token") or "")
+                  if refresh_token:
+                      refresh_token_hashes.add(hashlib.sha256(refresh_token.encode()).hexdigest())
+              except Exception:
+                  pass
+
+              response = entry.get("response", {})
+              try:
+                  response_body = json.loads((response.get("content") or {}).get("text") or "{}")
+                  if response.get("status") == 200 and response_body.get("code") == 0:
+                      refresh_successes += 1
+                  access_token = str(
+                      (((response_body.get("data") or {}).get("data") or {}).get("token")) or ""
+                  )
+                  jti = str(decode_jwt_payload(access_token).get("jti") or "")
+                  if jti:
+                      access_jtis.add(jti)
+              except Exception:
+                  pass
+
+          summary = {
+              "har": {
+                  "entries": len(raw.get("log", {}).get("entries", [])),
+                  "redacted_records": imported["record_count"],
+                  "source_sha256": imported["source_sha256"],
+              },
+              "refresh_observation": {
+                  "calls": refresh_calls,
+                  "successful_calls": refresh_successes,
+                  "distinct_refresh_tokens": len(refresh_token_hashes),
+                  "distinct_access_jtis": len(access_jtis),
+                  "token_values_printed": False,
+              },
+              "report": {
+                  "observed_contracts": report["observed_contracts"],
+                  "merged_surface_count": report["merged_surface_count"],
+                  "readiness": report["readiness"],
+                  "digest_sha256": report["digest_sha256"],
+                  "top_candidates": [
+                      {
+                          "key": item["key"],
+                          "score": item["score"],
+                          "tier": item["tier"],
+                          "confidence": item["confidence"],
+                          "categories": item["categories"],
+                          "recommended_test": item["recommended_test"],
+                      }
+                      for item in report["ranked_candidates"][:10]
+                  ],
+              },
+          }
+
+          Path("gmgn-validation-summary.json").write_text(
+              json.dumps(summary, indent=2, sort_keys=True),
+              encoding="utf-8",
+          )
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload sanitized summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: gmgn-validation-summary
+          path: gmgn-validation-summary.json
+          if-no-files-found: error
+          retention-days: 7
