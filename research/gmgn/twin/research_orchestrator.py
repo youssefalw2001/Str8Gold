@@ -9,12 +9,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from hashlib import sha256
-from typing import Any, Iterable, Mapping
+from typing import Any, Mapping
 
 from .behavioral_simulator import run_security_matrix
 from .contract_registry import ContractRegistry
 from .lifecycle_simulator import run_lifecycle_matrix
-from .production_calibration import production_profile
+from .production_calibration import observed_2026_07_profile
 from .surface_diff import (
     SurfaceRecord,
     diff_surfaces,
@@ -111,7 +111,7 @@ def build_report(inputs: ResearchInputs, top_n: int = 20) -> ResearchReport:
         observed_contracts=registry_dict["contract_count"],
         frontend_candidates=len(frontend),
         merged_surface_count=len(merged),
-        production_profile=production_profile().to_dict(),
+        production_profile=observed_2026_07_profile().to_dict(),
         surface_diff=diff.to_dict(),
         ranked_candidates=ranked,
         behavioral_matrix=run_security_matrix(),
