@@ -1,0 +1,63 @@
+name: GMGN Offline Validation
+
+on:
+  pull_request:
+    branches:
+      - agent/gmgn-order-idor
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact PR tree
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pytest
+        run: python -m pip install --disable-pip-version-check pytest
+
+      - name: Run complete test suite
+        run: python -m pytest -q
+
+      - name: Build sanitized research report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from research.gmgn.twin.research_orchestrator import ResearchInputs, build_report
+
+          source = Path("research/gmgn/twin/gmgn_observed.sanitized.json")
+          payload = json.loads(source.read_text(encoding="utf-8"))
+          records = tuple(payload.get("records", []))
+          report = build_report(ResearchInputs(observed_records=records), top_n=20).to_dict()
+
+          summary = {
+              "observed_contracts": report["observed_contracts"],
+              "readiness": report["readiness"],
+              "digest_sha256": report["digest_sha256"],
+              "top_ranked_candidates": report["ranked_candidates"][:5],
+              "top_high_value_candidates": report["high_value_candidates"][:5],
+              "hardened_behavioral": next(row for row in report["behavioral_matrix"] if row["policy"] == "hardened"),
+              "hardened_lifecycle": next(row for row in report["lifecycle_matrix"] if row["policy"] == "hardened"),
+          }
+          Path("gmgn-validation-summary.json").write_text(
+              json.dumps(summary, indent=2, sort_keys=True), encoding="utf-8"
+          )
+          print(json.dumps(summary, indent=2, sort_keys=True))
+          PY
+
+      - name: Upload sanitized result
+        uses: actions/upload-artifact@v4
+        with:
+          name: gmgn-validation-summary
+          path: gmgn-validation-summary.json
+          retention-days: 7
