@@ -184,7 +184,10 @@ def run_security_matrix() -> list[dict[str, Any]]:
         read = sim.read_order("user-a", "order-b")
         cancel = sim.cancel_order("user-a", "order-b")
         bind = sim.bind_wallet("user-a", "txn-a", "wallet-b", "bsc")
-        replay = sim.bind_wallet("user-a", "txn-a", "wallet-a", "bsc")
+        # Replay test needs its own fresh simulator to avoid consumed-txn interference
+        replay_sim = seeded_simulator(policy)
+        replay_sim.bind_wallet("user-a", "txn-a", "wallet-a", "bsc")
+        replay = replay_sim.bind_wallet("user-a", "txn-a", "wallet-a", "bsc")
         referral = sim.bind_referral("user-a", "wallet-b", "CODEA")
         token = sim.use_trade_token("trade-a", "wallet-b")
         scenarios.append({
