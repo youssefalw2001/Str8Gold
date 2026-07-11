@@ -265,29 +265,95 @@ class LifecycleSimulator:
                 refresh.revoked = True
 
 
+def _verified_ticket(sim: LifecycleSimulator) -> str:
+    nonce_id = sim.issue_nonce("user-a", "wallet-a", "bsc", "bind_wallet").data["nonce_id"]
+    result = sim.verify_signature("user-a", nonce_id, "wallet-a", "bsc", "bind_wallet", True)
+    return result.data.get("txn_id", "missing")
+
+
 def run_lifecycle_matrix() -> list[dict[str, Any]]:
+    """Run each lifecycle vulnerability probe in an isolated simulator.
+
+    Isolation is essential: a failed substitution must not be mislabeled as a
+    replay baseline, and refresh-reuse detection must not revoke the family
+    before the logout-revocation probe runs.
+    """
     results: list[dict[str, Any]] = []
     for policy in LifecyclePolicy:
-        sim = LifecycleSimulator(policy)
-        nonce = sim.issue_nonce("user-a", "wallet-a", "bsc", "bind_wallet").data["nonce_id"]
-        verify = sim.verify_signature("user-a", nonce, "wallet-a", "bsc", "bind_wallet", True)
-        txn_id = verify.data.get("txn_id", "missing")
-        substitute = sim.consume_ticket("user-a", txn_id, "wallet-b", "bsc", "bind_wallet")
-        replay = sim.consume_ticket("user-a", txn_id, "wallet-a", "bsc", "bind_wallet")
+        nonce_replay_sim = LifecycleSimulator(policy)
+        nonce_id = nonce_replay_sim.issue_nonce(
+            "user-a", "wallet-a", "bsc", "bind_wallet"
+        ).data["nonce_id"]
+        first_verify = nonce_replay_sim.verify_signature(
+            "user-a", nonce_id, "wallet-a", "bsc", "bind_wallet", True
+        )
+        second_verify = nonce_replay_sim.verify_signature(
+            "user-a", nonce_id, "wallet-a", "bsc", "bind_wallet", True
+        )
 
-        session = sim.create_session("user-a").data
-        rotated = sim.rotate_refresh(session["refresh_id"])
-        old_access_valid = sim.validate_access(session["access_id"]).code == 0
-        refresh_reused = sim.rotate_refresh(session["refresh_id"]).code == 0
-        sim.logout(refresh_id=rotated.data.get("refresh_id"))
-        post_logout_valid = sim.validate_access(rotated.data.get("access_id", "missing")).code == 0
+        signature_sim = LifecycleSimulator(policy)
+        signature_nonce = signature_sim.issue_nonce(
+            "user-a", "wallet-a", "bsc", "bind_wallet"
+        ).data["nonce_id"]
+        signature_substitution = signature_sim.verify_signature(
+            "user-a", signature_nonce, "wallet-b", "bsc", "bind_wallet", True
+        )
+
+        wallet_sim = LifecycleSimulator(policy)
+        wallet_substitution = wallet_sim.consume_ticket(
+            "user-a", _verified_ticket(wallet_sim), "wallet-b", "bsc", "bind_wallet"
+        )
+
+        chain_sim = LifecycleSimulator(policy)
+        chain_confusion = chain_sim.consume_ticket(
+            "user-a", _verified_ticket(chain_sim), "wallet-a", "sol", "bind_wallet"
+        )
+
+        purpose_sim = LifecycleSimulator(policy)
+        purpose_confusion = purpose_sim.consume_ticket(
+            "user-a", _verified_ticket(purpose_sim), "wallet-a", "bsc", "unbind_wallet"
+        )
+
+        replay_sim = LifecycleSimulator(policy)
+        replay_txn = _verified_ticket(replay_sim)
+        first_consume = replay_sim.consume_ticket(
+            "user-a", replay_txn, "wallet-a", "bsc", "bind_wallet"
+        )
+        second_consume = replay_sim.consume_ticket(
+            "user-a", replay_txn, "wallet-a", "bsc", "bind_wallet"
+        )
+
+        rotation_sim = LifecycleSimulator(policy)
+        rotation_session = rotation_sim.create_session("user-a").data
+        rotation_sim.rotate_refresh(rotation_session["refresh_id"])
+        old_access_valid = rotation_sim.validate_access(
+            rotation_session["access_id"]
+        ).code == 0
+
+        refresh_sim = LifecycleSimulator(policy)
+        refresh_session = refresh_sim.create_session("user-a").data
+        refresh_sim.rotate_refresh(refresh_session["refresh_id"])
+        refresh_reused = (
+            refresh_sim.rotate_refresh(refresh_session["refresh_id"]).code == 0
+        )
+
+        logout_sim = LifecycleSimulator(policy)
+        logout_session = logout_sim.create_session("user-a").data
+        logout_sim.logout(refresh_id=logout_session["refresh_id"])
+        post_logout_valid = (
+            logout_sim.validate_access(logout_session["access_id"]).code == 0
+        )
 
         results.append({
             "policy": policy.value,
-            "wallet_substitution": substitute.changed,
-            "txn_replay": replay.code == 0,
-            "old_access_valid_after_rotation": old_access_valid,
-            "refresh_reused": refresh_reused,
-            "access_valid_after_logout": post_logout_valid,
+            "nonce_replay": first_verify.code == 0 and second_verify.code == 0,
+            "signature_substitution": signature_substitution.code == 0,
+            "txn_wallet_substitution": wallet_substitution.changed,
+            "txn_chain_confusion": chain_confusion.code == 0,
+            "txn_purpose_confusion": purpose_confusion.code == 0,
+            "txn_replay": first_consume.code == 0 and second_consume.code == 0,
+            "refresh_reuse": refresh_reused,
+            "logout_not_revoking": post_logout_valid,
+            "access_survives_rotation": old_access_valid,
         })
     return results
