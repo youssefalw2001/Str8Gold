@@ -20,6 +20,7 @@ def test_empty_inputs_stay_model_only_and_never_claim_equivalence():
     report = build_report(ResearchInputs())
     assert report.readiness["stage"] == "model_only"
     assert report.readiness["production_equivalence_claimed"] is False
+    assert report.readiness["critical_vulnerability_claimed"] is False
     assert report.observed_contracts == 0
     assert report.frontend_candidates == 0
     assert len(report.digest_sha256) == 64
@@ -34,6 +35,17 @@ def test_observed_high_risk_contract_becomes_controlled_test_ready():
     assert "state_changing" in report.ranked_candidates[0]["categories"]
 
 
+def test_report_includes_separate_high_value_authorization_queue():
+    report = build_report(ResearchInputs(observed_records=(_observed_order_contract(),)))
+    assert report.high_value_candidates
+    candidate = report.high_value_candidates[0]
+    assert candidate["confidence"] == "observed_production"
+    assert "cross_account_state_change" in candidate["hypotheses"]
+    assert candidate["confirmation_requirements"]
+    assert candidate["stop_conditions"]
+    assert report.readiness["critical_vulnerability_claimed"] is False
+
+
 def test_frontend_only_candidate_is_not_upgraded_to_production():
     report = build_report(ResearchInputs(frontend_endpoints=({
         "method": "POST",
@@ -44,6 +56,7 @@ def test_frontend_only_candidate_is_not_upgraded_to_production():
     assert report.readiness["stage"] == "offline_prioritization_ready"
     assert report.observed_contracts == 0
     assert report.ranked_candidates[0]["confidence"] == "inferred_frontend"
+    assert report.high_value_candidates[0]["confidence"] == "inferred_frontend"
     assert report.readiness["production_equivalence_claimed"] is False
 
 
