@@ -1,4 +1,8 @@
-from research.gmgn.twin.lifecycle_simulator import LifecyclePolicy, LifecycleSimulator
+from research.gmgn.twin.lifecycle_simulator import (
+    LifecyclePolicy,
+    LifecycleSimulator,
+    run_lifecycle_matrix,
+)
 
 
 def _ticket(sim: LifecycleSimulator) -> str:
@@ -89,3 +93,21 @@ def test_logout_revokes_family_unless_policy_is_vulnerable():
     session2 = vulnerable.create_session("user-a").data
     assert vulnerable.logout(refresh_id=session2["refresh_id"]).changed is False
     assert vulnerable.validate_access(session2["access_id"]).code == 0
+
+
+def test_lifecycle_matrix_isolated_and_hardened_row_is_clean():
+    matrix = run_lifecycle_matrix()
+    assert len(matrix) == len(LifecyclePolicy)
+
+    hardened = next(row for row in matrix if row["policy"] == LifecyclePolicy.HARDENED.value)
+    assert not any(value for key, value in hardened.items() if key != "policy")
+
+    for policy in LifecyclePolicy:
+        if policy is LifecyclePolicy.HARDENED:
+            continue
+        row = next(item for item in matrix if item["policy"] == policy.value)
+        true_columns = {
+            key for key, value in row.items()
+            if key != "policy" and value
+        }
+        assert true_columns == {policy.value}
