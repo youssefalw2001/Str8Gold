@@ -1,0 +1,87 @@
+{
+  "ts": 1783709336,
+  "results": {
+    "F1": {
+      "status": 500,
+      "code": 50001300,
+      "resp": {
+        "code": 50001300,
+        "reason": "",
+        "message": "internal error",
+        "data": null
+      }
+    },
+    "F2": {
+      "status": 200,
+      "code": 0,
+      "resp": {
+        "code": 0,
+        "reason": "",
+        "message": "success",
+        "data": {
+          "total_usdt_value": "0.000000",
+          "list": []
+        }
+      }
+    },
+    "F3": {
+      "status": 500,
+      "code": 50004100,
+      "resp": {
+        "code": 50004100,
+        "reason": "",
+        "message": "NoClaimableAmount",
+        "data": null
+      }
+    },
+    "F4": {
+      "status": 200,
+      "code": 0,
+      "has_raw_tx": true
+    },
+    "F5": {
+      "status": 500,
+      "code": 50001300,
+      "resp": {
+        "code": 50001300,
+        "reason": "",
+        "message": "internal error",
+        "data": null
+      }
+    },
+    "E": {
+      "status": 400,
+      "code": 40000300,
+      "resp": {
+        "code": 40000300,
+        "reason": "GMGN_TRADE_INVALID_ARGUMENT",
+        "message": "invalid argument",
+        "data": null
+      }
+    },
+    "C": {
+      "status": 200,
+      "code": 0,
+      "resp": {
+        "code": 0,
+        "reason": "",
+        "message": "success",
+        "data": {
+          "success_list": null,
+          "failed_list": [
+            {
+              "wallet_address": "0x0a4a0836142fcf94ce100b6d7790c50786ffbcff",
+              "code": 40000300,
+              "msg": "invalid sub_order_type"
+            },
+            {
+              "wallet_address": "0xffee7aecbce1a3fa5698e803c8fcafd505d94444",
+              "code": 40000300,
+              "msg": "invalid sub_order_type"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "ts": 1783709660,
+  "evidence": [
+    {
+      "path": "/tapi/v1/trading_bot/limit_order/mul_wallet_same_create",
+      "status": 200,
+      "code": 0,
+      "response": {
+        "code": 0,
+        "reason": "",
+        "message": "success",
+        "data": {
+          "success_list": null,
+          "failed_list": [
+            {
+              "wallet_address": "0x0a4a0836142fcf94ce100b6d7790c50786ffbcff",
+              "code": 40000300,
+              "msg": "invalid sub_order_type"
+            },
+            {
+              "wallet_address": "0xffee7aecbce1a3fa5698e803c8fcafd505d94444",
+              "code": 40000300,
+              "msg": "invalid sub_order_type"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "/tapi/v1/trading_bot/smart_trade_v2/mul_wallet_same_create",
+      "status": 400,
+      "code": 40000300,
+      "response": {
+        "code": 40000300,
+        "reason": "GMGN_TRADE_INVALID_ARGUMENT",
+        "message": "json: cannot unmarshal string into Go struct field MulWSCreateSmartTradeV2Request.order_data of type smart_trade_v2.CreateSmartTradeOrderData",
+        "data": null
+      }
+    },
+    {
+      "path": "/defi/router/v1/tx/route_simulate_tx",
+      "status": 404,
+      "code": null,
+      "response": {
+        "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /defi/router/v1/tx/route_simulate_tx</pre>\n</body>\n</html>\n"
+      }
+    },
+    {
+      "path": "/defi/router/v1/tx/approve_address",
+      "status": 404,
+      "code": null,
+      "response": {
+        "_raw": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /defi/router/v1/tx/approve_address</pre>\n</body>\n</html>\n"
+      }
+    },
+    {
+      "path": "/tapi/v1/router/route_simulate_tx",
+      "status": 404,
+      "code": null,
+      "response": {
+        "_raw": "404 page not found"
+      }
+    },
+    {
+      "path": "/xapi/v1/bsc/claiming",
+      "status": 400,
+      "code": 40000300,
+      "response": {
+        "code": 40000300,
+        "reason": "GMGN_TRADE_INVALID_ARGUMENT",
+        "message": "invalid argument",
+        "data": null
+      }
+    },
+    {
+      "path": "/xapi/v1/bsc/get_cashback_claim",
+      "status": 400,
+      "code": 40000300,
+      "response": {
+        "code": 40000300,
+        "reason": "GMGN_TRADE_INVALID_ARGUMENT",
+        "message": "invalid argument",
+        "data": null
+      }
+    },
+    {
+      "path": "/rebate/api/v1/cashback/pending",
+      "status": 404,
+      "code": null,
+      "response": {
+        "_raw": "404 page not found"
+      }
+    },
+    {
+      "path": "/rebate/api/v1/cashback/profile",
+      "status": 404,
+      "code": null,
+      "response": {
+        "_raw": "404 page not found"
+      }
+    },
+    {
+      "path": "/rebate/api/v1/wallet/amount_sol",
+      "status": 404,
+      "code": null,
+      "response": {
+        "_raw": "404 page not found"
+      }
+    }
+  ]
+}
