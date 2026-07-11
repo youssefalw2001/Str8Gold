@@ -33,7 +33,8 @@ def test_unobserved_lifecycle_rules_remain_hypothetical():
     assert profile.refresh_ttl_seconds.confidence is Confidence.HYPOTHETICAL
     assert profile.nonce_ttl_seconds.confidence is Confidence.HYPOTHETICAL
     assert profile.ticket_ttl_seconds.confidence is Confidence.HYPOTHETICAL
-    assert profile.rules["refresh_rotates"].confidence is Confidence.HYPOTHETICAL
+    assert profile.rules["refresh_rotates"].confidence is Confidence.OBSERVED_PRODUCTION
+    assert profile.rules["refresh_rotates"].value is False  # non-rotation confirmed
     assert profile.rules["logout_revokes_family"].confidence is Confidence.HYPOTHETICAL
 
 

@@ -108,7 +108,7 @@ def observed_2026_07_profile() -> LifecycleProfile:
             "server_binds_client_id": EvidenceValue(False, Confidence.HYPOTHETICAL, "not-yet-observed"),
             "server_binds_device_id": EvidenceValue(False, Confidence.HYPOTHETICAL, "not-yet-observed"),
             "server_binds_fingerprint": EvidenceValue(False, Confidence.HYPOTHETICAL, "not-yet-observed"),
-            "refresh_rotates": EvidenceValue(False, Confidence.HYPOTHETICAL, "not-yet-observed"),
+            "refresh_rotates": EvidenceValue(False, Confidence.OBSERVED_PRODUCTION, "live-test-2026-07-11: 3 successive calls, 3 different jti, same refresh token"),
             "logout_revokes_family": EvidenceValue(False, Confidence.HYPOTHETICAL, "not-yet-observed"),
         },
     )
