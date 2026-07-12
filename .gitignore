@@ -31,3 +31,9 @@ research/gmgn/secrets.local.json
 research/gmgn/attack_scripts/*_evidence*.json
 research/gmgn/attack_scripts/live_evidence_*.json
 research/gmgn/recon_output/
+
+# Raw HAR captures: sensitive by default, must never be committed.
+# Redact via research.gmgn.twin.har_importer.sanitize_har_to_file() and
+# commit the .sanitized.json artifact only.
+research/gmgn/twin/*.har.json
+!research/gmgn/twin/*.sanitized.json

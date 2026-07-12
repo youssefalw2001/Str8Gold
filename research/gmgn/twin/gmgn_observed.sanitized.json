@@ -1,0 +1,1540 @@
+{
+  "record_count": 26,
+  "records": [
+    {
+      "method": "POST",
+      "origin": "https://gmgn.ai",
+      "path": "/account/refresh_access_token",
+      "query": {},
+      "request_body": {
+        "refresh_token": "<REFRESH_TOKEN_1>"
+      },
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "data": {
+            "expire_at": 1783804942,
+            "token": "<TOKEN_1>"
+          },
+          "done": true,
+          "step": 1
+        },
+        "message": "success"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab10b4d55d6bf-IAD",
+        "connection": "close",
+        "content-length": "911",
+        "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline' https://gmgn.ai https://*.gmgn.ai https://*.gmgn.cc https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com https://www.recaptcha.net https://performance.radar.cloudflare.com https://gcaptcha4.geetest.com https://static.geetest.com https://www.gstatic.com https://www.gstatic.cn https://www.google-analytics.com https://cdn.tailwindcss.com https://widget-mediator.zopim.com https://*.intercom.io https://*.intercomcdn.com https://*.intercomassets.com https://accounts.google.com; frame-src 'self' https://gmgn.ai https://*.gmgn.ai https://app.insightx.network https://pro.chaininsight.vip https://faster100x.com https://www.recaptcha.net https://challenges.cloudflare.com https://player.twitch.tv https://verify.walletconnect.org https://www.youtube.com https://www.instagram.com https://www.tiktok.com https://*.twimg.com https://truthsocial.com https://connect.solflare.com https://zauthx402.com https://iframe.bubblemaps.io https://farcaster.xyz https://embed.insightx.network https://intercom-sheets.com blob:; object-src 'none'; base-uri 'self'; worker-src 'self' blob:; connect-src 'self' https://gmgn.ai https://*.gmgn.ai wss://*.gmgn.ai wss://gmgn.ai https://*.google-analytics.com https://*.sentry.io https://pulse.walletconnect.org https://api.web3modal.org wss://relay.walletconnect.org https://eth.merkle.io https://mainnet.base.org https://infragrid.v.network https://56.rpc.thirdweb.com https://www.googletagmanager.com https://gmgn-upload-video.s3.us-west-2.amazonaws.com https://*.twimg.com https://www.recaptcha.net wss://*.metamask.io https://*.metamask.io https://static.four.meme https://wallet.binance.com https://api.bankr.bot https://uploads.pinata.cloud https://www.google.com https://*.openfpcdn.io https://ipfs.io https://cloudflare-eth.com wss://beta.helius-rpc.com https://gmgn-cooking.s3.filebase.com https://ipapi.co https://www.cloudflare.com https://www.gstatic.com https://*.intercom.io wss://*.intercom.io wss://*.intercom-messenger.com https://*.intercomcdn.com blob:; img-src 'self' https://gmgn.ai https://*.gmgn.ai https://static.four.meme https://*.twimg.com https://*.intercomassets.com https://*.intercomcdn.com https: data: blob:; media-src 'self' https://*.twimg.com https://*.truthsocial.com https://public.bnbstatic.com https://igmedia.1322.io https://*.intercomcdn.com blob: data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://static.geetest.com https://*.intercomassets.com blob:; font-src 'self' https://fonts.gstatic.com https://at.alicdn.com https://fonts.intercomcdn.com data:; form-action 'self' https://gmgn.ai https://*.gmgn.ai https://api-iam.intercom.io; frame-ancestors 'self'; manifest-src 'self'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:23 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "11",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 102
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/invite/get_tg_invitation_code",
+      "query": {},
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "invite_codes": [
+            {
+              "code": "37mRPjgw"
+            }
+          ]
+        },
+        "msg": "success"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab10d3b682d0c-IAD",
+        "connection": "close",
+        "content-length": "72",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:23 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "3",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 99
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/invite/get_user_invitation_info_list",
+      "query": {},
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 40002300,
+        "data": {},
+        "msg": "invalid argument: invalid address/user_id"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab10f1eb8f90b-IAD",
+        "connection": "close",
+        "content-length": "77",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:23 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 93
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/invite/get_user_invitation_info_list",
+      "query": {
+        "chain": "sol"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 40002300,
+        "data": {},
+        "msg": "invalid argument: invalid address/user_id"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab110ec5f588a-IAD",
+        "connection": "close",
+        "content-length": "77",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:23 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 96
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/rebate/api/v1/cashback/profile",
+      "query": {
+        "chain": "sol"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "balance": null,
+          "claimed_amount": "",
+          "free_amount": "",
+          "level": "",
+          "ratio": "0",
+          "total_amount": "",
+          "user_id": "<USER_ID_1>"
+        },
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab112cdbebe7d-IAD",
+        "connection": "close",
+        "content-length": "193",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:24 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 313
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/rebate/api/v1/cashback/profile",
+      "query": {
+        "chain": "bsc"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "balance": null,
+          "claimed_amount": "",
+          "free_amount": "",
+          "level": "",
+          "ratio": "0",
+          "total_amount": "",
+          "user_id": "<USER_ID_1>"
+        },
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab115fc1e7044-IAD",
+        "connection": "close",
+        "content-length": "193",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:24 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 121
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/rebate/api/v1/cashback/pending",
+      "query": {
+        "chain": "sol"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "claim_pending": false,
+          "user_id": "<USER_ID_1>"
+        },
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab117fa911781-IAD",
+        "connection": "close",
+        "content-length": "122",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:25 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 127
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/rebate/api/v1/cashback/pending",
+      "query": {
+        "chain": "bsc"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "claim_pending": false,
+          "user_id": "<USER_ID_1>"
+        },
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab11a0cb0ef64-IAD",
+        "connection": "close",
+        "content-length": "122",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:25 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 308
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/rebate/api/v1/cashback/claim/records",
+      "query": {
+        "chain": "sol",
+        "page": "1",
+        "page_size": "20"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "list": [],
+          "total": 0
+        },
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab11d38a6efaa-IAD",
+        "connection": "close",
+        "content-length": "71",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:25 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "3",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 115
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/rebate/get_user_token_rebate_list",
+      "query": {
+        "chain": "sol",
+        "wallet": "<WALLET_1>"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {},
+        "msg": "success"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab11f2d912fdf-IAD",
+        "connection": "close",
+        "content-length": "36",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:26 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "3",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 91
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/rebate/get_tg_user_token_rebate_list",
+      "query": {
+        "chain": "sol",
+        "wallet": "<WALLET_1>"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "claimed_rewards": "0",
+          "claimed_rewards_one_ori": "0",
+          "free_rewards": "0",
+          "free_rewards_one_ori": "0",
+          "invite_rebate_total_rewards_one_ori": "0",
+          "lock_rewards": "0",
+          "lock_rewards_one_ori": "0",
+          "rebate_rate": "10%",
+          "retain_rate": "0%",
+          "retain_rebate_total_rewards_one_ori": "0",
+          "total_rewards": "0",
+          "total_rewards_one_ori": "0",
+          "tx_rebate_total_rewards_one_ori": "0",
+          "user_rebate_list": []
+        },
+        "msg": "success"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab1210f1157a2-IAD",
+        "connection": "close",
+        "content-length": "410",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:26 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "5",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 101
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/rank/sol/swaps/1h",
+      "query": {
+        "direction": "desc",
+        "limit": "5",
+        "orderby": "swaps"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": "{\"code\":0,\"reason\":\"\",\"message\":\"success\",\"data\":{\"rank\":[{\"id\":0,\"chain\":\"sol\",\"address\":\"<SOL_WALLET_1>\",\"name\":\"i still like solana\",\"symbol\":\"I like Sol\",\"logo\":\"https://gmgn.ai/external-res/ec22482580404fe377246da06ca8d663_v2.webp\",\"price\":0.000223659,\"price_change_percent\":15.6117,\"price_change_percent1m\":8.47289,\"price_change_percent5m\":23.4606,\"price_change_percent1h\":15.6117,\"volume\":476350,\"liquidity\":37134.3,\"market_cap\":223928,\"total_supply\":999995493,\"initial_liquidity\":13265.3,\"history_highest_market_cap\":233014,\"swaps\":15765,\"buys\":12866,\"sells\":2899,\"holder_count\":657,\"top_10_holder_rate\":0.077,\"open_timestamp\":1783799075,\"creation_timestamp\":1783799075,\"pool_type\":0,\"pool_type_str\":\"\",\"launchpad\":\"pump\",\"launchpad_platform\":\"Pump.fun\",\"launchpad_status\":\"1\",\"exchange\":\"pump_amm\",\"twitter_username\":\"https://x.com/CryptoCurb/status/2076018689066082571\",\"website\":\"https://x.com/search?q=i%20still%20like%20solana&src=typed_query\",\"telegram\":\"\",\"renounced_mint\":1,\"renounced_freeze_account\":1,\"burn_ratio\":0,\"burn_status\":\"burn\",\"dev_token_burn_amount\":0,\"dev_token_burn_ratio\":0,\"creator\":\"<SOL_WALLET_2>\",\"creator_token_status\":\"creator_close\",\"creator_close\":true,\"fund_from_address\":\"<SOL_WALLET_3>\",\"hot_level\":3,\"is_show_alert\":false,\"is_wash_trading\":false,\"image_dup\":\"0\",\"dexscr_ad\":0,\"dexscr_update_link\":0,\"cto_flag\":0,\"twitter_change_flag\":0,\"twitter_rename_count\":0,\"twitter_del_post_token_count\":234,\"twitter_create_token_count\":33,\"rat_trader_amount_rate\":0.0015,\"bluechip_owner_percentage\":0,\"rug_ratio\":0,\"sniper_count\":21,\"smart_degen_count\":0,\"renowned_count\":0,\"bundler_rate\":0.8234,\"entrapment_ratio\":0.0173,\"dexscr_trending_bar\":0,\"dexscr_boost_fee\":0,\"is_og\":true,\"gas_fee\":5.942457677833334,\"is_token_live\":false,\"start_live_timestamp\":0,\"end_live_timestamp\":0,\"tcid\":\"\",\"dev_team_hold_rate\":0,\"top70_sniper_hold_rate\":2.11e-8,\"bot_degen_count\":497,\"buy_tax\":\"\",\"sell_tax\":\"\",\"is_honeypot\":0,\"is_renounced\":0,\"is_open_source\":0,\"lock_percent\":0,\"bot_degen_rate\":0.8261,\"dexscr_ad_ts\":0,\"dexscr_update_link_ts\":0,\"dexscr_boost_ts\":0,\"dexscr_trending_bar_ts\":0,\"twitter_dup\":1,\"telegram_dup\":0,\"website_dup\":2,\"score\":1.89764,\"rank\":1,\"square_mentions\":0,\"visiting_count\":261,\"trans_name\":\"\",\"trans_symbol\":\"\",\"trans_name_zhcn\":\"\u6211\u4ecd\u7136\u559c\u6b22\u7d22\u62c9\u7eb3\",\"trans_symbol_zhcn\":\"\u6211\u559c\u6b22\u7d22\u5c14\",\"launch_quote_address\":\"<SOL_WALLET_4>\",\"migrated_pool_exchange\":\"pump_amm\"},{\"id\":0,\"chain\":\"sol\",\"address\":\"<SOL_WALLET_5>\",\"name\":\"febu\",\"symbol\":\"febu\",\"logo\":\"https://gmgn.ai/external-res/1ff45292b95909a533580a318563244f_v2.webp\",\"price\":0.00346317,\"price_change_percent\":-1.72393,\"price_change_percent1m\":0.193474,\"price_change_percent5m\":7.93804,\"price_change_percent1h\":-1.72393,\"volume\":1311010,\"liquidity\":275172,\"market_cap\":3402690,\"total_supply\":999850447,\"initial_liquidity\":0,\"history_highest_market_cap\":10401630,\"swaps\":10326,\"buys\":6074,\"sells\":4252,\"holder_count\":10535,\"top_10_holder_rate\":0.1274,\"open_timestamp\":1783549044,\"creation_timestamp\":1783549044,\"pool_type\":0,\"pool_type_str\":\"\",\"launchpad\":\"pump\",\"launchpad_platform\":\"Pump.fun\",\"launchpad_status\":\"1\",\"exchange\":\"meteora_dlmm\",\"twitter_username\":\"https://x.com/febu\",\"website\":\"https://imfebu.com\",\"telegram\":\"\",\"renounced_mint\":1,\"renounced_freeze_account\":1,\"burn_ratio\":0,\"burn_status\":\"burn\",\"dev_token_burn_amount\":0,\"dev_token_burn_ratio\":0,\"creator\":\"<SOL_WALLET_6>\",\"creator_token_status\":\"creator_close\",\"creator_close\":true,\"fund_from_address\":\"<SOL_WALLET_7>\",\"hot_level\":3,\"is_show_alert\":false,\"is_wash_trading\":false,\"image_dup\":\"0\",\"dexscr_ad\":0,\"dexscr_update_link\":1,\"cto_flag\":0,\"twitter_change_flag\":1,\"twitter_rename_count\":1,\"twitter_del_post_token_count\":0,\"twitter_create_token_count\":395,\"rat_trader_amount_rate\":0,\"bluechip_owner_percentage\":0.0949397,\"rug_ratio\":0.158,\"sniper_count\":11,\"smart_degen_count\":49,\"renowned_count\":14,\"bundler_rate\":0.2381,\"entrapment",
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab122e8b1ef5e-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:26 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "40",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 134
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/rank/sol/swaps/24h",
+      "query": {
+        "direction": "desc",
+        "limit": "5",
+        "orderby": "swaps"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": "{\"code\":0,\"reason\":\"\",\"message\":\"success\",\"data\":{\"rank\":[{\"id\":0,\"chain\":\"sol\",\"address\":\"<SOL_WALLET_8>\",\"name\":\"BatCat\",\"symbol\":\"BatCat\",\"logo\":\"https://gmgn.ai/external-res/a6d35a9c350b490839ef1070a38f4176_v2.webp\",\"price\":0.000234371,\"price_change_percent\":37.9785,\"price_change_percent1m\":-0.0501729,\"price_change_percent5m\":-1.18955,\"price_change_percent1h\":-15.3191,\"volume\":254133,\"liquidity\":37585.3,\"market_cap\":237466,\"total_supply\":999994221,\"initial_liquidity\":13136.1,\"history_highest_market_cap\":337923,\"swaps\":122005,\"buys\":73513,\"sells\":48492,\"holder_count\":348,\"top_10_holder_rate\":0.348,\"open_timestamp\":1783614413,\"creation_timestamp\":1783614413,\"pool_type\":0,\"pool_type_str\":\"\",\"launchpad\":\"pump\",\"launchpad_platform\":\"Pump.fun\",\"launchpad_status\":\"1\",\"exchange\":\"pump_amm\",\"twitter_username\":\"https://x.com/batcatsoi?s=21\",\"website\":\"https://www.batcatsolana.site/\",\"telegram\":\"https://t.me/catbatonsolana\",\"renounced_mint\":1,\"renounced_freeze_account\":1,\"burn_ratio\":0,\"burn_status\":\"burn\",\"dev_token_burn_amount\":0,\"dev_token_burn_ratio\":0,\"creator\":\"<SOL_WALLET_9>\",\"creator_token_status\":\"creator_hold\",\"creator_close\":false,\"fund_from_address\":\"<SOL_WALLET_10>\",\"hot_level\":1,\"is_show_alert\":false,\"is_wash_trading\":false,\"image_dup\":\"0\",\"dexscr_ad\":0,\"dexscr_update_link\":1,\"cto_flag\":0,\"twitter_change_flag\":1,\"twitter_rename_count\":1,\"twitter_del_post_token_count\":0,\"twitter_create_token_count\":0,\"rat_trader_amount_rate\":0,\"bluechip_owner_percentage\":0,\"rug_ratio\":0.19,\"sniper_count\":31,\"smart_degen_count\":4,\"renowned_count\":0,\"bundler_rate\":0.0978,\"entrapment_ratio\":0.2843,\"dexscr_trending_bar\":0,\"dexscr_boost_fee\":998,\"is_og\":false,\"gas_fee\":9.464135353583334,\"is_token_live\":false,\"start_live_timestamp\":0,\"end_live_timestamp\":0,\"tcid\":\"\",\"dev_team_hold_rate\":0.0341992032,\"top70_sniper_hold_rate\":0.0341992032,\"bot_degen_count\":47,\"buy_tax\":\"\",\"sell_tax\":\"\",\"is_honeypot\":0,\"is_renounced\":0,\"is_open_source\":0,\"lock_percent\":0,\"bot_degen_rate\":0.0782,\"dexscr_ad_ts\":0,\"dexscr_update_link_ts\":1783614416,\"dexscr_boost_ts\":1783701672,\"dexscr_trending_bar_ts\":0,\"twitter_dup\":0,\"telegram_dup\":0,\"website_dup\":0,\"score\":1.95869,\"rank\":1,\"square_mentions\":0,\"visiting_count\":8,\"trans_name\":\"\",\"trans_symbol\":\"\",\"trans_name_zhcn\":\"\u8759\u8760\u732b\",\"trans_symbol_zhcn\":\"\u8759\u8760\u732b\",\"launch_quote_address\":\"<SOL_WALLET_4>\",\"migrated_pool_exchange\":\"pump_amm\"},{\"id\":0,\"chain\":\"sol\",\"address\":\"<SOL_WALLET_5>\",\"name\":\"febu\",\"symbol\":\"febu\",\"logo\":\"https://gmgn.ai/external-res/1ff45292b95909a533580a318563244f_v2.webp\",\"price\":0.00346317,\"price_change_percent\":18.7412,\"price_change_percent1m\":0.193474,\"price_change_percent5m\":7.93804,\"price_change_percent1h\":-1.72393,\"volume\":13594400,\"liquidity\":275172,\"market_cap\":3415270,\"total_supply\":999850447,\"initial_liquidity\":0,\"history_highest_market_cap\":10401630,\"swaps\":109100,\"buys\":56406,\"sells\":52694,\"holder_count\":10535,\"top_10_holder_rate\":0.1274,\"open_timestamp\":1783549044,\"creation_timestamp\":1783549044,\"pool_type\":0,\"pool_type_str\":\"\",\"launchpad\":\"pump\",\"launchpad_platform\":\"Pump.fun\",\"launchpad_status\":\"1\",\"exchange\":\"meteora_dlmm\",\"twitter_username\":\"https://x.com/febu\",\"website\":\"https://imfebu.com\",\"telegram\":\"\",\"renounced_mint\":1,\"renounced_freeze_account\":1,\"burn_ratio\":0,\"burn_status\":\"burn\",\"dev_token_burn_amount\":0,\"dev_token_burn_ratio\":0,\"creator\":\"<SOL_WALLET_6>\",\"creator_token_status\":\"creator_close\",\"creator_close\":true,\"fund_from_address\":\"<SOL_WALLET_7>\",\"hot_level\":3,\"is_show_alert\":false,\"is_wash_trading\":false,\"image_dup\":\"0\",\"dexscr_ad\":0,\"dexscr_update_link\":1,\"cto_flag\":0,\"twitter_change_flag\":1,\"twitter_rename_count\":1,\"twitter_del_post_token_count\":0,\"twitter_create_token_count\":395,\"rat_trader_amount_rate\":0,\"bluechip_owner_percentage\":0.0949758,\"rug_ratio\":0.158,\"sniper_count\":11,\"smart_degen_count\":49,\"renowned_count\":14,\"bundler_rate\":0.2381,\"entrapment_ratio\":0.151,\"",
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab124fa06d6ec-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:27 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "18",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 109
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/pairs/sol/new_pairs/1h",
+      "query": {
+        "limit": "5"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": "{\"code\":0,\"msg\":\"success\",\"data\":{\"pairs\":[{\"address\":\"<SOL_WALLET_11>\",\"chain\":\"sol\",\"base_address\":\"<SOL_WALLET_12>\",\"quote_address\":\"<SOL_WALLET_4>\",\"quote_reserve\":\"0.00119016000000000000\",\"initial_liquidity\":\"0.19\",\"initial_quote_reserve\":\"0\",\"quote_reserve_usd\":\"0.093070512\",\"exchange\":\"pump\",\"launchpad\":\"pump\",\"launchpad_platform\":\"Pump.fun\",\"open_timestamp\":1783803111,\"quote_symbol\":\"SOL\",\"base_token_info\":{\"address\":\"<SOL_WALLET_12>\",\"symbol\":\"NC\",\"name\":\"NOCAP\",\"logo\":\"\",\"total_supply\":1000000000,\"standard\":\"2022\",\"creation_timestamp\":1783803111,\"holder_count\":5,\"liquidity\":\"0\",\"price\":\"0.00000505495\",\"price_1m\":\"0.0000022279202\",\"price_5m\":\"0.0000022279202\",\"price_1h\":\"0.0000022279202\",\"price_6h\":\"0.0000022279202\",\"price_24h\":\"0.0000022279202\",\"buy_volume_1m\":\"1460.37951904\",\"buy_volume_5m\":\"1460.37951904\",\"buy_volume_1h\":\"1460.37951904\",\"buy_volume_6h\":\"1460.37951904\",\"buy_volume_24h\":\"1460.37951904\",\"sell_volume_1m\":\"0\",\"sell_volume_5m\":\"0\",\"sell_volume_1h\":\"0\",\"sell_volume_6h\":\"0\",\"sell_volume_24h\":\"0\",\"price_change_percent1m\":\"126.89098110\",\"price_change_percent5m\":\"126.89098110\",\"price_change_percent1h\":\"126.89098110\",\"launchpad_status\":0,\"creator\":\"<SOL_WALLET_13>\",\"fund_from_address\":\"<SOL_WALLET_14>\",\"creator_balance_rate\":\"0.02\",\"creator_token_status\":\"creator_hold\",\"top_10_holder_rate\":0.32,\"market_cap\":\"5054.9528\",\"social_links\":{},\"renounced_mint\":1,\"renounced_freeze_account\":1,\"renounced\":1,\"volume\":\"1460.37951904\",\"swaps\":4,\"buys\":4,\"burn_status\":\"burn\",\"burn_ratio\":\"1.0000\",\"is_honeypot\":\"0\",\"dexscr_ad\":0,\"dexscr_update_link\":0,\"cto_flag\":0,\"twitter_change_flag\":0,\"entrapment_ratio\":\"0.32\",\"progress\":0.0252175009456563},\"seq_index\":\"\",\"launch_quote_address\":\"<SOL_WALLET_4>\",\"image_dup\":\"0\",\"dev_team_hold_rate\":0.02},{\"address\":\"<SOL_WALLET_15>\",\"chain\":\"sol\",\"base_address\":\"<SOL_WALLET_16>\",\"quote_address\":\"<SOL_WALLET_4>\",\"quote_reserve\":\"0.39928543600000000000\",\"initial_liquidity\":\"0.2\",\"initial_quote_reserve\":\"0\",\"quote_reserve_usd\":\"31.2241210952\",\"exchange\":\"pump\",\"launchpad\":\"pump\",\"launchpad_platform\":\"Pump.fun\",\"open_timestamp\":1783803104,\"quote_symbol\":\"SOL\",\"base_token_info\":{\"address\":\"<SOL_WALLET_16>\",\"symbol\":\"RUFUS\",\"name\":\"Rufus The Fox\",\"logo\":\"https://gmgn.ai/external-res/c076ddcb08ff6366034629755aa026a2_v2.webp\",\"total_supply\":1000000000,\"standard\":\"2022\",\"creation_timestamp\":1783803104,\"holder_count\":3,\"liquidity\":\"4754.448242\",\"price\":\"0.00000224454\",\"price_1m\":\"0.0000024023333\",\"price_5m\":\"0.0000024023333\",\"price_1h\":\"0.0000024023333\",\"price_6h\":\"0.0000024023333\",\"price_24h\":\"0.0000024023333\",\"buy_volume_1m\":\"262.80345935\",\"buy_volume_5m\":\"262.80345935\",\"buy_volume_1h\":\"262.80345935\",\"buy_volume_6h\":\"262.80345935\",\"buy_volume_24h\":\"262.80345935\",\"sell_volume_1m\":\"231.71159635\",\"sell_volume_5m\":\"231.71159635\",\"sell_volume_1h\":\"231.71159635\",\"sell_volume_6h\":\"231.71159635\",\"sell_volume_24h\":\"231.71159635\",\"price_change_percent1m\":\"-6.56833504\",\"price_change_percent5m\":\"-6.56833504\",\"price_change_percent1h\":\"-6.56833504\",\"launchpad_status\":0,\"creator\":\"<SOL_WALLET_17>\",\"fund_from_address\":\"<SOL_WALLET_18>\",\"creator_token_status\":\"creator_close\",\"top_10_holder_rate\":0.014,\"market_cap\":\"2244.5439\",\"social_links\":{\"twitter_username\":\"rufussolan\",\"website\":\"https://rufussolan.top\"},\"renounced_mint\":1,\"renounced_freeze_account\":1,\"renounced\":1,\"volume\":\"494.51505570000006\",\"swaps\":6,\"buys\":4,\"sells\":2,\"burn_status\":\"burn\",\"burn_ratio\":\"1.0000\",\"is_honeypot\":\"0\",\"dexscr_ad\":0,\"dexscr_update_link\":0,\"cto_flag\":0,\"twitter_change_flag\":0,\"entrapment_ratio\":\"0.0001\",\"progress\":0.017695895635505},\"seq_index\":\"\",\"launch_quote_address\":\"<SOL_WALLET_4>\",\"image_dup\":\"7\",\"total_fee\":0.00110296800",
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab126eb08b967-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:27 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "35",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 123
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/vas/api/v1/token-signal/rank",
+      "query": {
+        "chain": "sol",
+        "signal_type": "1"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": [
+          {
+            "ath": 9922322790,
+            "current_mc": 9922322790,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "",
+            "multiple": 504.4431336399345,
+            "name": "National Trust Fund System",
+            "signal_type": 1,
+            "symbol": "NTFS",
+            "token_address": "<SOL_WALLET_19>",
+            "trigger_at": 1783802201,
+            "trigger_mc": 19669854
+          },
+          {
+            "ath": 641148100,
+            "current_mc": 641148100,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/ed2fd23fb38ad9faa4b24df16a00a909_v2.webp",
+            "multiple": 407.28723284301816,
+            "name": "CASHCAT",
+            "signal_type": 1,
+            "symbol": "CASHCAT",
+            "token_address": "<SOL_WALLET_20>",
+            "trigger_at": 1783802517,
+            "trigger_mc": 1574191.5
+          },
+          {
+            "ath": 1597788.9211931974,
+            "current_mc": 36791.8227931892,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/24864779718c18a0cd1be0b34d36e37f_v2.webp",
+            "multiple": 381.74289206033717,
+            "name": "Neil the Seal",
+            "signal_type": 1,
+            "symbol": "NEIL",
+            "token_address": "<SOL_WALLET_21>",
+            "trigger_at": 1782599580,
+            "trigger_mc": 110631.62847370902
+          },
+          {
+            "ath": 7237275990,
+            "current_mc": 7237275990,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "",
+            "multiple": 367.8433880474213,
+            "name": "W26",
+            "signal_type": 1,
+            "symbol": "W26",
+            "token_address": "<SOL_WALLET_22>",
+            "trigger_at": 1783802633,
+            "trigger_mc": 19674884
+          },
+          {
+            "ath": 7032394605,
+            "current_mc": 7032394605,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/96adfeb3f0e451c5c83641f0768d2d76_v2.webp",
+            "multiple": 357.47573690794434,
+            "name": "W26",
+            "signal_type": 1,
+            "symbol": "W26",
+            "token_address": "<SOL_WALLET_23>",
+            "trigger_at": 1783802657,
+            "trigger_mc": 19672369
+          },
+          {
+            "ath": 6918813800,
+            "current_mc": 6918813800,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/b7afbe00c23ad207c8e7cf72e7facfe3_v2.webp",
+            "multiple": 353.37206927974614,
+            "name": "USWR",
+            "signal_type": 1,
+            "symbol": "USWR",
+            "token_address": "<SOL_WALLET_24>",
+            "trigger_at": 1783802486,
+            "trigger_mc": 19579402
+          },
+          {
+            "ath": 5618035230,
+            "current_mc": 5618035230,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/96adfeb3f0e451c5c83641f0768d2d76_v2.webp",
+            "multiple": 352.1188124657551,
+            "name": "W26",
+            "signal_type": 1,
+            "symbol": "W26",
+            "token_address": "<SOL_WALLET_25>",
+            "trigger_at": 1783802331,
+            "trigger_mc": 15954942
+          },
+          {
+            "ath": 6816632930,
+            "current_mc": 6816632930,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/96adfeb3f0e451c5c83641f0768d2d76_v2.webp",
+            "multiple": 346.55228910189163,
+            "name": "W26",
+            "signal_type": 1,
+            "symbol": "W26",
+            "token_address": "<SOL_WALLET_26>",
+            "trigger_at": 1783802688,
+            "trigger_mc": 19669854
+          },
+          {
+            "ath": 5145681370,
+            "current_mc": 5145681370,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/68ab5392497902e9a05dae99f5e8179e_v2.webp",
+            "multiple": 262.81094321415213,
+            "name": "NTFS",
+            "signal_type": 1,
+            "symbol": "NTFS",
+            "token_address": "<SOL_WALLET_27>",
+            "trigger_at": 1783802812,
+            "trigger_mc": 19579403
+          },
+          {
+            "ath": 5043903188,
+            "current_mc": 5043903188,
+            "launchpad": "meteora_virtual_curve",
+            "launchpad_platform": "meteora_virtual_curve",
+            "logo": "https://gmgn.ai/external-res/96adfeb3f0e451c5c83641f0768d2d76_v2.webp",
+            "multiple": 258.90856794891664,
+            "name": "W26",
+            "signal_type": 1,
+            "symbol": "W26",
+            "token_address": "<SOL_WALLET_28>",
+            "trigger_at": 1783802747,
+            "trigger_mc": 19481407
+          }
+        ],
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab128efacc095-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:28 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "493",
+        "x-frame-options": "SAMEORIGIN",
+        "x-trace-id": "0e5097b4f6f6948b",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 586
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/vas/api/v1/token-signal/rank",
+      "query": {
+        "chain": "sol",
+        "signal_type": "2"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": [
+          {
+            "ath": 275914.05,
+            "current_mc": 2511.9666111278607,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/8df8b316bafc47fdc661271d940ca77b_v2.webp",
+            "multiple": 1.4225863447636458,
+            "name": "Astravault",
+            "signal_type": 2,
+            "symbol": "ASTRA",
+            "token_address": "<SOL_WALLET_29>",
+            "trigger_at": 1783722761,
+            "trigger_mc": 193952.41
+          },
+          {
+            "ath": 312498.66,
+            "current_mc": 6414.16612473751,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/16aa1bd0c3d7579aa4787d5c4fafc3cf_v2.webp",
+            "multiple": 1.1529641622382385,
+            "name": "67febu",
+            "signal_type": 2,
+            "symbol": "67febu",
+            "token_address": "<SOL_WALLET_30>",
+            "trigger_at": 1783790419,
+            "trigger_mc": 271039.3525097513
+          }
+        ],
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab12dd995ecd2-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:28 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "49",
+        "x-frame-options": "SAMEORIGIN",
+        "x-trace-id": "13a628bfee4b3fb0",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 143
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/vas/api/v1/token-signal/rank",
+      "query": {
+        "chain": "sol",
+        "signal_type": "3"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": [
+          {
+            "ath": 58669.139940395085,
+            "current_mc": 58669.139940395085,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/<SOL_WALLET_32>_v2.webp",
+            "multiple": 5.601631375209213,
+            "name": "The Notorious Bull",
+            "signal_type": 3,
+            "symbol": "MCGREGOR",
+            "token_address": "<SOL_WALLET_31>",
+            "trigger_at": 1783756923,
+            "trigger_mc": 10473.581
+          },
+          {
+            "ath": 136402.9190667163,
+            "current_mc": 136402.9190667163,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/2e83a585955c158aa780398d3202449b_v2.webp",
+            "multiple": 5.1498115286175805,
+            "name": "Low Cap Memecoin",
+            "signal_type": 3,
+            "symbol": "LCM",
+            "token_address": "<SOL_WALLET_33>",
+            "trigger_at": 1783798807,
+            "trigger_mc": 26486.973029735793
+          },
+          {
+            "ath": 42256.472,
+            "current_mc": 4898.427802409482,
+            "launchpad": "ray_launchpad",
+            "launchpad_platform": "letsbonk",
+            "logo": "https://gmgn.ai/external-res/c3b085122c697ede15dbfd3dbc46d8d9_v2.webp",
+            "multiple": 4.774946082493936,
+            "name": "Oroborkos",
+            "signal_type": 3,
+            "symbol": "OBORK",
+            "token_address": "<SOL_WALLET_34>",
+            "trigger_at": 1783717019,
+            "trigger_mc": 8849.622858553746
+          },
+          {
+            "ath": 110742.234254738,
+            "current_mc": 110742.234254738,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/12be7fcc411cf1b8806d4f5acfd7035e_v2.webp",
+            "multiple": 4.580429661391227,
+            "name": "Pointless Coin",
+            "signal_type": 3,
+            "symbol": "POINTLESS",
+            "token_address": "<SOL_WALLET_35>",
+            "trigger_at": 1783782244,
+            "trigger_mc": 24177.259000000002
+          },
+          {
+            "ath": 188309.78664958355,
+            "current_mc": 188309.78664958355,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/d280f5652deeea9e827d0e211f75f271_v2.webp",
+            "multiple": 4.316554240360516,
+            "name": "Hoppy ",
+            "signal_type": 3,
+            "symbol": "Hoppy",
+            "token_address": "<SOL_WALLET_36>",
+            "trigger_at": 1783776860,
+            "trigger_mc": 43625.025
+          },
+          {
+            "ath": 26969.314,
+            "current_mc": 2274.2383191543836,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/da9ae09725039aef74ce542f95eabf18_v2.webp",
+            "multiple": 3.3003221038999464,
+            "name": "stdout liturgy",
+            "signal_type": 3,
+            "symbol": "stdout",
+            "token_address": "<SOL_WALLET_37>",
+            "trigger_at": 1783778067,
+            "trigger_mc": 8171.721774711239
+          },
+          {
+            "ath": 246350.49281934,
+            "current_mc": 246350.49281934,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/c01922bc4827924b9e980cdb41e2e087_v2.webp",
+            "multiple": 2.621569905044906,
+            "name": "Ghosti",
+            "signal_type": 3,
+            "symbol": "GHOSTI",
+            "token_address": "<SOL_WALLET_38>",
+            "trigger_at": 1783746374,
+            "trigger_mc": 93970.59843617641
+          },
+          {
+            "ath": 24479.89,
+            "current_mc": 2792.3372905007623,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/4115f2026ab6245df81618ddb6b9f88d_v2.webp",
+            "multiple": 2.49760688753784,
+            "name": "Bluxel",
+            "signal_type": 3,
+            "symbol": "BLUXEL",
+            "token_address": "<SOL_WALLET_39>",
+            "trigger_at": 1783794154,
+            "trigger_mc": 9801.33828191532
+          },
+          {
+            "ath": 12331.244,
+            "current_mc": 2611.3592999999996,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/aa6b89ef618796051b5fa256c9a62f31_v2.webp",
+            "multiple": 2.240773600556819,
+            "name": "Bitcoin the Sentient ",
+            "signal_type": 3,
+            "symbol": "SOBSCOIN",
+            "token_address": "<SOL_WALLET_40>",
+            "trigger_at": 1783749111,
+            "trigger_mc": 5503.1191
+          },
+          {
+            "ath": 20970.524,
+            "current_mc": 2883.969487414829,
+            "launchpad": "Pump.fun",
+            "launchpad_platform": "Pump.fun",
+            "logo": "https://gmgn.ai/external-res/5a99bf32ddb982d33a8f55bd3de94a05_v2.webp",
+            "multiple": 2.2329106151024343,
+            "name": "OpenAI",
+            "signal_type": 3,
+            "symbol": "OpenAI",
+            "token_address": "<SOL_WALLET_41>",
+            "trigger_at": 1783716788,
+            "trigger_mc": 9391.564471127736
+          }
+        ],
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab12ffcfac958-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:28 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "93",
+        "x-frame-options": "SAMEORIGIN",
+        "x-trace-id": "0b9830ae2411e240",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 180
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/twitter/oauth_url",
+      "query": {},
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "url": "https://api.twitter.com/oauth/authorize?oauth_token=Vxu8DgAAAAABqKK3AAABn1Lz-9k"
+        },
+        "msg": "success"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab1325a0df27e-IAD",
+        "connection": "close",
+        "content-length": "123",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:29 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "210",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 298
+    },
+    {
+      "method": "POST",
+      "origin": "https://gmgn.ai",
+      "path": "/tapi/v1/fourmeme/bind_invite",
+      "query": {},
+      "request_body": {
+        "chain": "sol",
+        "from_address": "<FROM_ADDRESS_1>",
+        "invite_code": "37mRPjgw"
+      },
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 50003100,
+        "data": null,
+        "message": "ConstructTransactionErr",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab1357ade5938-IAD",
+        "connection": "close",
+        "content-length": "77",
+        "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline' https://gmgn.ai https://*.gmgn.ai https://*.gmgn.cc https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com https://www.recaptcha.net https://performance.radar.cloudflare.com https://gcaptcha4.geetest.com https://static.geetest.com https://www.gstatic.com https://www.gstatic.cn https://www.google-analytics.com https://cdn.tailwindcss.com https://widget-mediator.zopim.com https://*.intercom.io https://*.intercomcdn.com https://*.intercomassets.com https://accounts.google.com; frame-src 'self' https://gmgn.ai https://*.gmgn.ai https://app.insightx.network https://pro.chaininsight.vip https://faster100x.com https://www.recaptcha.net https://challenges.cloudflare.com https://player.twitch.tv https://verify.walletconnect.org https://www.youtube.com https://www.instagram.com https://www.tiktok.com https://*.twimg.com https://truthsocial.com https://connect.solflare.com https://zauthx402.com https://iframe.bubblemaps.io https://farcaster.xyz https://embed.insightx.network https://intercom-sheets.com blob:; object-src 'none'; base-uri 'self'; worker-src 'self' blob:; connect-src 'self' https://gmgn.ai https://*.gmgn.ai wss://*.gmgn.ai wss://gmgn.ai https://*.google-analytics.com https://*.sentry.io https://pulse.walletconnect.org https://api.web3modal.org wss://relay.walletconnect.org https://eth.merkle.io https://mainnet.base.org https://infragrid.v.network https://56.rpc.thirdweb.com https://www.googletagmanager.com https://gmgn-upload-video.s3.us-west-2.amazonaws.com https://*.twimg.com https://www.recaptcha.net wss://*.metamask.io https://*.metamask.io https://static.four.meme https://wallet.binance.com https://api.bankr.bot https://uploads.pinata.cloud https://www.google.com https://*.openfpcdn.io https://ipfs.io https://cloudflare-eth.com wss://beta.helius-rpc.com https://gmgn-cooking.s3.filebase.com https://ipapi.co https://www.cloudflare.com https://www.gstatic.com https://*.intercom.io wss://*.intercom.io wss://*.intercom-messenger.com https://*.intercomcdn.com blob:; img-src 'self' https://gmgn.ai https://*.gmgn.ai https://static.four.meme https://*.twimg.com https://*.intercomassets.com https://*.intercomcdn.com https: data: blob:; media-src 'self' https://*.twimg.com https://*.truthsocial.com https://public.bnbstatic.com https://igmedia.1322.io https://*.intercomcdn.com blob: data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://static.geetest.com https://*.intercomassets.com blob:; font-src 'self' https://fonts.gstatic.com https://at.alicdn.com https://fonts.intercomcdn.com data:; form-action 'self' https://gmgn.ai https://*.gmgn.ai https://api-iam.intercom.io; frame-ancestors 'self'; manifest-src 'self'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:29 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "119",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 500,
+      "time_ms": 212
+    },
+    {
+      "method": "POST",
+      "origin": "https://gmgn.ai",
+      "path": "/tapi/v1/fourmeme/bind_invite",
+      "query": {},
+      "request_body": {
+        "chain": "bsc",
+        "from_address": "<FROM_ADDRESS_2>",
+        "invite_code": "37mRPjgw"
+      },
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 50001300,
+        "data": null,
+        "message": "internal error",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab138089220d5-IAD",
+        "connection": "close",
+        "content-length": "68",
+        "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline' https://gmgn.ai https://*.gmgn.ai https://*.gmgn.cc https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com https://www.recaptcha.net https://performance.radar.cloudflare.com https://gcaptcha4.geetest.com https://static.geetest.com https://www.gstatic.com https://www.gstatic.cn https://www.google-analytics.com https://cdn.tailwindcss.com https://widget-mediator.zopim.com https://*.intercom.io https://*.intercomcdn.com https://*.intercomassets.com https://accounts.google.com; frame-src 'self' https://gmgn.ai https://*.gmgn.ai https://app.insightx.network https://pro.chaininsight.vip https://faster100x.com https://www.recaptcha.net https://challenges.cloudflare.com https://player.twitch.tv https://verify.walletconnect.org https://www.youtube.com https://www.instagram.com https://www.tiktok.com https://*.twimg.com https://truthsocial.com https://connect.solflare.com https://zauthx402.com https://iframe.bubblemaps.io https://farcaster.xyz https://embed.insightx.network https://intercom-sheets.com blob:; object-src 'none'; base-uri 'self'; worker-src 'self' blob:; connect-src 'self' https://gmgn.ai https://*.gmgn.ai wss://*.gmgn.ai wss://gmgn.ai https://*.google-analytics.com https://*.sentry.io https://pulse.walletconnect.org https://api.web3modal.org wss://relay.walletconnect.org https://eth.merkle.io https://mainnet.base.org https://infragrid.v.network https://56.rpc.thirdweb.com https://www.googletagmanager.com https://gmgn-upload-video.s3.us-west-2.amazonaws.com https://*.twimg.com https://www.recaptcha.net wss://*.metamask.io https://*.metamask.io https://static.four.meme https://wallet.binance.com https://api.bankr.bot https://uploads.pinata.cloud https://www.google.com https://*.openfpcdn.io https://ipfs.io https://cloudflare-eth.com wss://beta.helius-rpc.com https://gmgn-cooking.s3.filebase.com https://ipapi.co https://www.cloudflare.com https://www.gstatic.com https://*.intercom.io wss://*.intercom.io wss://*.intercom-messenger.com https://*.intercomcdn.com blob:; img-src 'self' https://gmgn.ai https://*.gmgn.ai https://static.four.meme https://*.twimg.com https://*.intercomassets.com https://*.intercomcdn.com https: data: blob:; media-src 'self' https://*.twimg.com https://*.truthsocial.com https://public.bnbstatic.com https://igmedia.1322.io https://*.intercomcdn.com blob: data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://static.geetest.com https://*.intercomassets.com blob:; font-src 'self' https://fonts.gstatic.com https://at.alicdn.com https://fonts.intercomcdn.com data:; form-action 'self' https://gmgn.ai https://*.gmgn.ai https://api-iam.intercom.io; frame-ancestors 'self'; manifest-src 'self'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:30 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "124",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 500,
+      "time_ms": 228
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/tapi/v1/wallet/manager_history",
+      "query": {
+        "chain": "sol"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 40101600,
+        "data": null,
+        "message": "unauthorized",
+        "reason": "GMGN_TRADE_UNAUTHORIZED"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab13abd6dd6c9-IAD",
+        "connection": "close",
+        "content-length": "89",
+        "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval' 'strict-dynamic'; script-src-elem 'self' 'unsafe-inline' https://gmgn.ai https://*.gmgn.ai https://*.gmgn.cc https://static.cloudflareinsights.com https://www.googletagmanager.com https://challenges.cloudflare.com https://www.recaptcha.net https://performance.radar.cloudflare.com https://gcaptcha4.geetest.com https://static.geetest.com https://www.gstatic.com https://www.gstatic.cn https://www.google-analytics.com https://cdn.tailwindcss.com https://widget-mediator.zopim.com https://*.intercom.io https://*.intercomcdn.com https://*.intercomassets.com https://accounts.google.com; frame-src 'self' https://gmgn.ai https://*.gmgn.ai https://app.insightx.network https://pro.chaininsight.vip https://faster100x.com https://www.recaptcha.net https://challenges.cloudflare.com https://player.twitch.tv https://verify.walletconnect.org https://www.youtube.com https://www.instagram.com https://www.tiktok.com https://*.twimg.com https://truthsocial.com https://connect.solflare.com https://zauthx402.com https://iframe.bubblemaps.io https://farcaster.xyz https://embed.insightx.network https://intercom-sheets.com blob:; object-src 'none'; base-uri 'self'; worker-src 'self' blob:; connect-src 'self' https://gmgn.ai https://*.gmgn.ai wss://*.gmgn.ai wss://gmgn.ai https://*.google-analytics.com https://*.sentry.io https://pulse.walletconnect.org https://api.web3modal.org wss://relay.walletconnect.org https://eth.merkle.io https://mainnet.base.org https://infragrid.v.network https://56.rpc.thirdweb.com https://www.googletagmanager.com https://gmgn-upload-video.s3.us-west-2.amazonaws.com https://*.twimg.com https://www.recaptcha.net wss://*.metamask.io https://*.metamask.io https://static.four.meme https://wallet.binance.com https://api.bankr.bot https://uploads.pinata.cloud https://www.google.com https://*.openfpcdn.io https://ipfs.io https://cloudflare-eth.com wss://beta.helius-rpc.com https://gmgn-cooking.s3.filebase.com https://ipapi.co https://www.cloudflare.com https://www.gstatic.com https://*.intercom.io wss://*.intercom.io wss://*.intercom-messenger.com https://*.intercomcdn.com blob:; img-src 'self' https://gmgn.ai https://*.gmgn.ai https://static.four.meme https://*.twimg.com https://*.intercomassets.com https://*.intercomcdn.com https: data: blob:; media-src 'self' https://*.twimg.com https://*.truthsocial.com https://public.bnbstatic.com https://igmedia.1322.io https://*.intercomcdn.com blob: data:; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://static.geetest.com https://*.intercomassets.com blob:; font-src 'self' https://fonts.gstatic.com https://at.alicdn.com https://fonts.intercomcdn.com data:; form-action 'self' https://gmgn.ai https://*.gmgn.ai https://api-iam.intercom.io; frame-ancestors 'self'; manifest-src 'self'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:30 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAADYmnEt9g5xXWPGel-5P-DI4D1--cOGdOArfD8eEmVMdF2Sitliukn962pTSCl-bstzDvNc9wEvb14dlG26LPD10_3cbU5KlMNt8xeyT_4-1k30boK0GKOFXSex8hWsl52_xGq7bSYcBxKd5UXrBE-w==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "0",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 401,
+      "time_ms": 96
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/api/v1/gas_price_list",
+      "query": {
+        "chain": "sol"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": "{\"code\":0,\"reason\":\"\",\"message\":\"success\",\"data\":{\"gas_prices\":[{\"chain\":\"bsc\",\"prio\":\"\",\"tip\":\"\",\"prio_mev\":\"\",\"tip_mev\":\"\",\"auto\":\"\",\"auto_mev\":\"\",\"last_block\":1,\"high\":\"2000000000\",\"average\":\"120000000\",\"low\":\"100000000\",\"suggest_base_fee\":\"120000000\",\"high_prio_fee\":\"0\",\"average_prio_fee\":\"0\",\"low_prio_fee\":\"0\",\"high_prio_fee_mixed\":\"0\",\"average_prio_fee_mixed\":\"0\",\"low_prio_fee_mixed\":\"0\",\"native_token_usd_price\":580.99,\"eth_usd_price\":580.99,\"high_estimate_time\":3,\"average_estimate_time\":3,\"low_estimate_time\":10,\"high_orign\":\"2000000000\",\"average_orign\":\"120000000\",\"low_orign\":\"100000000\"},{\"chain\":\"sol\",\"prio\":\"0.003\",\"tip\":\"0.001\",\"prio_mev\":\"0.003\",\"tip_mev\":\"0.001\",\"auto\":\"0.003027006\",\"auto_mev\":\"0.001\",\"last_block\":1,\"high\":\"0.01\",\"average\":\"0.005\",\"low\":\"0.001\",\"suggest_base_fee\":\"1\",\"high_prio_fee\":\"1\",\"average_prio_fee\":\"1\",\"low_prio_fee\":\"1\",\"high_prio_fee_mixed\":\"0.01\",\"average_prio_fee_mixed\":\"0.005\",\"low_prio_fee_mixed\":\"0.001\",\"native_token_usd_price\":78.19,\"eth_usd_price\":78.19,\"high_estimate_time\":2,\"average_estimate_time\":4,\"low_estimate_time\":10,\"high_orign\":\"0.01\",\"average_orign\":\"0.005\",\"low_orign\":\"0.001\"},{\"chain\":\"eth\",\"prio\":\"\",\"tip\":\"\",\"prio_mev\":\"\",\"tip_mev\":\"\",\"auto\":\"\",\"auto_mev\":\"\",\"last_block\":25511884,\"high\":\"1243138244\",\"average\":\"682353683\",\"low\":\"239804490\",\"suggest_base_fee\":\"121569122\",\"high_prio_fee\":\"1000000000\",\"average_prio_fee\":\"500000000\",\"low_prio_fee\":\"100000000\",\"high_prio_fee_mixed\":\"1000000000\",\"average_prio_fee_mixed\":\"500000000\",\"low_prio_fee_mixed\":\"100000000\",\"native_token_usd_price\":1826.07,\"eth_usd_price\":1826.07,\"high_estimate_time\":15,\"average_estimate_time\":30,\"low_estimate_time\":30,\"high_orign\":\"121771756\",\"average_orign\":\"121569122\",\"low_orign\":\"121569122\",\"block_number\":25511884,\"block_timestamp\":1783803143,\"base_fee\":\"121569122\"},{\"chain\":\"tron\",\"prio\":\"\",\"tip\":\"\",\"prio_mev\":\"\",\"tip_mev\":\"\",\"auto\":\"\",\"auto_mev\":\"\",\"last_block\":1,\"high\":\"0.01\",\"average\":\"0.005\",\"low\":\"0.001\",\"suggest_base_fee\":\"1\",\"high_prio_fee\":\"1\",\"average_prio_fee\":\"1\",\"low_prio_fee\":\"1\",\"high_prio_fee_mixed\":\"0.01\",\"average_prio_fee_mixed\":\"0.005\",\"low_prio_fee_mixed\":\"0.001\",\"native_token_usd_price\":0.3308,\"eth_usd_price\":0.3308,\"high_estimate_time\":2,\"average_estimate_time\":4,\"low_estimate_time\":10,\"high_orign\":\"0.01\",\"average_orign\":\"0.005\",\"low_orign\":\"0.001\"},{\"chain\":\"base\",\"prio\":\"\",\"tip\":\"\",\"prio_mev\":\"\",\"tip_mev\":\"\",\"auto\":\"\",\"auto_mev\":\"\",\"last_block\":48506901,\"high\":\"57500000\",\"average\":\"17500000\",\"low\":\"12500000\",\"suggest_base_fee\":\"5000000\",\"high_prio_fee\":\"50000000\",\"average_prio_fee\":\"10000000\",\"low_prio_fee\":\"5000000\",\"high_prio_fee_mixed\":\"50000000\",\"average_prio_fee_mixed\":\"10000000\",\"low_prio_fee_mixed\":\"5000000\",\"native_token_usd_price\":1826.07,\"eth_usd_price\":1826.07,\"high_estimate_time\":2,\"average_estimate_time\":4,\"low_estimate_time\":4,\"high_orign\":\"6000000\",\"average_orign\":\"5000000\",\"low_orign\":\"5000000\"},{\"chain\":\"monad\",\"prio\":\"\",\"tip\":\"\",\"prio_mev\":\"\",\"tip_mev\":\"\",\"auto\":\"\",\"auto_mev\":\"\",\"last_block\":87129464,\"high\":\"205000000000\",\"average\":\"155000000000\",\"low\":\"125000000000\",\"suggest_base_fee\":\"100000000000\",\"high_prio_fee\":\"100000000000\",\"average_prio_fee\":\"50000000000\",\"low_prio_fee\":\"20000000000\",\"high_prio_fee_mixed\":\"100000000000\",\"average_prio_fee_mixed\":\"50000000000\",\"low_prio_fee_mixed\":\"20000000000\",\"native_token_usd_price\":0.02282086,\"eth_usd_price\":0.02282086,\"high_estimate_time\":1,\"average_estimate_time\":2,\"low_estimate_time\":2,\"high_orign\":\"102000000000\",\"average_orign\":\"100000000000\",\"low_orign\":\"100000000000\"},{\"chain\":\"megaeth\",\"prio\":\"\",\"tip\":\"\",\"prio_mev\":\"\",\"tip_mev\":\"\",\"auto\":\"\",\"auto_mev\":\"\",\"last_block\":21006139,\"high\":\"51500000\",\"average\":\"11500000\",\"low\":\"6500000\",\"suggest_base_fee\":\"1000000\",\"high_prio_fee\":\"50000000\",\"average_prio_fee\":\"10000000\",\"low_prio_fee\":\"5000000\",\"high_prio_fee_mixed\":\"50000000\",\"average_prio_fee_mixed\":\"10000000\",\"low_prio_fee_mixed\":\"5000000\",\"native_token_usd_price\":1826.07,\"eth_usd_price\":1826.07,\"high_estimate_time\":2,\"average_estimate_time\":4,\"low_estimate_time\":4,\"high_orign\":\"1000000\",\"average_orign\":",
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab13c8f3ce670-IAD",
+        "connection": "close",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:30 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "transfer-encoding": "chunked",
+        "vary": "Accept-Encoding",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "12",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 99
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/api/v1/follow/following_wallets_v2",
+      "query": {
+        "chain": "sol",
+        "wallet": "<WALLET_1>"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 40101612,
+        "data": null,
+        "message": "param error:/api/v1/follow/following_wallets_v2?chain=sol&wallet=<SOL_WALLET_42>",
+        "reason": "P_GMGN_WEB_UNAUTHORIZED"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab13e6bbb1625-IAD",
+        "connection": "close",
+        "content-length": "191",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:31 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "0",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 401,
+      "time_ms": 89
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/api/v1/activity/wallet_list",
+      "query": {
+        "chain": "sol",
+        "wallet": "<WALLET_1>"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 40101612,
+        "data": null,
+        "message": "param error:/api/v1/activity/wallet_list?chain=sol&wallet=<SOL_WALLET_42>",
+        "reason": "P_GMGN_WEB_UNAUTHORIZED"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab1403e9faa2d-IAD",
+        "connection": "close",
+        "content-length": "184",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:31 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 401,
+      "time_ms": 87
+    },
+    {
+      "method": "GET",
+      "origin": "https://gmgn.ai",
+      "path": "/defi/quotation/v1/tokens/security",
+      "query": {
+        "address": "<ADDRESS_1>",
+        "chain": "sol"
+      },
+      "request_body": null,
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 40000400,
+        "data": {},
+        "msg": "network not supported"
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab1420fd42096-IAD",
+        "connection": "close",
+        "content-length": "57",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:31 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "2",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 111
+    },
+    {
+      "method": "POST",
+      "origin": "https://gmgn.ai",
+      "path": "/rebate/api/v1/cashback/claim/apply",
+      "query": {},
+      "request_body": {
+        "chain": "sol",
+        "wallet": "<WALLET_1>"
+      },
+      "request_headers": {
+        "accept": "application/json, text/plain, */*",
+        "content-type": "application/json",
+        "origin": "https://gmgn.ai",
+        "referer": "https://gmgn.ai/",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+      },
+      "response_body": {
+        "code": 0,
+        "data": {
+          "message": "User Cashback Founds Insufficient",
+          "status_code": "CB5003"
+        },
+        "message": "success",
+        "reason": ""
+      },
+      "response_headers": {
+        "cf-cache-status": "DYNAMIC",
+        "cf-ray": "a19ab143fbdd1320-IAD",
+        "connection": "close",
+        "content-length": "120",
+        "content-security-policy": "default-src 'none'; report-uri https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==; report-to gmgn-csp-endpoint",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Sat, 11 Jul 2026 20:52:32 GMT",
+        "expect-ct": "max-age=86400, enforce",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "reporting-endpoints": "gmgn-csp-endpoint=\"https://gmgn.ai/csp-report/csp-report?m=gAAAAAAAAAAAtKOcY9_2Vl3EqbYUECv3gjplMBvzsDJsmybAkOlNVEs619-6lusVIe6th8yVrh1G80cr8aKLNAjQ2AePlwpCmz1IhS2xS7mgJ-oIqNdligB6GL1ru5C3nSdTKN97_wgKTAGRRDtCqi7vrxknYJ7Gew==\"",
+        "server": "cloudflare",
+        "set-cookie": "<REDACTED>",
+        "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+        "x-content-type-options": "nosniff",
+        "x-envoy-upstream-service-time": "6",
+        "x-frame-options": "SAMEORIGIN",
+        "x-xss-protection": "1; mode=block"
+      },
+      "status": 200,
+      "time_ms": 101
+    }
+  ],
+  "source_sha256": "2a7806e5a356ba2f6e667d7afed41b8499138cdd7132a1ffdc5f5ebd2b238c10"
+}
