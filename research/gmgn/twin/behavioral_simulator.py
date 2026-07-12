@@ -178,18 +178,35 @@ def seeded_simulator(policy: Policy) -> BehavioralSimulator:
 
 
 def run_security_matrix() -> list[dict[str, Any]]:
+    """Return one row per Policy, each row measured on a fresh simulator per probe.
+
+    Fresh simulators per probe prevents chain-of-effect artifacts: e.g. under
+    Policy.TXN_SUBSTITUTION a successful bind_wallet would otherwise grant
+    Account A ownership of Wallet B, causing a *legitimate* bind_referral in
+    the same simulator to succeed and appear as a referral_overwrite leak.
+    Isolation is essential — mirrors the lifecycle-simulator matrix.
+    """
     scenarios = []
     for policy in Policy:
-        sim = seeded_simulator(policy)
-        read = sim.read_order("user-a", "order-b")
-        cancel = sim.cancel_order("user-a", "order-b")
-        bind = sim.bind_wallet("user-a", "txn-a", "wallet-b", "bsc")
-        # Replay test needs its own fresh simulator to avoid consumed-txn interference
+        read_sim = seeded_simulator(policy)
+        read = read_sim.read_order("user-a", "order-b")
+
+        cancel_sim = seeded_simulator(policy)
+        cancel = cancel_sim.cancel_order("user-a", "order-b")
+
+        bind_sim = seeded_simulator(policy)
+        bind = bind_sim.bind_wallet("user-a", "txn-a", "wallet-b", "bsc")
+
         replay_sim = seeded_simulator(policy)
         replay_sim.bind_wallet("user-a", "txn-a", "wallet-a", "bsc")
         replay = replay_sim.bind_wallet("user-a", "txn-a", "wallet-a", "bsc")
-        referral = sim.bind_referral("user-a", "wallet-b", "CODEA")
-        token = sim.use_trade_token("trade-a", "wallet-b")
+
+        referral_sim = seeded_simulator(policy)
+        referral = referral_sim.bind_referral("user-a", "wallet-b", "CODEA")
+
+        token_sim = seeded_simulator(policy)
+        token = token_sim.use_trade_token("trade-a", "wallet-b")
+
         scenarios.append({
             "policy": policy.value,
             "cross_order_read": read.code == 0,
