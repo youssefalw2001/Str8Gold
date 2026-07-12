@@ -4,12 +4,24 @@ This module models nonce issuance, signature verification, transaction tickets,
 access/refresh sessions, logout, rotation, expiry, chain/purpose binding, and
 single-use enforcement. It never sends network traffic and stores no real
 credentials.
+
+When constructed with a :class:`~production_calibration.LifecycleProfile`, the
+simulator's TTL defaults, identity-binding checks, and refresh/logout semantics
+are calibrated from observed production evidence. Existing callers that pass
+no profile keep the abstract-hardened defaults and stay backward compatible.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
+
+from .production_calibration import (
+    BindingPolicy,
+    IdentityContext,
+    LifecycleProfile,
+    context_matches,
+)
 
 
 class LifecyclePolicy(str, Enum):
@@ -79,13 +91,20 @@ class LifecycleResult:
 
 
 class LifecycleSimulator:
-    def __init__(self, policy: LifecyclePolicy = LifecyclePolicy.HARDENED, now: int = 1_000) -> None:
+    def __init__(
+        self,
+        policy: LifecyclePolicy = LifecyclePolicy.HARDENED,
+        now: int = 1_000,
+        profile: LifecycleProfile | None = None,
+    ) -> None:
         self.policy = policy
         self.now = now
+        self.profile = profile
         self.nonces: dict[str, NonceRecord] = {}
         self.tickets: dict[str, VerificationTicket] = {}
         self.access_sessions: dict[str, AccessSession] = {}
         self.refresh_sessions: dict[str, RefreshSession] = {}
+        self.family_contexts: dict[str, IdentityContext] = {}
         self.wallet_links: dict[str, set[str]] = {}
         self._counter = 0
 
@@ -98,7 +117,60 @@ class LifecycleSimulator:
             raise ValueError("seconds must be non-negative")
         self.now += seconds
 
-    def issue_nonce(self, user_id: str, wallet: str, chain: str, purpose: str, ttl: int = 120) -> LifecycleResult:
+    # --- Profile-derived defaults --------------------------------------------------
+
+    def _default_access_ttl(self) -> int:
+        if self.profile is not None:
+            return int(self.profile.access_ttl_seconds.value)
+        return 900
+
+    def _default_refresh_ttl(self) -> int:
+        if self.profile is not None:
+            return int(self.profile.refresh_ttl_seconds.value)
+        return 30 * 86400
+
+    def _default_nonce_ttl(self) -> int:
+        if self.profile is not None:
+            return int(self.profile.nonce_ttl_seconds.value)
+        return 120
+
+    def _default_ticket_ttl(self) -> int:
+        if self.profile is not None:
+            return int(self.profile.ticket_ttl_seconds.value)
+        return 120
+
+    def _profile_rule(self, name: str, default: bool) -> bool:
+        if self.profile is None:
+            return default
+        evidence = self.profile.rules.get(name)
+        if evidence is None:
+            return default
+        return bool(evidence.value)
+
+    def _refresh_rotates(self) -> bool:
+        # Default true: abstract hardened behavior rotates. Observed profile
+        # may set this to False, which mirrors the REFRESH_REUSE policy for
+        # hardened-with-observed-profile runs.
+        return self._profile_rule("refresh_rotates", True)
+
+    def _logout_revokes_family(self) -> bool:
+        return self._profile_rule("logout_revokes_family", True)
+
+    def _binding_policy(self) -> BindingPolicy:
+        if self.profile is not None:
+            return self.profile.binding_policy
+        return BindingPolicy()
+
+    def issue_nonce(
+        self,
+        user_id: str,
+        wallet: str,
+        chain: str,
+        purpose: str,
+        ttl: int | None = None,
+    ) -> LifecycleResult:
+        if ttl is None:
+            ttl = self._default_nonce_ttl()
         nonce_id = self._id("nonce")
         self.nonces[nonce_id] = NonceRecord(
             nonce_id=nonce_id,
@@ -119,8 +191,10 @@ class LifecycleSimulator:
         chain: str,
         purpose: str,
         signature_valid: bool,
-        ttl: int = 120,
+        ttl: int | None = None,
     ) -> LifecycleResult:
+        if ttl is None:
+            ttl = self._default_ticket_ttl()
         nonce = self.nonces.get(nonce_id)
         if not nonce:
             return LifecycleResult(404, 40410000, {})
@@ -188,7 +262,17 @@ class LifecycleSimulator:
         links.add(requested_wallet)
         return LifecycleResult(200, 0, {"wallet": requested_wallet, "linked": True}, changed)
 
-    def create_session(self, user_id: str, access_ttl: int = 900, refresh_ttl: int = 30 * 86400) -> LifecycleResult:
+    def create_session(
+        self,
+        user_id: str,
+        access_ttl: int | None = None,
+        refresh_ttl: int | None = None,
+        identity_context: IdentityContext | None = None,
+    ) -> LifecycleResult:
+        if access_ttl is None:
+            access_ttl = self._default_access_ttl()
+        if refresh_ttl is None:
+            refresh_ttl = self._default_refresh_ttl()
         family_id = self._id("family")
         access_id = self._id("access")
         refresh_id = self._id("refresh")
@@ -198,32 +282,80 @@ class LifecycleSimulator:
         self.refresh_sessions[refresh_id] = RefreshSession(
             refresh_id, user_id, family_id, self.now, self.now + refresh_ttl
         )
+        if identity_context is not None:
+            self.family_contexts[family_id] = identity_context
         return LifecycleResult(200, 0, {
             "access_id": access_id,
             "refresh_id": refresh_id,
             "family_id": family_id,
         }, True)
 
-    def validate_access(self, access_id: str) -> LifecycleResult:
+    def validate_access(
+        self,
+        access_id: str,
+        presented_context: IdentityContext | None = None,
+    ) -> LifecycleResult:
         token = self.access_sessions.get(access_id)
         if not token or token.revoked:
             return LifecycleResult(401, 40112000, {})
         if token.expires_at <= self.now:
             return LifecycleResult(401, 40112001, {})
+
+        expected = self.family_contexts.get(token.family_id)
+        policy = self._binding_policy()
+        # Only enforce binding when the profile requires at least one binding
+        # beyond user_id (which is already implicit in the access token's
+        # user_id claim). If no context was recorded at session creation but
+        # policy demands one, that's a configuration bug -- fail closed.
+        needs_binding = any((
+            policy.bind_client, policy.bind_device, policy.bind_fingerprint,
+            policy.bind_jti, policy.bind_app, policy.bind_platform,
+        ))
+        if needs_binding:
+            if expected is None or presented_context is None:
+                return LifecycleResult(401, 40112002, {"reason": "identity_binding_required"})
+            if not context_matches(expected, presented_context, policy):
+                return LifecycleResult(401, 40112003, {"reason": "identity_binding_mismatch"})
+
         return LifecycleResult(200, 0, {"user_id": token.user_id, "family_id": token.family_id})
 
-    def rotate_refresh(self, refresh_id: str, access_ttl: int = 900, refresh_ttl: int = 30 * 86400) -> LifecycleResult:
+    def rotate_refresh(
+        self,
+        refresh_id: str,
+        access_ttl: int | None = None,
+        refresh_ttl: int | None = None,
+    ) -> LifecycleResult:
+        if access_ttl is None:
+            access_ttl = self._default_access_ttl()
+        if refresh_ttl is None:
+            refresh_ttl = self._default_refresh_ttl()
         token = self.refresh_sessions.get(refresh_id)
         if not token or token.revoked:
             return LifecycleResult(401, 40113000, {})
         if token.expires_at <= self.now:
             return LifecycleResult(401, 40113001, {})
-        if token.consumed and self.policy != LifecyclePolicy.REFRESH_REUSE:
+
+        # Non-rotating refresh (observed production behavior when the profile
+        # says so) allows repeated use without family revocation. The
+        # REFRESH_REUSE policy also allows repeated use, but as an explicit
+        # vulnerability model — both paths converge on the same outcome for
+        # the token itself, differing only in provenance labeling upstream.
+        refresh_rotates = self._refresh_rotates()
+        allow_reuse = (
+            self.policy == LifecyclePolicy.REFRESH_REUSE
+            or not refresh_rotates
+        )
+        if token.consumed and not allow_reuse:
             self._revoke_family(token.family_id)
             return LifecycleResult(401, 40113002, {"family_revoked": True}, True)
 
-        token.consumed = True
-        if self.policy != LifecyclePolicy.ACCESS_SURVIVES_ROTATION:
+        # When rotation is the observed behavior, consume the old refresh.
+        # When observed behavior is non-rotation, leave it usable.
+        if refresh_rotates:
+            token.consumed = True
+        # Old access is invalidated on rotation unless the policy or the
+        # observed profile says it survives.
+        if refresh_rotates and self.policy != LifecyclePolicy.ACCESS_SURVIVES_ROTATION:
             for access in self.access_sessions.values():
                 if access.family_id == token.family_id:
                     access.revoked = True
@@ -250,7 +382,8 @@ class LifecycleSimulator:
             family_ids.add(self.refresh_sessions[refresh_id].family_id)
         if not family_ids:
             return LifecycleResult(404, 40414000, {})
-        if self.policy == LifecyclePolicy.LOGOUT_NOT_REVOKING:
+        revokes = self._logout_revokes_family()
+        if self.policy == LifecyclePolicy.LOGOUT_NOT_REVOKING or not revokes:
             return LifecycleResult(200, 0, {"logged_out": True}, False)
         for family_id in family_ids:
             self._revoke_family(family_id)
@@ -271,16 +404,24 @@ def _verified_ticket(sim: LifecycleSimulator) -> str:
     return result.data.get("txn_id", "missing")
 
 
-def run_lifecycle_matrix() -> list[dict[str, Any]]:
+def run_lifecycle_matrix(profile: LifecycleProfile | None = None) -> list[dict[str, Any]]:
     """Run each lifecycle vulnerability probe in an isolated simulator.
 
     Isolation is essential: a failed substitution must not be mislabeled as a
     replay baseline, and refresh-reuse detection must not revoke the family
     before the logout-revocation probe runs.
+
+    When ``profile`` is supplied, every simulator in the matrix inherits its
+    TTLs, binding policy, and refresh/logout observed rules. This surfaces
+    the important calibration signal: the HARDENED row is only *clean* under
+    an abstract policy set; under an observed profile with e.g.
+    ``refresh_rotates=False``, the HARDENED row will show ``refresh_reuse=True``
+    because that reflects observed production, not a vulnerability the policy
+    is trying to model.
     """
     results: list[dict[str, Any]] = []
     for policy in LifecyclePolicy:
-        nonce_replay_sim = LifecycleSimulator(policy)
+        nonce_replay_sim = LifecycleSimulator(policy, profile=profile)
         nonce_id = nonce_replay_sim.issue_nonce(
             "user-a", "wallet-a", "bsc", "bind_wallet"
         ).data["nonce_id"]
@@ -291,7 +432,7 @@ def run_lifecycle_matrix() -> list[dict[str, Any]]:
             "user-a", nonce_id, "wallet-a", "bsc", "bind_wallet", True
         )
 
-        signature_sim = LifecycleSimulator(policy)
+        signature_sim = LifecycleSimulator(policy, profile=profile)
         signature_nonce = signature_sim.issue_nonce(
             "user-a", "wallet-a", "bsc", "bind_wallet"
         ).data["nonce_id"]
@@ -299,22 +440,22 @@ def run_lifecycle_matrix() -> list[dict[str, Any]]:
             "user-a", signature_nonce, "wallet-b", "bsc", "bind_wallet", True
         )
 
-        wallet_sim = LifecycleSimulator(policy)
+        wallet_sim = LifecycleSimulator(policy, profile=profile)
         wallet_substitution = wallet_sim.consume_ticket(
             "user-a", _verified_ticket(wallet_sim), "wallet-b", "bsc", "bind_wallet"
         )
 
-        chain_sim = LifecycleSimulator(policy)
+        chain_sim = LifecycleSimulator(policy, profile=profile)
         chain_confusion = chain_sim.consume_ticket(
             "user-a", _verified_ticket(chain_sim), "wallet-a", "sol", "bind_wallet"
         )
 
-        purpose_sim = LifecycleSimulator(policy)
+        purpose_sim = LifecycleSimulator(policy, profile=profile)
         purpose_confusion = purpose_sim.consume_ticket(
             "user-a", _verified_ticket(purpose_sim), "wallet-a", "bsc", "unbind_wallet"
         )
 
-        replay_sim = LifecycleSimulator(policy)
+        replay_sim = LifecycleSimulator(policy, profile=profile)
         replay_txn = _verified_ticket(replay_sim)
         first_consume = replay_sim.consume_ticket(
             "user-a", replay_txn, "wallet-a", "bsc", "bind_wallet"
@@ -323,21 +464,21 @@ def run_lifecycle_matrix() -> list[dict[str, Any]]:
             "user-a", replay_txn, "wallet-a", "bsc", "bind_wallet"
         )
 
-        rotation_sim = LifecycleSimulator(policy)
+        rotation_sim = LifecycleSimulator(policy, profile=profile)
         rotation_session = rotation_sim.create_session("user-a").data
         rotation_sim.rotate_refresh(rotation_session["refresh_id"])
         old_access_valid = rotation_sim.validate_access(
             rotation_session["access_id"]
         ).code == 0
 
-        refresh_sim = LifecycleSimulator(policy)
+        refresh_sim = LifecycleSimulator(policy, profile=profile)
         refresh_session = refresh_sim.create_session("user-a").data
         refresh_sim.rotate_refresh(refresh_session["refresh_id"])
         refresh_reused = (
             refresh_sim.rotate_refresh(refresh_session["refresh_id"]).code == 0
         )
 
-        logout_sim = LifecycleSimulator(policy)
+        logout_sim = LifecycleSimulator(policy, profile=profile)
         logout_session = logout_sim.create_session("user-a").data
         logout_sim.logout(refresh_id=logout_session["refresh_id"])
         post_logout_valid = (

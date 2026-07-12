@@ -111,3 +111,131 @@ def test_lifecycle_matrix_isolated_and_hardened_row_is_clean():
             if key != "policy" and value
         }
         assert true_columns == {policy.value}
+
+
+# --- profile-calibrated behavior ---------------------------------------------
+
+
+def test_observed_profile_supplies_ttl_defaults():
+    from research.gmgn.twin.production_calibration import observed_2026_07_profile
+
+    profile = observed_2026_07_profile()
+    sim = LifecycleSimulator(profile=profile)
+
+    session = sim.create_session("user-a").data
+    access = sim.access_sessions[session["access_id"]]
+    # observed_2026_07_profile records 1800s access TTL.
+    assert access.expires_at - access.issued_at == 1800
+
+
+def test_observed_profile_models_refresh_non_rotation_on_hardened_policy():
+    from research.gmgn.twin.production_calibration import observed_2026_07_profile
+
+    profile = observed_2026_07_profile()
+    sim = LifecycleSimulator(profile=profile)
+    session = sim.create_session("user-a").data
+
+    # Under the observed profile refresh_rotates=False, so the same
+    # refresh token remains reusable and no family revocation fires.
+    first = sim.rotate_refresh(session["refresh_id"])
+    second = sim.rotate_refresh(session["refresh_id"])
+    assert first.code == 0
+    assert second.code == 0
+    # Original access is still valid under observed non-rotation.
+    assert sim.validate_access(session["access_id"]).code == 0
+
+
+def test_observed_profile_matrix_reflects_observed_behavior_on_hardened_row():
+    from research.gmgn.twin.production_calibration import observed_2026_07_profile
+
+    matrix = run_lifecycle_matrix(profile=observed_2026_07_profile())
+    hardened = next(row for row in matrix if row["policy"] == "hardened")
+
+    # Observed rules (refresh_rotates=False + logout_revokes_family=False)
+    # imply a coupled trio: refresh reuse is directly observed, logout
+    # non-revocation is directly observed, and access-survives-rotation
+    # follows structurally because when the profile says nothing rotates,
+    # nothing gets invalidated on rotation either.
+    assert hardened["refresh_reuse"] is True
+    assert hardened["logout_not_revoking"] is True
+    assert hardened["access_survives_rotation"] is True
+
+    # Non-lifecycle authorization classes remain False because the profile
+    # does not (yet) claim production exhibits nonce/signature/ticket
+    # weaknesses. Those live under vulnerable policy rows, not hardened.
+    for column in (
+        "nonce_replay",
+        "signature_substitution",
+        "txn_wallet_substitution",
+        "txn_chain_confusion",
+        "txn_purpose_confusion",
+        "txn_replay",
+    ):
+        assert hardened[column] is False, f"observed profile leaked into {column}"
+
+
+def test_identity_binding_rejects_context_mismatch():
+    from research.gmgn.twin.production_calibration import (
+        BindingPolicy,
+        IdentityContext,
+        LifecycleProfile,
+        observed_2026_07_profile,
+    )
+
+    base = observed_2026_07_profile()
+    strict = LifecycleProfile(
+        name="hypothetical-strict",
+        access_ttl_seconds=base.access_ttl_seconds,
+        refresh_ttl_seconds=base.refresh_ttl_seconds,
+        nonce_ttl_seconds=base.nonce_ttl_seconds,
+        ticket_ttl_seconds=base.ticket_ttl_seconds,
+        binding_policy=BindingPolicy(
+            bind_user=True,
+            bind_client=True,
+            bind_device=True,
+            bind_fingerprint=True,
+        ),
+        rules=base.rules,
+    )
+    sim = LifecycleSimulator(profile=strict)
+    established = IdentityContext(
+        user_id="user-a",
+        client_id="client-1",
+        device_id="device-1",
+        fingerprint="fp-1",
+    )
+    session = sim.create_session("user-a", identity_context=established).data
+
+    # Correct context passes.
+    ok = sim.validate_access(session["access_id"], presented_context=established)
+    assert ok.code == 0
+
+    # Different device fails closed.
+    swapped = IdentityContext(
+        user_id="user-a",
+        client_id="client-1",
+        device_id="device-2",
+        fingerprint="fp-1",
+    )
+    denied = sim.validate_access(session["access_id"], presented_context=swapped)
+    assert denied.status == 401
+    assert denied.data["reason"] == "identity_binding_mismatch"
+
+    # No presented context also fails closed.
+    missing = sim.validate_access(session["access_id"], presented_context=None)
+    assert missing.status == 401
+    assert missing.data["reason"] == "identity_binding_required"
+
+
+def test_no_profile_preserves_abstract_defaults_and_matrix():
+    # Backward compatibility guard: constructor with no profile behaves
+    # identically to the pre-calibration release.
+    sim = LifecycleSimulator()
+    session = sim.create_session("user-a").data
+    access = sim.access_sessions[session["access_id"]]
+    assert access.expires_at - access.issued_at == 900
+
+    # Hardened matrix without profile stays clean.
+    matrix = run_lifecycle_matrix()
+    hardened = next(row for row in matrix if row["policy"] == "hardened")
+    assert not any(value for key, value in hardened.items() if key != "policy")
