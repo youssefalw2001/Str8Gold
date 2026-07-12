@@ -1,6 +1,7 @@
 """GMGN behavioral twin and evidence-analysis package."""
 
 from .confidence import Confidence, EvidenceValue
+from .frontend_inventory import endpoints_from_bundle_grep, endpoints_from_paths
 from .reflection_audit import (
     ReflectionCandidate,
     audit_record,
@@ -20,4 +21,6 @@ __all__ = [
     "audit_record",
     "audit_records",
     "reflection_summary",
+    "endpoints_from_bundle_grep",
+    "endpoints_from_paths",
 ]
