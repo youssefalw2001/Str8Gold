@@ -17,6 +17,8 @@ from .contract_registry import ContractRegistry
 from .high_value_assessment import rank_high_value
 from .lifecycle_simulator import run_lifecycle_matrix
 from .production_calibration import observed_2026_07_profile
+from .reflection_audit import audit_records as reflection_audit_records
+from .reflection_audit import summary as reflection_summary
 from .surface_diff import (
     SurfaceRecord,
     diff_surfaces,
@@ -32,6 +34,7 @@ class ResearchInputs:
     observed_records: tuple[Mapping[str, Any], ...] = ()
     frontend_endpoints: tuple[Mapping[str, Any] | str, ...] = ()
     previous_surface: tuple[SurfaceRecord, ...] = ()
+    har_records: tuple[Mapping[str, Any], ...] = ()
 
 
 @dataclass
@@ -45,12 +48,13 @@ class ResearchReport:
     high_value_candidates: list[dict[str, Any]]
     behavioral_matrix: list[dict[str, Any]]
     lifecycle_matrix: list[dict[str, Any]]
+    reflection_audit: dict[str, Any] = field(default_factory=dict)
     readiness: dict[str, Any] = field(default_factory=dict)
     digest_sha256: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "schema_version": 2,
+            "schema_version": 3,
             "observed_contracts": self.observed_contracts,
             "frontend_candidates": self.frontend_candidates,
             "merged_surface_count": self.merged_surface_count,
@@ -60,6 +64,7 @@ class ResearchReport:
             "high_value_candidates": self.high_value_candidates,
             "behavioral_matrix": self.behavioral_matrix,
             "lifecycle_matrix": self.lifecycle_matrix,
+            "reflection_audit": self.reflection_audit,
             "readiness": self.readiness,
             "digest_sha256": self.digest_sha256,
         }
@@ -128,6 +133,15 @@ def build_report(inputs: ResearchInputs, top_n: int = 20) -> ResearchReport:
     ranked = [item.to_dict() for item in rank_surface(merged)[:top_n]]
     high_value = [item.to_dict() for item in rank_high_value(merged)[:top_n]]
 
+    reflection = reflection_summary(reflection_audit_records(inputs.har_records)) if inputs.har_records else {
+        "total_candidates": 0,
+        "by_tier": {"critical-review": 0, "high": 0, "medium": 0, "low": 0},
+        "by_context": {},
+        "encoded_reflections": 0,
+        "top": [],
+        "note": "No HAR records supplied; reflection audit skipped.",
+    }
+
     report = ResearchReport(
         observed_contracts=registry_dict["contract_count"],
         frontend_candidates=len(frontend),
@@ -138,6 +152,7 @@ def build_report(inputs: ResearchInputs, top_n: int = 20) -> ResearchReport:
         high_value_candidates=high_value,
         behavioral_matrix=run_security_matrix(),
         lifecycle_matrix=run_lifecycle_matrix(),
+        reflection_audit=reflection,
         readiness=_readiness(
             registry_dict["contract_count"],
             len(frontend),
