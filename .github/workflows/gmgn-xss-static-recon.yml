@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - agent/gmgn-xss-static-recon
+  pull_request:
+    branches:
+      - agent/gmgn-order-idor
   workflow_dispatch:
 
 permissions:
