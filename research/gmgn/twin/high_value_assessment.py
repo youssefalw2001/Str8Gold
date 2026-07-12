@@ -53,6 +53,8 @@ def _tokens(path: str) -> set[str]:
 @dataclass(frozen=True)
 class HighValueAssessment:
     key: str
+    method: str
+    path: str
     score: int
     tier: str
     confidence: str
@@ -65,6 +67,8 @@ class HighValueAssessment:
     def to_dict(self) -> dict[str, Any]:
         return {
             "key": self.key,
+            "method": self.method,
+            "path": self.path,
             "score": self.score,
             "tier": self.tier,
             "confidence": self.confidence,
@@ -171,6 +175,8 @@ def assess_high_value(record: SurfaceRecord) -> HighValueAssessment:
 
     return HighValueAssessment(
         key=record.key,
+        method=record.method.upper(),
+        path=record.path,
         score=score,
         tier=tier,
         confidence=record.confidence.value,

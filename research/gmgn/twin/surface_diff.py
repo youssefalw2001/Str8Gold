@@ -82,6 +82,8 @@ class SurfaceRecord:
 @dataclass(frozen=True)
 class RiskAssessment:
     key: str
+    method: str
+    path: str
     score: int
     tier: str
     confidence: str
@@ -92,6 +94,8 @@ class RiskAssessment:
     def to_dict(self) -> dict[str, Any]:
         return {
             "key": self.key,
+            "method": self.method,
+            "path": self.path,
             "score": self.score,
             "tier": self.tier,
             "confidence": self.confidence,
@@ -301,6 +305,8 @@ def assess_risk(record: SurfaceRecord) -> RiskAssessment:
 
     return RiskAssessment(
         key=record.key,
+        method=record.method.upper(),
+        path=record.path,
         score=score,
         tier=tier,
         confidence=record.confidence.value,
