@@ -105,14 +105,70 @@ def import_har(path: Path) -> dict[str, Any]:
     return {"source_sha256": digest, "records": records, "record_count": len(records)}
 
 
+def records_from_har(payload: dict[str, Any] | list[dict[str, Any]] | Path) -> list[dict[str, Any]]:
+    """Adapt ``import_har`` output into ContractRegistry.ingest input shape.
+
+    Accepts one of:
+
+    * a dict returned by :func:`import_har` (``{"records": [...]}``);
+    * a raw list of records already produced by :func:`import_har`;
+    * a filesystem :class:`~pathlib.Path` pointing at a raw HAR file, in
+      which case :func:`import_har` is invoked internally.
+
+    Output records use ``response_status`` (not ``status``), fold ``origin``
+    and ``path`` into a single ``url`` field, and preserve ``request_headers``,
+    ``request_body``, ``response_body`` unchanged. Each record receives a
+    stable ``source_id`` derived from its index so downstream ranking can
+    trace back to the original HAR entry.
+
+    No network I/O. Values remain redactor-labeled from :func:`import_har`.
+    """
+    if isinstance(payload, Path):
+        payload = import_har(payload)
+    if isinstance(payload, dict):
+        raw_records = payload.get("records") or []
+    else:
+        raw_records = list(payload or [])
+
+    adapted: list[dict[str, Any]] = []
+    for index, record in enumerate(raw_records):
+        origin = record.get("origin") or ""
+        path = record.get("path") or ""
+        url = f"{origin}{path}" if origin else path
+        adapted.append({
+            "method": record.get("method"),
+            "url": url,
+            "path": path,
+            "response_status": record.get("status"),
+            "request_headers": record.get("request_headers") or {},
+            "request_body": record.get("request_body"),
+            "response_body": record.get("response_body"),
+            "source_id": f"har#{index}",
+        })
+    return adapted
+
+
+def sanitize_har_to_file(source: Path, destination: Path) -> dict[str, Any]:
+    """Read a raw HAR, redact it, and write the sanitized artifact to disk.
+
+    Returns the same payload :func:`import_har` produces. The destination
+    directory is created if needed. No credentials or wallet-shaped values
+    survive :func:`import_har`; callers must still refrain from committing
+    the raw source HAR to source control — that's what :data:`.gitignore`
+    is for.
+    """
+    payload = import_har(source)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+    return payload
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("har", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    result = import_har(args.har)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    result = sanitize_har_to_file(args.har, args.out)
     print(f"wrote {result['record_count']} redacted records to {args.out}")
     return 0
 
