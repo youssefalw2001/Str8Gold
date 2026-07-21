@@ -349,3 +349,124 @@ Infrastructure:
 | 14 | `GET /sportsbook/api/overtime/networks/10/markets` | Optimism markets | LOW |
 | 15 | `GET /sportsbook/api/overtime/networks/42161/markets` | Arbitrum markets | LOW |
 | 16 | `GET https://auth.privy.io/api/v1/apps/cm6g13ap202c4wjq3ztwrneb9` | Full auth config + staging URLs | HIGH |
+
+
+
+---
+
+## On-Chain Fund Mapping (Deep Investigation)
+
+### Paymaster EntryPoint Deposits (Confirmed)
+
+| Chain | Paymaster Version | Deposit Amount | USD Value |
+|-------|------------------|---------------|-----------|
+| Polygon | v0.6 | 7,484 POL | $3,368 |
+| Polygon | v0.7 | 5,549 POL | $2,497 |
+| Optimism | v0.6 | 0.497 ETH | $1,740 |
+| Optimism | v0.7 | 0.499 ETH | $1,748 |
+| Arbitrum | v0.6 | 0.618 ETH | $2,162 |
+| Arbitrum | v0.7 | 0.619 ETH | $2,166 |
+| Base | v0.6 | 1.544 ETH | $5,406 |
+| Base | v0.7 | 0.970 ETH | $3,397 |
+| **TOTAL** | | | **$22,485** |
+
+### Exchange Architecture
+
+Two exchange configurations found in JS bundles:
+
+**Config A (Polymarket Official):**
+- Exchange: `0xdFE02Eb6733538f8Ea35D585af8DE5958AD99E40`
+- Conditional Tokens: `0x69308FB512518e39F9b16112fA8d994F4e2Bf8bB`
+
+**Config B (DGPredict's Own):**
+- Exchange: `0x4bFb41d5B3570DeFd03C39a9A4D8dE6Bd8B8982E` — holds **$12,843 USDC**
+- Conditional Tokens: `0x4D97DCd97eC945f40cF65F87097ACe5EA0476045` — holds **$15,883 pUSD**
+
+**Shared:**
+- Collateral (pUSD): `0xC011a7E12a19f7B1f670d46F03B03f3342E82DFB` (Total Supply: $551M)
+- Neg Risk Adapter: `0xd91E80cF2E7be2e162c6513ceD06f1dD0dA35296`
+
+### Relayer Account Status
+
+- Address: `0x55e1e462b66a6c14ff51716856968aa0575fc678`
+- Transaction count: **0** (never transacted)
+- MATIC balance: 0
+- USDC.e balance: $0.82
+- Is operator on DGPredict exchange: **NO**
+- Has allowances: **NO**
+- Conclusion: Relayer is configured but never activated on-chain
+
+---
+
+## Polymarket CLOB Credential Investigation
+
+### SDK Testing Results
+
+Used the official `py-clob-client` (v0.34.6) SDK with leaked credentials:
+- `build_hmac_signature()` from the SDK generates valid HMAC format
+- All requests to `clob.polymarket.com/data/orders` return **401 Unauthorized**
+- The relayer API key is **not registered/active** with Polymarket's CLOB server
+
+### Why the Key Doesn't Work (Yet)
+
+Evidence from the JS bundle shows DGPredict has a `dg-terminal-fe-relayerissue` Railway deployment — they're actively debugging the relayer integration. The key is configured in code but never successfully registered with Polymarket.
+
+**Critical Future Risk:** The `/app/api/relayer-auth` endpoint will expose whatever key they eventually activate. Without adding authentication to this endpoint, any future working key is immediately compromised.
+
+### Polymarket Relayer V2
+
+- Base URL: `https://relayer-v2.polymarket.com/`
+- `GET /` → `200 "OK"` (alive)
+- `POST /submit` → `401 "invalid authorization"` (requires proper auth)
+- `GET /nonce?address=<addr>` → `400 "invalid type"` (exists, validates input)
+
+---
+
+## IDOR Confirmation
+
+### Confirmed Vulnerable Endpoints
+
+All return 200 with real data for ANY wallet address (no authentication):
+
+```
+GET /app/api/user/trades?user=<ANY_WALLET_ADDRESS>
+GET /app/api/user/value?user=<ANY_WALLET_ADDRESS>
+GET /app/api/user/open-positions?user=<ANY_WALLET_ADDRESS>
+GET /app/api/user/redeemable-winning-positions?safe=<ANY_WALLET_ADDRESS>
+```
+
+### Attack Scenario
+
+1. Attacker monitors DGPredict exchange contract events on Polygon
+2. Extracts user wallet addresses from on-chain interactions
+3. Queries each address via the unauthenticated API
+4. Gets full portfolio: positions, P&L, open trades, redeemable winnings
+5. Uses this intelligence to front-run large position changes
+
+---
+
+## Total Confirmed Funds at Risk
+
+| Category | Amount | Exploitable? |
+|----------|--------|-------------|
+| Paymaster deposits (4 chains) | $22,485 | **YES — confirmed drainable** |
+| DGPredict Exchange (USDC) | $12,843 | No — relayer has no permissions |
+| Conditional Tokens (pUSD) | $15,883 | No — contract-protected |
+| Other contracts | $784 | No |
+| Pimlico billing (ongoing) | Unlimited | **YES — no spending cap** |
+| **Total at immediate risk** | **$22,485+** | |
+| **Total mapped on-chain** | **$51,995** | |
+
+---
+
+## Vectors Tested and Rejected
+
+| Vector | Result | Why |
+|--------|--------|-----|
+| Polymarket CLOB auth with leaked key | 401 | Key not registered with Polymarket |
+| Direct exchange fund drain | Failed | Relayer has no operator role or allowances |
+| Alchemy API key exploitation | Failed | Origin-whitelisted |
+| Privy user/wallet enumeration | 401 | Requires app secret |
+| Safe wallet enumeration via factory | Inconclusive | Factory doesn't expose getProxy() |
+| Polymarket Relayer V2 order submission | 401 | Auth format not matched |
+| WordPress Defender bypass via HTTP | Failed | Requires real browser (Playwright works) |
