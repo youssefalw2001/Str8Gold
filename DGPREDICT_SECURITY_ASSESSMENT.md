@@ -66,6 +66,16 @@ These endpoints only require a wallet address (public information) to return pri
 
 ---
 
+### 0c. Two Sentry DSN Keys Exposed (MEDIUM)
+
+**Found in JS bundles:**
+- Prediction app: `https://3e6360c4d4c649170f10b43f559163d7@o4510737955553280.ingest.de.sentry.io/4510760710504528`
+- Sportsbook: `https://a106e7434298484378e1ce79038e82e3@o4510737955553280.ingest.de.sentry.io/4510752732610640`
+
+**Impact:** An attacker can send fake error events to pollute error tracking, or use the org ID to probe for other Sentry projects.
+
+---
+
 ### 1. Pimlico Bundler/Paymaster API Key Exposed (CRITICAL)
 
 **Endpoint:** `GET /app/api/pimlico/config`  
@@ -283,7 +293,33 @@ Infrastructure:
 3. WordPress Defender bypass (browser session vs raw HTTP)
 4. Asset harvesting via keyhunter (59 JS bundles scanned)
 5. Network interception to capture API calls
-6. Unauthenticated API enumeration
-7. Privy auth config analysis
-8. Pimlico API key validation
-9. Infrastructure mapping from leaked allowed_domains
+6. Unauthenticated API enumeration (78 endpoints discovered in JS)
+7. Privy auth config analysis (full infrastructure disclosure)
+8. Pimlico API key validation (active on 5 chains, confirmed sponsorship)
+9. Polymarket CLOB credential extraction (builder + relayer keys)
+10. User data IDOR testing (positions/trades/value queryable by wallet)
+11. Sportsbook API mapping (Overtime Protocol on Base/Optimism/Arbitrum)
+12. JS bundle deep scan (5.8MB analyzed, 78 API routes extracted)
+
+---
+
+## Complete Unauthenticated Endpoint Map
+
+| # | Endpoint | Data Returned | Severity |
+|---|----------|---------------|----------|
+| 1 | `GET /app/api/relayer-auth` | Full Polymarket CLOB credentials | CRITICAL |
+| 2 | `GET /app/api/pimlico/config` | Paymaster API key (5 chains) | CRITICAL |
+| 3 | `GET /app/api/user/trades?user=<wallet>` | Any user's trade history | HIGH |
+| 4 | `GET /app/api/user/value?user=<wallet>` | Any user's portfolio value | HIGH |
+| 5 | `GET /app/api/user/open-positions?user=<wallet>` | Any user's open positions | HIGH |
+| 6 | `GET /app/api/user/redeemable-winning-positions?safe=<wallet>` | Redeemable winnings | HIGH |
+| 7 | `GET /app/api/markets?limit=N&active=true` | All market data | LOW |
+| 8 | `GET /app/api/category-tags` | Market categories | INFO |
+| 9 | `GET /app/api/public-search?q=<term>` | Market search | INFO |
+| 10 | `GET /app/api/polymarket/clob/time` | Server time | INFO |
+| 11 | `GET /sportsbook/api/overtime/networks/8453/markets` | All sportsbook markets (2.8MB) | LOW |
+| 12 | `GET /sportsbook/api/overtime/networks/8453/live-markets` | Live market data (908KB) | LOW |
+| 13 | `GET /sportsbook/api/overtime/networks/8453/games-count` | Game counts by sport | INFO |
+| 14 | `GET /sportsbook/api/overtime/networks/10/markets` | Optimism markets | LOW |
+| 15 | `GET /sportsbook/api/overtime/networks/42161/markets` | Arbitrum markets | LOW |
+| 16 | `GET https://auth.privy.io/api/v1/apps/cm6g13ap202c4wjq3ztwrneb9` | Full auth config + staging URLs | HIGH |
