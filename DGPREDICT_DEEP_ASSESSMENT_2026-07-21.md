@@ -109,3 +109,41 @@ For each flow, create two controlled roles with disjoint wallets and balances. T
 - User routes with zero-address control: HTTP 200 and empty/default payload shapes; no user data collected.
 - Known public deployment roots: redirects observed only; no login, API, admin, or debug endpoint probing performed.
 - No external provider calls, credential use, funded operations, trades, order placement, or transaction submission occurred.
+
+
+## Phase 2 — passive asset and route review
+
+A second read-only review harvested the current public client assets for `/app` and `/sportsbook` (85 and 74 assets respectively). It used no credentials, wallet access, provider requests, customer identifiers, transactions, or state-changing requests.
+
+### Confirmed additional surface
+
+- The public application bundle references local account, market, relayer, paymaster, and user-data route families. The high-risk local routes include the existing relayer/paymaster responses and additional user activity/position routes.
+- `GET /app/api/user/activity` and `GET /app/api/user/positions`, each supplied with an all-zero wallet control, returned HTTP 200 JSON empty arrays without authentication. This expands the **pending IDOR test set**; it does not prove disclosure because no real wallet or customer data was requested.
+- The sportsbook bundle exposes account, profile, sponsorship, transaction-reporting, and fraud-signal route names. The many identity-transfer and MFA paths found in the bundles belong at least partly to third-party identity-provider libraries; their names alone are not evidence that DGPredict hosts or exposes them.
+- The production application and sportsbook remain reachable without Content-Security-Policy or HSTS, and TLS 1.0/1.1 negotiation succeeded in the scanner. These are confirmed configuration weaknesses, not direct asset-drain paths.
+
+### P0 candidate — client-side key material requires source-side review
+
+The static scanner found several distinct 64-hex private-key-shaped values in public application/sportsbook assets and one PEM private-key-shaped block. It also detected one provider-key-shaped value in the application and one Google-key-shaped value in the sportsbook.
+
+**Status: unconfirmed candidate, not a validated secret.** Browser bundles frequently contain cryptographic library constants, test fixtures, and certificates that can look like key material. To avoid using any key, this review did not derive addresses, check balances, authenticate to providers, or probe candidate credentials. The scanner's pattern filters reduce noise but cannot establish ownership or activity.
+
+**Required owner action:** use the source repository and build provenance to map each candidate to the dependency/module that introduced it. If any is an application-controlled private key, PEM signing key, provider key, or production test fixture, rotate/revoke it immediately and rebuild. If all are library fixtures/constants, record the proof and tune the scanner suppression so future reports stay actionable.
+
+### High signals requiring code review, not exploitation
+
+- Several public bundle files contain `postMessage` listeners for which the static scan did not detect an `event.origin` comparison. The detector is intentionally shallow and can flag dependency code, so this is not a confirmed cross-origin takeover. Trace each handler and require an explicit origin allowlist before acting on message data.
+- Wallet libraries expose primitives such as arbitrary digest signing, token enumeration, and multi-transaction signing. Those APIs are common in Web3 dependencies and are not vulnerabilities by themselves. The application must prove that every signing request is user-initiated, displays the real chain/target/value, and never signs an opaque transaction or unlimited approval.
+- The sportsbook bundle contains one statistical obfuscation signal. This is a supply-chain review lead, not proof of compromise; compare its asset hash and source map/build manifest with the approved release.
+
+### Public deployment inventory rechecked
+
+The production domains, an Amplify deployment, and five Railway deployment hostnames were reachable. The Railway hosts redirect to terminal paths; the Amplify host redirects to sportsbook. This confirms public exposure but no administrative access or secret data was requested. Preview environments should still be restricted or deleted unless they are intentional, patched, and isolated from production secrets.
+
+### Updated priority order
+
+1. **P0 confirmed:** remove and rotate the relayer and paymaster material exposed by the two unauthenticated routes.
+2. **P0 candidate:** perform an immediate source/build-provenance review of the public private-key-shaped and PEM-shaped bundle values; rotate anything application-controlled.
+3. **P1 controlled validation:** use two owner-created test users/wallets to verify user activity, positions, trades, values, and redemption authorization.
+4. **P1 code review:** trace every `postMessage` handler and every wallet-signing call; enforce origin validation and explicit transaction intent.
+5. **P1 operations:** close or authenticate all non-production deployment hosts, disable legacy TLS, and deploy CSP/HSTS.
