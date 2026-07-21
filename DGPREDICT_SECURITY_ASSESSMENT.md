@@ -97,10 +97,36 @@ These endpoints only require a wallet address (public information) to return pri
 - `pimlico_getUserOperationGasPrice` — returns live gas prices
 - `eth_supportedEntryPoints` — returns 4 entry points (v0.6, v0.7, etc.)
 
+**Confirmed exploitation capability:**
+- Paymaster sponsors operations up to **30M gas** (block limit) with zero restrictions
+- No sender whitelist, no callData restrictions, no rate limiting, no gas cap
+- Active on 4 chains: Polygon, Optimism, Arbitrum, Base
+
+**Dollar impact (at current gas prices):**
+| Chain | Cost per max-gas op | Drain rate (100 ops/hr) | 24h potential |
+|-------|--------------------|-----------------------|---------------|
+| Polygon | $12.09 | $1,209/hr | **$29,019/day** |
+| Arbitrum | $3.05 | $305/hr | **$7,320/day** |
+| Base | $0.93 | $93/hr | **$2,231/day** |
+| Optimism | $0.13 | $13/hr | **$305/day** |
+| **TOTAL** | | **$1,620/hr** | **$38,875/day** |
+
+**Attack steps (confirmed through step 3):**
+1. Attacker deploys a Safe smart account (~$0.01)
+2. Calls `pm_getPaymasterStubData` → receives valid sponsorship (CONFIRMED)
+3. Calls `pm_getPaymasterData` → receives signed paymasterAndData (CONFIRMED)
+4. Signs UserOperation with Safe owner key
+5. Submits `eth_sendUserOperation` → Pimlico executes, DGPredict is billed
+
 **Remediation:** 
-- Move Pimlico key to server-side only. Never expose paymaster keys to the client.
-- Implement per-user sponsorship limits in the paymaster policy.
-- Rotate the key immediately: `pim_XLLbgQTVBQSmN3N1Ag9UoM`
+- **IMMEDIATE:** Rotate the key: `pim_XLLbgQTVBQSmN3N1Ag9UoM`
+- **IMMEDIATE:** Move Pimlico key to server-side only — never expose to client
+- **IMMEDIATE:** Add sponsorship policies in Pimlico dashboard:
+  - Whitelist only your own Safe factory addresses as valid senders
+  - Restrict callData to only your app's contract methods
+  - Set per-sender gas caps
+  - Set global daily spending limits
+- **MONITOR:** Check Pimlico billing dashboard for unexpected charges
 
 ---
 
