@@ -32,9 +32,14 @@ pip install -e .
 ## Shared infrastructure
 
 `commonkit/` provides:
+- `session.py` — aiohttp session builder with connection pooling, UA rotation, and `managed_session()` context manager
+- `cache.py` — SQLite-backed lookup cache with TTL, `get_or_fetch()`, `purge_expired()`, and `stats()`
+- `retry.py` — Async retry with exponential backoff + jitter for transient failures
+- `cli.py` — Shared CLI argument groups (`add_output_args`, `add_tls_args`), `setup_logging`, and `emit_report` / `write_reports` formatters
 - `report.py` — Finding model with severity levels, JSON + HTML report export
 - `jwt_util.py` — Manual JWT encode/decode/sign for crafting attack tokens
-- `session.py` — aiohttp session builder with connection pooling and optional UA rotation
+- `diff.py` — Response comparison for baseline/mutation analysis
+- `wordlists.py` — Brute-force wordlists
 
 ## Quick examples
 
@@ -74,6 +79,20 @@ python -m meridian expand suspect.example --depth 3 --html graph.html
 python -m greed --har checkout-flow.har --json greed.json
 ```
 
+### Audit a Solana token for rug signals
+
+```bash
+python -m omen --address <mint_address> --chain solana --json omen.json
+```
+
+Solana probes include: mint/freeze/upgrade authority checks, Token-2022 extension analysis (transfer fees, permanent delegate, close authority, default frozen state), holder concentration (top-20), authority wallet age, and metadata URI validation.
+
+### Audit an EVM contract
+
+```bash
+python -m omen --address 0x... --chain ethereum --json omen.json
+```
+
 ## Architecture
 
 Each tool follows the same pattern:
@@ -83,6 +102,16 @@ Each tool follows the same pattern:
 4. Findings emitted via `commonkit.report.Finding`
 
 Dependencies flow one direction: tools depend on `commonkit`, never on each other.
+
+## Exit codes
+
+All tools follow a consistent exit code convention:
+
+| Code | Meaning |
+|------|---------|
+| **0** | Clean — no HIGH or CRITICAL findings |
+| **1** | Findings — at least one HIGH or CRITICAL severity finding |
+| **2** | Error / special — tool-specific (e.g. omen `LIKELY_RUG` verdict, bad input, missing requirements) |
 
 ## Authorization
 

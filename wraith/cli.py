@@ -32,8 +32,8 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Path to newline-delimited additional secrets for HS256 brute")
     p.add_argument("--concurrency", type=int, default=12)
     p.add_argument("--no-crawl", action="store_true", help="Skip HTML crawl; only use wordlist")
-    p.add_argument("--no-verify-tls", action="store_true", default=True,
-                   help="(default) Disable TLS verification")
+    p.add_argument("--verify-tls", action="store_true", default=False,
+                   help="Enable TLS certificate verification (default: off)")
 
     p.add_argument("--json", help="Write JSON report")
     p.add_argument("--html", help="Write HTML report")
@@ -66,7 +66,7 @@ async def _run(args: argparse.Namespace) -> int:
         concurrency=args.concurrency,
         crawl=not args.no_crawl,
     )
-    session = build_session(concurrency=args.concurrency)
+    session = build_session(concurrency=args.concurrency, verify_tls=args.verify_tls)
     try:
         orch = Orchestrator(session, cfg)
         report = await orch.run()

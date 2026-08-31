@@ -5,7 +5,7 @@ import re
 from typing import Final
 
 USER_AGENT: Final[str] = (
-    "SentinelScan/1.0 (+audit; contact=security@example.com)"
+    "SentinelScan/2.3 (+security-audit)"
 )
 
 DEFAULT_TIMEOUT: Final[float] = 15.0
