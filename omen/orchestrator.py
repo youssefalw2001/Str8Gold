@@ -55,102 +55,114 @@ async def audit_evm(
 
     # 1. Registry match
     if registry is not None:
-        hits = match(registry, disc.selectors)
-        for fam in hits:
+        try:
+            hits = match(registry, disc.selectors)
+            for fam in hits:
+                report.add(Finding(
+                    tool="omen", module="registry",
+                    severity=_SEV.get(fam.severity, Severity.HIGH),
+                    target=address,
+                    title=f"Bytecode fingerprint matches known rug family: {fam.family}",
+                    evidence={
+                        "family": fam.family, "notes": fam.notes,
+                        "matched_fingerprint": fam.selector_fingerprint,
+                        "computed_fingerprint": fp,
+                        "must_have_present": fam.must_have_selectors,
+                    },
+                    remediation=(
+                        "This contract's selector shape matches a rug template "
+                        "in the operator-supplied registry. Treat holdings as "
+                        "compromised until manually confirmed."
+                    ),
+                ))
+        except Exception as e:
+            log.warning("registry match failed for %s: %s", address, e)
+            report.stats["registry_error"] = str(e)
+
+    # 2. Static pattern detectors
+    try:
+        for hit in run_all(disc):
             report.add(Finding(
-                tool="omen", module="registry",
-                severity=_SEV.get(fam.severity, Severity.HIGH),
+                tool="omen", module=f"pattern.{hit.name}",
+                severity=_SEV.get(hit.severity, Severity.MEDIUM),
                 target=address,
-                title=f"Bytecode fingerprint matches known rug family: {fam.family}",
+                title=hit.description.split(".")[0][:120],
                 evidence={
-                    "family": fam.family, "notes": fam.notes,
-                    "matched_fingerprint": fam.selector_fingerprint,
-                    "computed_fingerprint": fp,
-                    "must_have_present": fam.must_have_selectors,
+                    **hit.evidence,
+                    "fp_risk": hit.fp_risk,
                 },
                 remediation=(
-                    "This contract's selector shape matches a rug template "
-                    "in the operator-supplied registry. Treat holdings as "
-                    "compromised until manually confirmed."
+                    "Pattern detector flagged the bytecode. Cross-reference "
+                    "with the live ownership state (below) and confirm the "
+                    "protocol's public docs before treating as malicious. "
+                    "Some patterns fire on legitimate contracts."
+                ),
+            ))
+    except Exception as e:
+        log.warning("pattern detectors failed for %s: %s", address, e)
+        report.stats["pattern_error"] = str(e)
+
+    # 3. Live state probes
+    try:
+        state = await probe_live_state(session, contract.rpc_url, address)
+        report.stats["live_state"] = {
+            "owner": state.owner,
+            "ownership_renounced": state.ownership_renounced,
+            "is_paused": state.is_paused,
+            "name": state.name,
+            "symbol": state.symbol,
+            "decimals": state.decimals,
+            "total_supply": state.total_supply,
+            "transfer_dry_run_reverted": state.transfer_dry_run_reverted,
+            "transfer_dry_run_note": state.transfer_dry_run_note,
+            "errors": state.errors,
+        }
+
+        if state.is_paused is True:
+            report.add(Finding(
+                tool="omen", module="live.paused",
+                severity=Severity.CRITICAL, target=address,
+                title=(
+                    f"Contract is CURRENTLY paused "
+                    f"({state.name or ''} {state.symbol or ''})"
+                ),
+                evidence={"is_paused": True, "owner": state.owner},
+                remediation="Do not interact until unpause is verified by a trusted admin.",
+            ))
+
+        if state.owner and not state.ownership_renounced:
+            report.add(Finding(
+                tool="omen", module="live.owner",
+                severity=Severity.MEDIUM, target=address,
+                title=f"Ownership NOT renounced (owner = {state.owner})",
+                evidence={
+                    "owner": state.owner,
+                    "renounced": False,
+                    "name": state.name, "symbol": state.symbol,
+                },
+                remediation=(
+                    "Owner retains privileged functions (mint, pause, fee "
+                    "adjustment). Verify the owner is a multisig / timelock "
+                    "with published signers, not an EOA."
                 ),
             ))
 
-    # 2. Static pattern detectors
-    for hit in run_all(disc):
-        report.add(Finding(
-            tool="omen", module=f"pattern.{hit.name}",
-            severity=_SEV.get(hit.severity, Severity.MEDIUM),
-            target=address,
-            title=hit.description.split(".")[0][:120],
-            evidence={
-                **hit.evidence,
-                "fp_risk": hit.fp_risk,
-            },
-            remediation=(
-                "Pattern detector flagged the bytecode. Cross-reference "
-                "with the live ownership state (below) and confirm the "
-                "protocol's public docs before treating as malicious. "
-                "Some patterns fire on legitimate contracts."
-            ),
-        ))
-
-    # 3. Live state probes
-    state = await probe_live_state(session, contract.rpc_url, address)
-    report.stats["live_state"] = {
-        "owner": state.owner,
-        "ownership_renounced": state.ownership_renounced,
-        "is_paused": state.is_paused,
-        "name": state.name,
-        "symbol": state.symbol,
-        "decimals": state.decimals,
-        "total_supply": state.total_supply,
-        "transfer_dry_run_reverted": state.transfer_dry_run_reverted,
-        "transfer_dry_run_note": state.transfer_dry_run_note,
-        "errors": state.errors,
-    }
-
-    if state.is_paused is True:
-        report.add(Finding(
-            tool="omen", module="live.paused",
-            severity=Severity.CRITICAL, target=address,
-            title=(
-                f"Contract is CURRENTLY paused "
-                f"({state.name or ''} {state.symbol or ''})"
-            ),
-            evidence={"is_paused": True, "owner": state.owner},
-            remediation="Do not interact until unpause is verified by a trusted admin.",
-        ))
-
-    if state.owner and not state.ownership_renounced:
-        report.add(Finding(
-            tool="omen", module="live.owner",
-            severity=Severity.MEDIUM, target=address,
-            title=f"Ownership NOT renounced (owner = {state.owner})",
-            evidence={
-                "owner": state.owner,
-                "renounced": False,
-                "name": state.name, "symbol": state.symbol,
-            },
-            remediation=(
-                "Owner retains privileged functions (mint, pause, fee "
-                "adjustment). Verify the owner is a multisig / timelock "
-                "with published signers, not an EOA."
-            ),
-        ))
-
-    if state.transfer_dry_run_note.startswith("SUSPICIOUS"):
-        report.add(Finding(
-            tool="omen", module="live.transfer_probe",
-            severity=Severity.HIGH, target=address,
-            title="transfer() dry-run reverted with a non-standard reason",
-            evidence={"note": state.transfer_dry_run_note},
-            remediation=(
-                "The transfer() function rejects with an unusual reason. "
-                "Compare against a fresh wallet holding a small balance "
-                "on a testnet fork to confirm the revert is behavior-based, "
-                "not balance-based."
-            ),
-        ))
+        if state.transfer_dry_run_note.startswith("SUSPICIOUS"):
+            report.add(Finding(
+                tool="omen", module="live.transfer_probe",
+                severity=Severity.HIGH, target=address,
+                title="transfer() dry-run reverted with a non-standard reason",
+                evidence={"note": state.transfer_dry_run_note},
+                remediation=(
+                    "The transfer() function rejects with an unusual reason. "
+                    "Compare against a fresh wallet holding a small balance "
+                    "on a testnet fork to confirm the revert is behavior-based, "
+                    "not balance-based."
+                ),
+            ))
+    except Exception as e:
+        log.warning("live state probe failed for %s: %s", address, e)
+        report.stats["live_state_error"] = str(e)
 
     # Composite verdict
     report.stats["verdict"] = _verdict(report)
@@ -162,11 +174,21 @@ async def audit_solana(
     *, rpc_url: str | None = None,
 ) -> Report:
     from omen.fetcher import SOLANA_RPC
-    account = await fetch_solana_account(
-        session, address, rpc_url=rpc_url or SOLANA_RPC,
-    )
+    from omen.solana_probes import run_solana_probes
+
     report = Report(tool="omen", target=address)
     report.stats["chain"] = "solana"
+
+    try:
+        account = await fetch_solana_account(
+            session, address, rpc_url=rpc_url or SOLANA_RPC,
+        )
+    except Exception as e:
+        log.warning("solana fetch failed for %s: %s", address, e)
+        report.stats["fetch_error"] = str(e)
+        report.stats["verdict"] = "ERROR"
+        return report
+
     report.stats["account"] = {
         "exists": account.exists,
         "executable": account.executable,
@@ -183,9 +205,10 @@ async def audit_solana(
             severity=Severity.INFO, target=address,
             title="Solana account does not exist",
         ))
+        report.stats["verdict"] = "NOT_FOUND"
         return report
 
-    # Mint authority still set = supply can be inflated at will
+    # Core authority checks (always run — cheap, no extra RPC)
     if account.mint_authority:
         report.add(Finding(
             tool="omen", module="solana.mint_authority",
@@ -193,8 +216,8 @@ async def audit_solana(
             title=f"SPL mint has ACTIVE mint authority: {account.mint_authority}",
             evidence={"authority": account.mint_authority},
             remediation=(
-                "For a fully rug-safe token, the mint authority must be "
-                "set to None. Any active mint authority can dilute holders."
+                "Active mint authority can inflate supply at will. "
+                "For trustless tokens it must be set to None."
             ),
         ))
 
@@ -205,34 +228,34 @@ async def audit_solana(
             title=f"SPL token has ACTIVE freeze authority: {account.freeze_authority}",
             evidence={"authority": account.freeze_authority},
             remediation=(
-                "Active freeze authority can freeze any token account, "
-                "including holders' balances. Should be revoked for "
-                "trustless tokens."
+                "Active freeze authority can freeze any token account. "
+                "Should be revoked for trustless tokens."
             ),
         ))
 
     if account.executable and account.upgrade_authority:
+        sev = Severity.HIGH if account.upgrade_authority != "check_program_data_account" else Severity.MEDIUM
         report.add(Finding(
             tool="omen", module="solana.upgrade_authority",
-            severity=Severity.MEDIUM, target=address,
-            title="BPF program is UPGRADEABLE",
+            severity=sev, target=address,
+            title=f"BPF program is UPGRADEABLE (authority: {account.upgrade_authority})",
             evidence={"authority_state": account.upgrade_authority},
             remediation=(
                 "Program can be replaced by the upgrade authority. "
-                "Ensure the authority is a multisig or has been "
-                "programmatically revoked."
+                "Ensure the authority is a multisig or has been revoked."
             ),
         ))
 
-    report.add(Finding(
-        tool="omen", module="solana.note",
-        severity=Severity.INFO, target=address,
-        title="Solana BPF static analysis is limited — use meridian for attribution",
-        remediation=(
-            "For deeper Solana contract analysis, use meridian to build "
-            "the attribution graph and reference the program authorities."
-        ),
-    ))
+    # Extended probes — each wrapped in its own try/except
+    try:
+        await run_solana_probes(
+            session, address, account, report,
+            rpc_url=rpc_url or SOLANA_RPC,
+        )
+    except Exception as e:
+        log.warning("solana extended probes failed for %s: %s", address, e)
+        report.stats["extended_probe_error"] = str(e)
+
     report.stats["verdict"] = _verdict(report)
     return report
 

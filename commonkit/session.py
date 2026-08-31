@@ -2,15 +2,19 @@
 
 Permissive TLS by default (we're auditing, not trusting). Connection
 pooling tuned for concurrent probing. Rotating User-Agent optional.
+
+Two interfaces:
+  - ``build_session()``  → returns a bare ``ClientSession`` (caller owns close)
+  - ``managed_session()`` → async context manager that auto-closes
 """
 from __future__ import annotations
 
 import random
 import ssl
-from typing import Iterable
+from contextlib import asynccontextmanager
+from typing import Any, AsyncIterator
 
 import aiohttp
-
 
 DEFAULT_HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -46,6 +50,7 @@ def build_session(
     proxy: str | None = None,
     rotate_ua: bool = False,
 ) -> aiohttp.ClientSession:
+    """Return a session.  Caller is responsible for ``await session.close()``."""
     headers = dict(DEFAULT_HEADERS)
     if extra_headers:
         headers.update(extra_headers)
@@ -57,11 +62,35 @@ def build_session(
         headers["User-Agent"] = USER_AGENTS[0]
 
     connector = aiohttp.TCPConnector(
-        limit=concurrency, ttl_dns_cache=300,
-        ssl=_tls_context(verify_tls), force_close=False,
+        limit=concurrency,
+        limit_per_host=max(4, concurrency // 4),
+        ttl_dns_cache=300,
+        ssl=_tls_context(verify_tls),
+        force_close=False,
+        enable_cleanup_closed=True,
     )
-    timeout = aiohttp.ClientTimeout(total=timeout_seconds)
+    timeout = aiohttp.ClientTimeout(
+        total=timeout_seconds,
+        connect=timeout_seconds / 3,
+        sock_read=timeout_seconds,
+    )
     return aiohttp.ClientSession(
-        connector=connector, headers=headers, timeout=timeout,
+        connector=connector,
+        headers=headers,
+        timeout=timeout,
         trust_env=True,
+        auto_decompress=True,
     )
+
+
+@asynccontextmanager
+async def managed_session(**kwargs: Any) -> AsyncIterator[aiohttp.ClientSession]:
+    """Context-managed variant — session is closed on exit.
+
+    Accepts all the same kwargs as ``build_session()``.
+    """
+    session = build_session(**kwargs)
+    try:
+        yield session
+    finally:
+        await session.close()

@@ -144,16 +144,24 @@ _SOURCE_SECRET_HINTS: tuple[tuple[re.Pattern[str], str], ...] = (
 
 # --- Public interface used by other modules for attribution -----------------
 # Populated by run() — other modules can import and read after phase 3.
-_EXTRACTED_SOURCES: dict[str, dict[str, str]] = {}
+# Lock-free: each target_host key is only written by the task that owns it.
+_EXTRACTED_SOURCES: dict[str, dict[str, dict[str, str]]] = {}
 
 
-def get_original_sources() -> dict[str, dict[str, str]]:
+def get_original_sources(target: str | None = None) -> dict[str, dict[str, str]]:
     """Return {bundle_url: {original_path: original_content}}.
 
+    If *target* is given, only return sources for that target's scan.
     Only populated after run() has executed. Content is only available
     when sourcesContent is embedded in the map.
     """
-    return _EXTRACTED_SOURCES
+    if target is not None:
+        return _EXTRACTED_SOURCES.get(target, {})
+    # Legacy: merge all (only safe for single-target scans)
+    merged: dict[str, dict[str, str]] = {}
+    for per_target in _EXTRACTED_SOURCES.values():
+        merged.update(per_target)
+    return merged
 
 
 def get_source_attribution(
@@ -223,8 +231,9 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
     """Parse all source maps in assets, emit findings, populate attribution data."""
     global _EXTRACTED_SOURCES
 
-    # Clear per-target to prevent cross-target state leakage in multi-target scans
-    _EXTRACTED_SOURCES.clear()
+    # Per-target isolated storage — no cross-target leakage in concurrent scans
+    target_sources: dict[str, dict[str, str]] = {}
+    _EXTRACTED_SOURCES[target] = target_sources
 
     target_host = (urlparse(target).hostname or "").lower()
     maps_found = 0
@@ -268,7 +277,7 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
             if i < len(sources_content) and isinstance(sources_content[i], str):
                 extracted[full_path] = sources_content[i]
         if extracted:
-            _EXTRACTED_SOURCES[bundle_url] = extracted
+            target_sources[bundle_url] = extracted
 
         # --- Finding: project structure exposure ---
         # Filter out node_modules for the structure report
@@ -389,6 +398,6 @@ async def run(target: str, bucket: FindingBucket, assets: dict[str, Any]) -> Non
             detail=(
                 f"The sourcemap module parsed {maps_found} accessible source map(s) "
                 f"exposing {total_sources_exposed} total source file references. "
-                f"Original source content was {'available' if _EXTRACTED_SOURCES else 'not embedded'}."
+                f"Original source content was {'available' if target_sources else 'not embedded'}."
             ),
         ))

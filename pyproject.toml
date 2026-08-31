@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "str8gold"
-version = "2.3.0"
-description = "Web3 and application security audit toolkit: SentinelScan, KeyHunter, Meridian, and the attack-suite research tools."
+version = "2.4.0"
+description = "Web3 and application security audit toolkit: SentinelScan, KeyHunter, Meridian, Omen, and the attack-suite research tools."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
